@@ -17,6 +17,10 @@ services:
       AUTH_ENABLED: ${AUTH_ENABLED:-true}
       AUTH_USERNAME: ${AUTH_USERNAME:-admin}
       AUTH_PASSCODE: ${AUTH_PASSCODE:-raut2026}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      AUTH_ALLOWED_EMAILS: ${AUTH_ALLOWED_EMAILS:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
     volumes:
       - ./data:/app/data
     healthcheck:

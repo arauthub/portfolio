@@ -23,6 +23,7 @@ docker compose up -d --build
 
 Open **http://127.0.0.1:8010** in your browser (or your machine's local IP on your phone over Wi-Fi).
 Default login credentials (change in `.env` before deploying publicly): username **`admin`**, passcode **`raut2026`** (set `AUTH_ENABLED=false` to disable login locally). `/api/card-image` stays public so guests can open shared card links without signing in.
+To enable **Continue with Google**, set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `AUTH_ALLOWED_EMAILS` in `.env` (add `<your-origin>/api/auth/google/callback` as an authorized redirect URI in Google Cloud Console).
 The latest Marathi and English invitation cards are bundled in `assets/` out of the box. Your SQLite database and any runtime card replacements persist in `./data` (mounted into `/app/data` and gitignored so guest phone numbers are never committed).
 
 To stop the container:

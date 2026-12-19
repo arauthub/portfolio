@@ -438,3 +438,79 @@ def test_login_auth_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     # Logout clears session
     assert auth_client.post("/api/auth/logout").status_code == 200
     assert auth_client.get("/api/guests").status_code == 401
+
+
+def test_google_oauth_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("INVITE_DB_PATH", str(tmp_path / "google_auth.db"))
+    monkeypatch.setenv("AUTH_ENABLED", "true")
+    monkeypatch.setenv("AUTH_SECRET", "unit-test-google-secret")
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "test-client-id.apps.googleusercontent.com")
+    monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "GOCSPX-test-secret")
+    monkeypatch.setenv("AUTH_ALLOWED_EMAILS", "allowed@gmail.com")
+
+    import backend.main as main_mod
+
+    importlib.reload(main_mod)
+    main_mod.init_db()
+    gclient = TestClient(main_mod.app)
+
+    assert gclient.get("/api/auth/status").json()["google_enabled"] is True
+
+    # Step 1: /api/auth/google/login redirects to Google with state cookie
+    start = gclient.get("/api/auth/google/login", follow_redirects=False)
+    assert start.status_code == 302
+    assert "accounts.google.com/o/oauth2/v2/auth" in start.headers["location"]
+    state_cookie = start.cookies.get("oauth_state")
+    assert state_cookie
+
+    # Reject mismatched state
+    bad_state = gclient.get(
+        "/api/auth/google/callback?code=abc&state=wrong.state",
+        cookies={"oauth_state": state_cookie},
+        follow_redirects=False,
+    )
+    assert bad_state.status_code == 302
+    assert "/login?error=" in bad_state.headers["location"]
+
+    class _FakeResp:
+        def __init__(self, status_code: int, payload: dict):
+            self.status_code = status_code
+            self._payload = payload
+            self.content = b"{}"
+
+        def json(self):
+            return self._payload
+
+    # Step 2a: Unlisted Google email is blocked
+    with (
+        patch("httpx.AsyncClient.post", new=AsyncMock(return_value=_FakeResp(200, {"access_token": "tok"}))),
+        patch(
+            "httpx.AsyncClient.get",
+            new=AsyncMock(return_value=_FakeResp(200, {"email": "stranger@gmail.com", "email_verified": True})),
+        ),
+    ):
+        denied = gclient.get(
+            f"/api/auth/google/callback?code=abc&state={state_cookie}",
+            cookies={"oauth_state": state_cookie},
+            follow_redirects=False,
+        )
+    assert denied.status_code == 302
+    assert "not+authorized" in denied.headers["location"] or "not%20authorized" in denied.headers["location"]
+    assert gclient.get("/api/guests").status_code == 401
+
+    # Step 2b: Allowlisted verified email succeeds & sets session cookie
+    with (
+        patch("httpx.AsyncClient.post", new=AsyncMock(return_value=_FakeResp(200, {"access_token": "tok"}))),
+        patch(
+            "httpx.AsyncClient.get",
+            new=AsyncMock(return_value=_FakeResp(200, {"email": "allowed@gmail.com", "email_verified": True})),
+        ),
+    ):
+        allowed = gclient.get(
+            f"/api/auth/google/callback?code=abc&state={state_cookie}",
+            cookies={"oauth_state": state_cookie},
+            follow_redirects=False,
+        )
+    assert allowed.status_code == 302
+    assert allowed.headers["location"] == "/"
+    assert gclient.get("/api/guests").status_code == 200

@@ -554,6 +554,34 @@ body.login-page {
   margin-top: 4px;
 }
 
+.google-auth-wrap {
+  margin-bottom: 14px;
+}
+
+.google-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

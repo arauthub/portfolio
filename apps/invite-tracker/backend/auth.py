@@ -29,6 +29,35 @@ def get_auth_credentials() -> tuple[str, str]:
     return username, passcode
 
 
+def get_google_oauth_config() -> tuple[str, str, set[str]]:
+    client_id = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+    client_secret = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+    raw_emails = os.getenv("AUTH_ALLOWED_EMAILS", "")
+    allowed = {e.strip().lower() for e in raw_emails.split(",") if e.strip()}
+    return client_id, client_secret, allowed
+
+
+def is_google_oauth_ready() -> bool:
+    cid, csec, _ = get_google_oauth_config()
+    return bool(cid and csec)
+
+
+def create_oauth_state() -> str:
+    nonce = secrets.token_urlsafe(24)
+    sig = hmac.new(_get_signing_secret(), nonce.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{nonce}.{sig}"
+
+
+def verify_oauth_state(state: Optional[str], cookie_state: Optional[str]) -> bool:
+    if not state or not cookie_state or "." not in state:
+        return False
+    if not hmac.compare_digest(state, cookie_state):
+        return False
+    nonce, sig = state.rsplit(".", 1)
+    expected = hmac.new(_get_signing_secret(), nonce.encode("ascii"), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, expected)
+
+
 def _get_signing_secret() -> bytes:
     env_secret = os.getenv("AUTH_SECRET", "").strip()
     if env_secret:

@@ -11,6 +11,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from urllib.parse import quote, urlencode
+
+import httpx
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -19,9 +22,13 @@ from pydantic import BaseModel, Field
 from .auth import (
     SESSION_COOKIE_NAME,
     SESSION_TTL_SECONDS,
+    create_oauth_state,
     create_session_token,
+    get_google_oauth_config,
     is_auth_enabled,
+    is_google_oauth_ready,
     verify_credentials,
+    verify_oauth_state,
     verify_session_token,
 )
 
@@ -77,6 +84,8 @@ PUBLIC_PATHS = {
     "/api/auth/login",
     "/api/auth/logout",
     "/api/auth/status",
+    "/api/auth/google/login",
+    "/api/auth/google/callback",
     "/api/health",
     "/api/card-image",
     "/api/card-image/info",
@@ -416,7 +425,124 @@ def health() -> Dict[str, Any]:
 def auth_status(request: Request) -> Dict[str, Any]:
     enabled = is_auth_enabled()
     user = verify_session_token(request.cookies.get(SESSION_COOKIE_NAME)) if enabled else None
-    return {"auth_enabled": enabled, "authenticated": bool(user) or not enabled, "username": user or ""}
+    return {
+        "auth_enabled": enabled,
+        "authenticated": bool(user) or not enabled,
+        "username": user or "",
+        "google_enabled": is_google_oauth_ready(),
+    }
+
+
+def _external_base_url(request: Request) -> str:
+    override = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if override:
+        return override
+    proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip() or request.url.scheme
+    host = request.headers.get("x-forwarded-host", "").split(",")[0].strip() or request.headers.get("host", "") or request.url.netloc
+    return f"{proto}://{host}"
+
+
+@app.get("/api/auth/google/login")
+def google_login(request: Request):
+    if not is_google_oauth_ready():
+        return RedirectResponse(url="/login?error=" + quote("Google Sign-In is not configured yet."), status_code=302)
+    client_id, _, _ = get_google_oauth_config()
+    state = create_oauth_state()
+    redirect_uri = f"{_external_base_url(request)}/api/auth/google/callback"
+    params = urlencode(
+        {
+            "client_id": client_id,
+            "redirect_uri": redirect_uri,
+            "response_type": "code",
+            "scope": "openid email profile",
+            "state": state,
+            "prompt": "select_account",
+        }
+    )
+    is_https = _external_base_url(request).startswith("https://")
+    resp = RedirectResponse(url=f"https://accounts.google.com/o/oauth2/v2/auth?{params}", status_code=302)
+    resp.set_cookie(
+        key="oauth_state",
+        value=state,
+        max_age=600,
+        httponly=True,
+        samesite="lax",
+        secure=is_https,
+        path="/",
+    )
+    return resp
+
+
+@app.get("/api/auth/google/callback")
+async def google_callback(
+    request: Request,
+    code: Optional[str] = None,
+    state: Optional[str] = None,
+    error: Optional[str] = None,
+):
+    if error:
+        return RedirectResponse(url="/login?error=" + quote(f"Google sign-in cancelled ({error})."), status_code=302)
+    if not is_google_oauth_ready():
+        return RedirectResponse(url="/login?error=" + quote("Google Sign-In is not configured."), status_code=302)
+    if not code or not verify_oauth_state(state, request.cookies.get("oauth_state")):
+        return RedirectResponse(url="/login?error=" + quote("Invalid or expired Google login state. Please try again."), status_code=302)
+
+    client_id, client_secret, allowed_emails = get_google_oauth_config()
+    redirect_uri = f"{_external_base_url(request)}/api/auth/google/callback"
+
+    try:
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            token_resp = await client.post(
+                "https://oauth2.googleapis.com/token",
+                data={
+                    "code": code,
+                    "client_id": client_id,
+                    "client_secret": client_secret,
+                    "redirect_uri": redirect_uri,
+                    "grant_type": "authorization_code",
+                },
+            )
+            token_data = token_resp.json() if token_resp.content else {}
+            access_token = token_data.get("access_token")
+            if token_resp.status_code != 200 or not access_token:
+                return RedirectResponse(url="/login?error=" + quote("Could not verify Google login token."), status_code=302)
+
+            user_resp = await client.get(
+                "https://openidconnect.googleapis.com/v1/userinfo",
+                headers={"Authorization": f"Bearer {access_token}"},
+            )
+            profile = user_resp.json() if user_resp.content else {}
+    except httpx.HTTPError:
+        return RedirectResponse(url="/login?error=" + quote("Network error contacting Google."), status_code=302)
+
+    email = (profile.get("email") or "").strip().lower()
+    if not email or not profile.get("email_verified"):
+        return RedirectResponse(url="/login?error=" + quote("Google account email is not verified."), status_code=302)
+    if not allowed_emails:
+        return RedirectResponse(
+            url="/login?error=" + quote("Set AUTH_ALLOWED_EMAILS in .env to authorize your Google account."),
+            status_code=302,
+        )
+    if email not in allowed_emails:
+        return RedirectResponse(
+            url="/login?error=" + quote(f"{email} is not authorized for this family tracker."),
+            status_code=302,
+        )
+
+    session_token = create_session_token(email)
+    is_https = _external_base_url(request).startswith("https://")
+    resp = RedirectResponse(url="/", status_code=302)
+    resp.delete_cookie(key="oauth_state", path="/")
+    resp.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=session_token,
+        max_age=SESSION_TTL_SECONDS,
+        httponly=True,
+        samesite="lax",
+        secure=is_https,
+        path="/",
+    )
+    return resp
 
 
 @app.post("/api/auth/login")

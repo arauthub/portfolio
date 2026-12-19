@@ -1,16 +1,33 @@
 {
-  "buildTime": "2026-12-19T19:44:48.907192+00:00",
+  "buildTime": "2026-12-19T19:52:05.341424+00:00",
   "targetBranch": "main",
-  "headCommit": "18c5587",
+  "headCommit": "5559818",
   "gitCommitCount": 12,
   "recentCommits": [
+    {
+      "hash": "5559818",
+      "fullHash": "5559818973d4db1c236eaf39cd0eaec910546cf7",
+      "author": "Abhijeet Raut",
+      "authorTag": "@arauthub",
+      "date": "2026-12-20 01:14:48 +0530",
+      "relativeDate": "7 minutes ago",
+      "message": "feat(invite-tracker): add themed login page with HMAC session auth & sign out",
+      "type": "feat",
+      "badge": "Feat",
+      "branch": "main",
+      "stats": {
+        "additions": 14,
+        "deletions": 2,
+        "filesChanged": 1
+      }
+    },
     {
       "hash": "18c5587",
       "fullHash": "18c558745a83ad0ada843e099f9657e16d331643",
       "author": "Abhijeet Raut",
       "authorTag": "@arauthub",
       "date": "2026-12-20 01:10:10 +0530",
-      "relativeDate": "5 minutes ago",
+      "relativeDate": "12 minutes ago",
       "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing",
       "type": "feat",
       "badge": "Feat",
@@ -27,7 +44,7 @@
       "author": "Abhijeet Raut",
       "authorTag": "@arauthub",
       "date": "2026-12-20 00:56:18 +0530",
-      "relativeDate": "19 minutes ago",
+      "relativeDate": "26 minutes ago",
       "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful",
       "type": "chore",
       "badge": "Chore",
@@ -116,23 +133,6 @@
       "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity",
       "type": "feat",
       "badge": "Feat",
-      "branch": "main",
-      "stats": {
-        "additions": 14,
-        "deletions": 2,
-        "filesChanged": 1
-      }
-    },
-    {
-      "hash": "fea4d64",
-      "fullHash": "fea4d645f4c2fb38fcfcbe795cf8cfb8299ca182",
-      "author": "Abhijeet Raut",
-      "authorTag": "@arauthub",
-      "date": "2026-12-19 10:54:23 +0530",
-      "relativeDate": "14 hours ago",
-      "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers",
-      "type": "chore",
-      "badge": "Chore",
       "branch": "main",
       "stats": {
         "additions": 14,
