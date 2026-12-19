@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-19T05:29:16.789079+00:00"
+    pushed_at: "2026-12-19T05:35:22.573271+00:00"
   },
   activeBranch: "main",
-  headCommit: "fea4d64",
+  headCommit: "564342c",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "564342c",
+        "fullHash": "564342cc8b9e26d4a29fdddf4859430a803309c1",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-19 10:59:16 +0530",
+        "relativeDate": "6 minutes ago",
+        "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity",
+        "type": "feat",
+        "badge": "Feat",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "fea4d64",
         "fullHash": "fea4d645f4c2fb38fcfcbe795cf8cfb8299ca182",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:54:23 +0530",
-        "relativeDate": "5 minutes ago",
+        "relativeDate": "11 minutes ago",
         "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers",
         "type": "chore",
         "badge": "Chore",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:43:31 +0530",
-        "relativeDate": "16 minutes ago",
+        "relativeDate": "22 minutes ago",
         "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages",
         "type": "feat",
         "badge": "Feat",
@@ -73,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 09:48:31 +0530",
-        "relativeDate": "71 minutes ago",
+        "relativeDate": "77 minutes ago",
         "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization",
         "type": "chore",
         "badge": "Chore",
@@ -90,7 +107,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 09:46:32 +0530",
-        "relativeDate": "73 minutes ago",
+        "relativeDate": "79 minutes ago",
         "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker",
         "type": "feat",
         "badge": "Feat",
@@ -179,23 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "feat(spatialcanvas-ai): execute recording commands and compile presentation demo walkthrough GIF",
         "type": "feat",
         "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "dcdc1de",
-        "fullHash": "dcdc1de91d8dfb2e0ec006aca556f335da0ede52",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-11-04 23:03:02 +0530",
-        "relativeDate": "6 weeks ago",
-        "message": "docs(spatialcanvas-ai): add video presentation script options and inspiration screenshots gallery",
-        "type": "docs",
-        "badge": "Docs",
         "branch": "main",
         "stats": {
             "additions": 14,
