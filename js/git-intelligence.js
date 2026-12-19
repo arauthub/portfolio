@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-19T05:35:22.573271+00:00"
+    pushed_at: "2026-12-19T05:36:36.370540+00:00"
   },
   activeBranch: "main",
-  headCommit: "564342c",
+  headCommit: "95e2ffe",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "95e2ffe",
+        "fullHash": "95e2ffe25c6aae29643b4730893e4db266a950db",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-19 11:05:22 +0530",
+        "relativeDate": "74 seconds ago",
+        "message": "style(invite-tracker): upgrade typography to Playfair Display, Noto Serif Devanagari, Plus Jakarta Sans, Hind & JetBrains Mono",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "564342c",
         "fullHash": "564342cc8b9e26d4a29fdddf4859430a803309c1",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:59:16 +0530",
-        "relativeDate": "6 minutes ago",
+        "relativeDate": "7 minutes ago",
         "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity",
         "type": "feat",
         "badge": "Feat",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:54:23 +0530",
-        "relativeDate": "11 minutes ago",
+        "relativeDate": "12 minutes ago",
         "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers",
         "type": "chore",
         "badge": "Chore",
@@ -73,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:43:31 +0530",
-        "relativeDate": "22 minutes ago",
+        "relativeDate": "23 minutes ago",
         "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages",
         "type": "feat",
         "badge": "Feat",
@@ -90,7 +107,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 09:48:31 +0530",
-        "relativeDate": "77 minutes ago",
+        "relativeDate": "78 minutes ago",
         "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization",
         "type": "chore",
         "badge": "Chore",
@@ -107,7 +124,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 09:46:32 +0530",
-        "relativeDate": "79 minutes ago",
+        "relativeDate": "80 minutes ago",
         "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker",
         "type": "feat",
         "badge": "Feat",
@@ -177,23 +194,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "date": "2026-11-04 23:44:24 +0530",
         "relativeDate": "6 weeks ago",
         "message": "feat(spatialcanvas): complete enterprise VR architecture overhaul",
-        "type": "feat",
-        "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "42146b9",
-        "fullHash": "42146b902c55714925205c76df9d549df5290270",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-11-04 23:11:31 +0530",
-        "relativeDate": "6 weeks ago",
-        "message": "feat(spatialcanvas-ai): execute recording commands and compile presentation demo walkthrough GIF",
         "type": "feat",
         "badge": "Feat",
         "branch": "main",
