@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-19T19:26:53.596Z",
+  "buildTime": "2026-12-19T19:40:45.531Z",
   "targetBranch": "main",
-  "headCommit": "a537c8f",
+  "headCommit": "18c5587",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "18c5587",
+      "fullHash": "18c558745a83ad0ada843e099f9657e16d331643",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-20 01:10:10 +0530",
+      "relativeDate": "35 seconds ago",
+      "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing"
+    },
     {
       "hash": "a537c8f",
       "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 00:56:18 +0530",
-      "relativeDate": "35 seconds ago",
+      "relativeDate": "14 minutes ago",
       "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful"
     },
     {
@@ -59,14 +67,6 @@
       "date": "2026-12-19 10:43:31 +0530",
       "relativeDate": "14 hours ago",
       "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages"
-    },
-    {
-      "hash": "ec3e802",
-      "fullHash": "ec3e8022d2033d083d96db06db9202a3ae267ea6",
-      "author": "Abhijeet Raut",
-      "date": "2026-12-19 09:48:31 +0530",
-      "relativeDate": "15 hours ago",
-      "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization"
     }
   ],
   "systemsCount": 18,
