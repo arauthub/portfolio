@@ -107,10 +107,14 @@ def render_message(
         if u:
             e_invite_urls.append(u)
 
+    is_marathi = bool(re.search(r"[\u0900-\u097F]", template_body or ""))
+
     if len(e_invite_urls) == 1:
-        e_invite_line = f"💌 *E-Invite Card:* {e_invite_urls[0]}\n"
+        label = "निमंत्रण पत्रिका" if is_marathi else "E-Invite Card"
+        e_invite_line = f"💌 *{label}:* {e_invite_urls[0]}\n"
     elif len(e_invite_urls) > 1:
-        e_invite_line = "💌 *E-Invite Cards:*\n" + "\n".join(e_invite_urls) + "\n"
+        label = "निमंत्रण पत्रिका" if is_marathi else "E-Invite Cards"
+        e_invite_line = f"💌 *{label}:*\n" + "\n".join(e_invite_urls) + "\n"
     else:
         e_invite_line = ""
 
@@ -123,6 +127,8 @@ def render_message(
     address = (primary.get("venue_address") or "").strip()
     maps_url = (primary.get("maps_url") or "").strip()
     dress_code = (primary.get("dress_code") or "").strip()
+    map_label = "लोकेशन" if is_marathi else "Map"
+    dress_label = "पेहराव" if is_marathi else "Dress Code"
 
     replacements = {
         "salutation": salutation,
@@ -136,9 +142,9 @@ def render_message(
         "address": address,
         "address_line": f"   {address}\n" if address else "",
         "maps_url": maps_url,
-        "maps_line": f"🗺️ *Map:* {maps_url}\n" if maps_url else "",
+        "maps_line": f"🗺️ *{map_label}:* {maps_url}\n" if maps_url else "",
         "dress_code": dress_code,
-        "dress_code_line": f"👗 *Dress Code:* {dress_code}\n" if dress_code else "",
+        "dress_code_line": f"👗 *{dress_label}:* {dress_code}\n" if dress_code else "",
         "e_invite_url": e_invite_urls[0] if e_invite_urls else "",
         "e_invite_line": e_invite_line,
         "events_block": events_block,

@@ -1293,7 +1293,9 @@ async function copyBroadcastPayload() {
   const numbers = selected.map((g) => g.whatsapp_e164).join(", ");
   const rawMsg = ($("#q-message-text")?.value || "").trim();
   // Remove single-guest greeting line so it reads cleanly in a WhatsApp Broadcast List
-  const genericMsg = rawMsg.replace(/^(नमस्कार|Dear|Hello|Hi)[^\n]*,\s*\n+/i, "").trim();
+  const genericMsg = rawMsg
+    .replace(/^(सस्नेह नमस्कार|नमस्कार|Dear|Hello|Hi)[^\n]*\n+/im, "")
+    .trim();
   const payload = `NUMBERS (${selected.length}):\n${numbers}\n\nMESSAGE:\n${genericMsg}`;
   await copyText(payload);
 }

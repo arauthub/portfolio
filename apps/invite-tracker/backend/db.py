@@ -187,20 +187,21 @@ DEFAULT_TEMPLATES = [
         "is_default": 1,
         "body": (
             "🌸 *स्नेह निमंत्रण* 🌸\n\n"
-            "नमस्कार {{greeting}},\n\n"
-            "आमच्या कुटुंबातील दोन खास आनंदसोहळ्यांच्या निमित्ताने आपण सर्वांना सस्नेह आमंत्रण!\n\n"
-            "*आमची ज्येष्ठ लेक आर्या हिचा पाचवा वाढदिवस*\n"
+            "सस्नेह नमस्कार *{{greeting}}* 🙏\n\n"
+            "आमच्या घरचा आनंद आपल्यासोबत वाटून घेण्याची एक गोड संधी!\n"
+            "आमच्या कुटुंबातील दोन खास आनंदसोहळ्यांचे आपणांस सहकुटुंब सस्नेह निमंत्रण:\n\n"
+            "🎂 *आमची ज्येष्ठ लेक आर्या हिचा पाचवा वाढदिवस*\n"
             "आणि\n"
-            "*आमच्या धाकट्या लेकीचा नामकरण सोहळा*\n\n"
-            "या दोन्ही आनंदसोहळ्यांना आपण सहकुटुंब उपस्थित राहून आर्या व आमच्या धाकट्या लेकीस "
-            "शुभाशीर्वाद द्यावेत, ही नम्र विनंती.\n\n"
+            "👶 *आमच्या धाकट्या लेकीचा नामकरण सोहळा*\n\n"
+            "या दोन्ही मंगल सोहळ्यांना आपण सहकुटुंब उपस्थित राहून आर्या व आमच्या धाकट्या लेकीला "
+            "भरभरून शुभाशीर्वाद द्यावेत, हीच नम्र विनंती.\n\n"
             "📅 *शुक्रवार, २५ डिसेंबर २०२६*\n"
             "🕔 *सायंकाळी ५ वाजल्यापासून*\n"
-            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ.\n"
+            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ\n"
             "{{maps_line}}"
             "{{e_invite_line}}\n"
-            "आपलेच,\n"
-            "*राऊत परिवार* ❤️"
+            "आपल्या प्रेमाच्या व आशीर्वादाच्या प्रतीक्षेत,\n"
+            "*{{family_signature}}* ❤️"
         ),
     },
     {
@@ -209,16 +210,17 @@ DEFAULT_TEMPLATES = [
         "is_default": 1,
         "body": (
             "🌸 *स्नेह निमंत्रण* 🌸\n\n"
-            "नमस्कार {{greeting}},\n\n"
-            "आमच्या कुटुंबातील खास आनंदसोहळ्याच्या निमित्ताने आपण सर्वांना सस्नेह आमंत्रण!\n\n"
-            "*आमची ज्येष्ठ लेक आर्या हिचा पाचवा वाढदिवस*\n\n"
-            "या आनंदसोहळ्याला आपण सहकुटुंब उपस्थित राहून आर्यास शुभाशीर्वाद द्यावेत, ही नम्र विनंती.\n\n"
+            "सस्नेह नमस्कार *{{greeting}}* 🙏\n\n"
+            "आमच्या घरचा आनंद आपल्यासोबत साजरा करण्यासाठी आपणास सहकुटुंब सस्नेह निमंत्रण:\n\n"
+            "🎂 *आमची ज्येष्ठ लेक आर्या हिचा पाचवा वाढदिवस*\n\n"
+            "या आनंदी सोहळ्याला आपण सहकुटुंब उपस्थित राहून आर्याला भरभरून शुभाशीर्वाद द्यावेत, "
+            "हीच नम्र विनंती.\n\n"
             "📅 *शुक्रवार, २५ डिसेंबर २०२६*\n"
             "🕔 *सायंकाळी ५ वाजल्यापासून*\n"
-            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ.\n"
+            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ\n"
             "{{maps_line}}"
             "{{e_invite_line}}\n"
-            "आपलेच,\n"
+            "आपल्या प्रेमाच्या व आशीर्वादाच्या प्रतीक्षेत,\n"
             "*{{family_signature}}* ❤️"
         ),
     },
@@ -228,17 +230,18 @@ DEFAULT_TEMPLATES = [
         "is_default": 1,
         "body": (
             "🌸 *स्नेह निमंत्रण* 🌸\n\n"
-            "नमस्कार {{greeting}},\n\n"
-            "आमच्या कुटुंबातील खास आनंदसोहळ्याच्या निमित्ताने आपण सर्वांना सस्नेह आमंत्रण!\n\n"
-            "*आमच्या धाकट्या लेकीचा नामकरण सोहळा*\n\n"
-            "या आनंदसोहळ्याला आपण सहकुटुंब उपस्थित राहून आमच्या धाकट्या लेकीस शुभाशीर्वाद द्यावेत, "
-            "ही नम्र विनंती.\n\n"
+            "सस्नेह नमस्कार *{{greeting}}* 🙏\n\n"
+            "वडिलधाऱ्यांच्या व ईश्वराच्या आशीर्वादाने, आमच्या घरी आलेल्या चिमुकलीच्या "
+            "मंगल सोहळ्याचे आपणास सहकुटुंब सस्नेह निमंत्रण:\n\n"
+            "👶 *आमच्या धाकट्या लेकीचा नामकरण सोहळा*\n\n"
+            "या मंगल सोहळ्याला आपण सहकुटुंब उपस्थित राहून आमच्या चिमुकलीला "
+            "भरभरून शुभाशीर्वाद द्यावेत, हीच नम्र विनंती.\n\n"
             "📅 *शुक्रवार, २५ डिसेंबर २०२६*\n"
             "🕔 *सायंकाळी ५ वाजल्यापासून*\n"
-            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ.\n"
+            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ\n"
             "{{maps_line}}"
             "{{e_invite_line}}\n"
-            "आपलेच,\n"
+            "आपल्या प्रेमाच्या व आशीर्वादाच्या प्रतीक्षेत,\n"
             "*{{family_signature}}* ❤️"
         ),
     },
@@ -247,13 +250,15 @@ DEFAULT_TEMPLATES = [
         "event_scope": "reminder",
         "is_default": 1,
         "body": (
-            "नमस्कार {{greeting}} 🙏\n\n"
-            "स्नेहपूर्ण आठवण — *आर्याचा पाचवा वाढदिवस* आणि *धाकट्या लेकीचा नामकरण सोहळा*:\n\n"
+            "सस्नेह नमस्कार *{{greeting}}* 🙏\n\n"
+            "एक छोटीशी स्नेहपूर्ण आठवण — *आर्याचा पाचवा वाढदिवस* आणि "
+            "*धाकट्या लेकीचा नामकरण सोहळा* जवळ आला आहे!\n\n"
             "📅 *शुक्रवार, २५ डिसेंबर २०२६*\n"
             "🕔 *सायंकाळी ५ वाजल्यापासून*\n"
-            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ.\n"
+            "📍 *स्थळ:* लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ\n"
             "{{maps_line}}\n"
-            "कृपया आपण सहकुटुंब उपस्थित राहणार आहात का, हे कळवावे. आपल्या उपस्थितीची आतुरतेने वाट पाहत आहोत! ❤️\n\n"
+            "आपण सहकुटुंब येत आहात ना? कृपया सोयीने कळवा — आपल्या स्वागतासाठी आम्ही "
+            "आतुरतेने वाट पाहत आहोत! ❤️\n\n"
             "आपलेच,\n"
             "*{{family_signature}}*"
         ),
@@ -263,9 +268,10 @@ DEFAULT_TEMPLATES = [
         "event_scope": "thank_you",
         "is_default": 1,
         "body": (
-            "नमस्कार {{greeting}} 🙏❤️\n\n"
+            "सस्नेह नमस्कार *{{greeting}}* 🙏❤️\n\n"
             "आर्याचा पाचवा वाढदिवस आणि आमच्या धाकट्या लेकीच्या नामकरण सोहळ्याला उपस्थित राहून "
-            "आपण दिलेल्या प्रेमाबद्दल व शुभाशीर्वादांबद्दल मनःपूर्वक धन्यवाद!\n\n"
+            "आपण दिलेल्या प्रेमामुळे व शुभाशीर्वादांमुळे आमच्या आनंदाला अधिकच उजाळा आला.\n\n"
+            "आपल्या आपुलकीबद्दल आणि सदिच्छांबद्दल मनःपूर्वक धन्यवाद! 🌸\n\n"
             "आपलेच,\n"
             "*{{family_signature}}*"
         ),
@@ -276,20 +282,20 @@ DEFAULT_TEMPLATES = [
         "is_default": 0,
         "body": (
             "🌸 *Warm Invitation* 🌸\n\n"
-            "Dear {{greeting}},\n\n"
-            "With immense joy, we warmly invite you and your family to celebrate "
-            "two special milestones with us!\n\n"
-            "*Our Elder Daughter Aarya's 5th Birthday*\n"
+            "Dear *{{greeting}}*,\n\n"
+            "Some joys are meant to be shared with the people we love most!\n"
+            "We warmly invite you and your family to celebrate two cherished milestones with us:\n\n"
+            "🎂 *Our Elder Daughter Aarya's 5th Birthday*\n"
             "and\n"
-            "*Our Younger Daughter's Naming Ceremony*\n\n"
-            "We humbly request your gracious presence to bless Aarya and our little one "
-            "on this joyful occasion.\n\n"
+            "👶 *Our Younger Daughter's Naming Ceremony*\n\n"
+            "Your gracious presence and heartfelt blessings for Aarya and our little one "
+            "will make this evening truly unforgettable.\n\n"
             "📅 *Friday, 25 December 2026*\n"
             "🕔 *5:00 PM onwards*\n"
-            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy.\n"
+            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy\n"
             "{{maps_line}}"
             "{{e_invite_line}}\n"
-            "With love,\n"
+            "Eagerly awaiting your presence & blessings,\n"
             "*Raut Family* ❤️"
         ),
     },
@@ -299,17 +305,17 @@ DEFAULT_TEMPLATES = [
         "is_default": 0,
         "body": (
             "🌸 *Warm Invitation* 🌸\n\n"
-            "Dear {{greeting}},\n\n"
-            "With immense joy, we warmly invite you and your family to celebrate "
-            "a special milestone with us!\n\n"
-            "*Our Elder Daughter Aarya's 5th Birthday*\n\n"
-            "We humbly request your gracious presence to bless Aarya on this joyful occasion.\n\n"
+            "Dear *{{greeting}}*,\n\n"
+            "We would love to share our joy with you and your family as we celebrate:\n\n"
+            "🎂 *Our Elder Daughter Aarya's 5th Birthday*\n\n"
+            "Your presence, smiles, and blessings will make Aarya's special day "
+            "even brighter and unforgettable.\n\n"
             "📅 *Friday, 25 December 2026*\n"
             "🕔 *5:00 PM onwards*\n"
-            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy.\n"
+            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy\n"
             "{{maps_line}}"
             "{{e_invite_line}}\n"
-            "With love,\n"
+            "Eagerly awaiting your presence & blessings,\n"
             "*Raut Family* ❤️"
         ),
     },
@@ -319,18 +325,17 @@ DEFAULT_TEMPLATES = [
         "is_default": 0,
         "body": (
             "🌸 *Warm Invitation* 🌸\n\n"
-            "Dear {{greeting}},\n\n"
-            "With immense joy, we warmly invite you and your family to celebrate "
-            "a special milestone with us!\n\n"
-            "*Our Younger Daughter's Naming Ceremony*\n\n"
-            "We humbly request your gracious presence to bless our little one "
-            "on this joyful occasion.\n\n"
+            "Dear *{{greeting}}*,\n\n"
+            "With gratitude and joy, we invite you and your family to join us "
+            "and bless our little angel at:\n\n"
+            "👶 *Our Younger Daughter's Naming Ceremony*\n\n"
+            "Your gracious presence and warm blessings will mean the world to our family.\n\n"
             "📅 *Friday, 25 December 2026*\n"
             "🕔 *5:00 PM onwards*\n"
-            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy.\n"
+            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy\n"
             "{{maps_line}}"
             "{{e_invite_line}}\n"
-            "With love,\n"
+            "Eagerly awaiting your presence & blessings,\n"
             "*Raut Family* ❤️"
         ),
     },
@@ -339,15 +344,14 @@ DEFAULT_TEMPLATES = [
         "event_scope": "reminder",
         "is_default": 0,
         "body": (
-            "Hello {{greeting}}! 😊\n\n"
-            "Just a gentle reminder for *Aarya's 5th Birthday* and "
-            "*our younger daughter's Naming Ceremony*:\n\n"
+            "Dear *{{greeting}}* 😊\n\n"
+            "A warm little reminder — *Aarya's 5th Birthday* and "
+            "*our younger daughter's Naming Ceremony* are almost here!\n\n"
             "📅 *Friday, 25 December 2026*\n"
             "🕔 *5:00 PM onwards*\n"
-            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy.\n"
+            "📍 *Venue:* Laxminagar, Nimgaon Ketki, Near Ram Dairy\n"
             "{{maps_line}}\n"
-            "Kindly let us know if you and your family will be joining us. "
-            "We look forward to celebrating together! ❤️\n\n"
+            "Do let us know when you get a moment — we'd truly love to welcome you and your family! ❤️\n\n"
             "With love,\n"
             "*Raut Family*"
         ),
@@ -357,10 +361,10 @@ DEFAULT_TEMPLATES = [
         "event_scope": "thank_you",
         "is_default": 0,
         "body": (
-            "Dear {{greeting}}, 🙏❤️\n\n"
-            "Thank you so much for joining us and showering your love and blessings on "
-            "Aarya and our little one. Having you celebrate with us meant the world to our family!\n\n"
-            "With gratitude,\n"
+            "Dear *{{greeting}}*, 🙏❤️\n\n"
+            "Thank you from the bottom of our hearts for joining us and showering so much love "
+            "and blessings on Aarya and our little one. You made the celebration truly memorable! 🌸\n\n"
+            "With warmth & gratitude,\n"
             "*Raut Family*"
         ),
     },

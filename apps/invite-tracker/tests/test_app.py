@@ -90,6 +90,17 @@ def test_template_rendering_and_wa_url():
     assert "%F0%9F%8C%B8" in web_url  # 🌸
     assert "%E2%9D%A4%EF%B8%8F" in web_url  # ❤️
 
+    mr_msg = render_message(
+        "सस्नेह नमस्कार *{{greeting}}* 🙏\n{{maps_line}}{{e_invite_line}}",
+        {"salutation": "", "full_name": "पाटील परिवार"},
+        events,
+        "birthday",
+        "राऊत परिवार",
+    )
+    assert "लोकेशन:" in mr_msg
+    assert "निमंत्रण पत्रिका:" in mr_msg
+    assert "*Map:*" not in mr_msg
+
 
 @pytest.fixture()
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
