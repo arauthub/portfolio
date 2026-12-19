@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-19T19:26:18.596461+00:00"
+    pushed_at: "2026-12-19T19:40:11.024750+00:00"
   },
   activeBranch: "main",
-  headCommit: "4ada64c",
+  headCommit: "a537c8f",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -33,6 +33,23 @@ export const STATIC_GIT_SNAPSHOT = {
     ]
   },
   commits: [
+    {
+        "hash": "a537c8f",
+        "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 00:56:18 +0530",
+        "relativeDate": "14 minutes ago",
+        "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
     {
         "hash": "4ada64c",
         "fullHash": "4ada64c4d88f4d726c1e95e43bd087c22b6b602f",
@@ -177,23 +194,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "date": "2026-12-19 09:46:32 +0530",
         "relativeDate": "15 hours ago",
         "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker",
-        "type": "feat",
-        "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "8ef3048",
-        "fullHash": "8ef30483426001638c0f4eef73fb91031dad7db0",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-11-05 00:19:27 +0530",
-        "relativeDate": "6 weeks ago",
-        "message": "feat(spatialcanvas): generate complete video visuals suite, master 1080p MP4, and storyboard",
         "type": "feat",
         "badge": "Feat",
         "branch": "main",

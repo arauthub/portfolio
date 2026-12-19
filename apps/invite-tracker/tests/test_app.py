@@ -91,14 +91,14 @@ def test_template_rendering_and_wa_url():
     assert "%E2%9D%A4%EF%B8%8F" in web_url  # ❤️
 
     mr_msg = render_message(
-        "सस्नेह नमस्कार *{{greeting}}* 🙏\n{{maps_line}}{{e_invite_line}}",
+        "नमस्कार {{greeting}} 🙏\n{{maps_line}}{{e_invite_line}}",
         {"salutation": "", "full_name": "पाटील परिवार"},
         events,
         "birthday",
         "राऊत परिवार",
     )
-    assert "लोकेशन:" in mr_msg
-    assert "निमंत्रण पत्रिका:" in mr_msg
+    assert "🗺️ https://maps.google.com/?q=pune" in mr_msg
+    assert "💌 निमंत्रण पत्रिका:\nhttps://example.com/card.jpg" in mr_msg
     assert "*Map:*" not in mr_msg
 
     # Language-aware e-invite URL switching (lang=mr <-> lang=en)
