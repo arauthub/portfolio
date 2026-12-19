@@ -15,9 +15,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Copy application code and static assets
+# Copy application code, static assets, and bundled default invitation cards
 COPY backend ./backend
 COPY frontend ./frontend
+COPY assets ./assets
 COPY sample_guests.csv ./sample_guests.csv
 
 # Persistent data directory (SQLite DB + uploaded Marathi/English card images)

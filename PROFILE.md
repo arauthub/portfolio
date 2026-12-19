@@ -119,6 +119,11 @@ Here are highlights from my public [**All-Projects**](https://github.com/arauthu
 * **Category**: Fullstack App / Distributed Service
 * High-performance enterprise project showcasing modern engineering standards.
 
+
+### 🚀 [Gemma Invite Assistant](https://github.com/arauthub/All-Projects/tree/main/apps/gemma-invite-assistant)
+* **Category**: Fullstack App / Distributed Service
+* High-performance enterprise project showcasing modern engineering standards.
+
 ## 💼 Career Snapshot
 
 * **Lead Software Engineer & Solutions Architect** — *Cybage Software* (2017 – Present / Current)

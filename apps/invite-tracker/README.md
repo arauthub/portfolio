@@ -22,7 +22,7 @@ docker compose up -d --build
 ```
 
 Open **http://127.0.0.1:8010** in your browser (or your machine's local IP on your phone over Wi-Fi).
-Your SQLite database and uploaded invitation cards persist in `./data` (mounted into `/app/data` and gitignored so guest phone numbers are never committed).
+The latest Marathi and English invitation cards are bundled in `assets/` out of the box. Your SQLite database and any runtime card replacements persist in `./data` (mounted into `/app/data` and gitignored so guest phone numbers are never committed).
 
 To stop the container:
 ```bash

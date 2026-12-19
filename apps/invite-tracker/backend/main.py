@@ -60,16 +60,18 @@ app = FastAPI(
 
 FRONTEND_DIR = BASE_DIR / "frontend"
 CARD_IMAGE_DIR = BASE_DIR / "data"
+DEFAULT_ASSETS_DIR = BASE_DIR / "assets"
 CARD_ALLOWED_EXTS = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 
 
 def _find_card_image(lang: str = "mr") -> Optional[Path]:
     safe_lang = "en" if (lang or "mr").lower() == "en" else "mr"
     prefix = "invite-card-en" if safe_lang == "en" else "invite-card"
-    for ext in (".jpg", ".jpeg", ".png", ".webp"):
-        p = CARD_IMAGE_DIR / f"{prefix}{ext}"
-        if p.exists():
-            return p
+    for base_dir in (CARD_IMAGE_DIR, DEFAULT_ASSETS_DIR):
+        for ext in (".jpg", ".jpeg", ".png", ".webp"):
+            p = base_dir / f"{prefix}{ext}"
+            if p.exists():
+                return p
     return None
 
 

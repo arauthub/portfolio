@@ -18,10 +18,13 @@ FastAPI Backend (Python 3.12, Uvicorn)
   └── backend/main.py        REST API, bulk-send orchestration, webhooks, static UI
         │
         ▼
+Bundled Default Assets: ./assets/
+  ├── invite-card.jpg        Latest Marathi invitation card image (committed)
+  └── invite-card-en.jpg     Latest English invitation card image (committed)
+
 Persistent Volume: ./data/
   ├── invites.db             SQLite database (gitignored)
-  ├── invite-card.jpg        Marathi invitation card image (gitignored)
-  └── invite-card-en.jpg     English invitation card image (gitignored)
+  └── invite-card*.jpg       Optional runtime override uploaded via UI (gitignored)
 ```
 
 ## 3. Data Model (SQLite)
