@@ -101,6 +101,34 @@ def test_template_rendering_and_wa_url():
     assert "निमंत्रण पत्रिका:" in mr_msg
     assert "*Map:*" not in mr_msg
 
+    # Language-aware e-invite URL switching (lang=mr <-> lang=en)
+    lang_events = {
+        "birthday": {
+            **events["birthday"],
+            "e_invite_url": "https://invite.129-153-31-130.sslip.io/api/card-image?lang=mr&v=1797657236",
+        },
+        "naming_ceremony": {
+            **events["naming_ceremony"],
+            "e_invite_url": "https://invite.129-153-31-130.sslip.io/api/card-image?lang=mr&v=1797657236",
+        },
+    }
+    en_lang_msg = render_message(
+        "Dear *{{greeting}}*,\n{{e_invite_line}}",
+        {"salutation": "Mr.", "full_name": "Raut"},
+        lang_events,
+        "both",
+        "Raut Family",
+    )
+    assert "lang=en&v=1797657236" in en_lang_msg
+    mr_lang_msg = render_message(
+        "सस्नेह नमस्कार *{{greeting}}*,\n{{e_invite_line}}",
+        {"salutation": "श्री.", "full_name": "राऊत"},
+        lang_events,
+        "both",
+        "राऊत परिवार",
+    )
+    assert "lang=mr&v=1797657236" in mr_lang_msg
+
 
 def test_salutation_formatting(client: TestClient):
     assert format_salutation("Mr") == "Mr."

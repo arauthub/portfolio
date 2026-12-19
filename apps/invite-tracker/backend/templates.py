@@ -148,6 +148,15 @@ def render_message(
 
     is_marathi = bool(re.search(r"[\u0900-\u097F]", template_body or ""))
 
+    def _localize_card_url(url: str) -> str:
+        if "lang=" not in url:
+            return url
+        if is_marathi:
+            return re.sub(r"([?&]lang=)(?:en|mr)\b", r"\1mr", url)
+        return re.sub(r"([?&]lang=)(?:en|mr)\b", r"\1en", url)
+
+    e_invite_urls = [_localize_card_url(u) for u in e_invite_urls]
+
     if len(e_invite_urls) == 1:
         label = "निमंत्रण पत्रिका" if is_marathi else "E-Invite Card"
         e_invite_line = f"💌 *{label}:* {e_invite_urls[0]}\n"
