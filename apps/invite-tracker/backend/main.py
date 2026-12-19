@@ -1857,4 +1857,4 @@ def serve_index():
     index_file = FRONTEND_DIR / "index.html"
     if not index_file.exists():
         return PlainTextResponse("Frontend not found", status_code=404)
-    return FileResponse(str(index_file))
+    return FileResponse(str(index_file), headers={"Cache-Control": "no-cache"})

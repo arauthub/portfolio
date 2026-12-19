@@ -76,20 +76,41 @@ async function api(url, options = {}) {
   return data;
 }
 
+let lastFocusedBeforeModal = null;
+
 function openModal(id) {
   const el = document.getElementById(id);
-  if (el) {
-    el.classList.add("open");
-    el.setAttribute("aria-hidden", "false");
+  if (!el) return;
+  lastFocusedBeforeModal = document.activeElement;
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+  const dialog = el.querySelector('[role="dialog"]');
+  if (dialog) {
+    const firstFocusable = dialog.querySelector(
+      'button:not([disabled]), [href], input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled])'
+    );
+    setTimeout(() => (firstFocusable || dialog).focus(), 10);
   }
 }
 
 function closeModal(id) {
   const el = document.getElementById(id);
-  if (el) {
-    el.classList.remove("open");
-    el.setAttribute("aria-hidden", "true");
+  if (!el) return;
+  el.classList.remove("open");
+  el.setAttribute("aria-hidden", "true");
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+    lastFocusedBeforeModal.focus();
+    lastFocusedBeforeModal = null;
   }
+}
+
+function closeTopOpenModal() {
+  const openModals = $$(".modal-backdrop.open");
+  if (openModals.length) {
+    closeModal(openModals[openModals.length - 1].id);
+    return true;
+  }
+  return false;
 }
 
 function formatDateTime(iso) {
@@ -139,6 +160,9 @@ function switchTab(tabName) {
     const active = t.dataset.tab === tabName;
     t.classList.toggle("active", active);
     t.setAttribute("aria-selected", active ? "true" : "false");
+    if (active && typeof t.scrollIntoView === "function") {
+      t.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+    }
   });
   $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
 
@@ -367,7 +391,11 @@ function bindEvents() {
   );
 
   $("#btn-add-guest-top").addEventListener("click", () => openGuestModal());
-  $("#btn-add-guest").addEventListener("click", () => openGuestModal());
+  const addGuestSecondary = $("#btn-add-guest");
+  if (addGuestSecondary) addGuestSecondary.addEventListener("click", () => openGuestModal());
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeTopOpenModal();
+  });
   $("#btn-empty-add").addEventListener("click", () => openGuestModal());
   $("#btn-empty-import").addEventListener("click", () => openImportModal());
   $("#btn-empty-settings").addEventListener("click", () => switchTab("settings"));
@@ -714,20 +742,20 @@ function renderGuestsTable() {
 
       return `
       <tr>
-        <td>
+        <td data-label="Guest / Family">
           <div class="guest-name">${esc(displayName)}</div>
           <div class="guest-meta">${esc(metaBits.join(" · ") || "Local")}</div>
           ${g.notes ? `<div class="guest-meta">📝 ${esc(g.notes.slice(0, 60))}</div>` : ""}
         </td>
-        <td>${phoneHtml}</td>
-        <td>
+        <td data-label="WhatsApp Mobile">${phoneHtml}</td>
+        <td data-label="Group &amp; Pax">
           <span class="badge badge-neutral">${esc(g.group_category)}</span>
           <span class="badge badge-neutral">${esc(g.host_side)}</span>
           <div class="guest-meta">${g.default_adults}A + ${g.default_kids}K · ${esc(g.dietary_pref)}</div>
         </td>
-        <td>${renderEventCell(g, "naming_ceremony")}</td>
-        <td>${renderEventCell(g, "birthday")}</td>
-        <td class="col-actions">
+        <td data-label="Naming Ceremony">${renderEventCell(g, "naming_ceremony")}</td>
+        <td data-label="Birthday">${renderEventCell(g, "birthday")}</td>
+        <td data-label="Actions" class="col-actions">
           <div class="row-actions">
             ${g.whatsapp_e164 ? `<button class="btn btn-wa btn-sm" data-action="send" data-id="${g.id}" type="button">WhatsApp</button>` : ""}
             <button class="btn btn-secondary btn-sm" data-action="detail" data-id="${g.id}" type="button">Details</button>
@@ -923,6 +951,7 @@ async function openDetailModal(guestId) {
       const inv = g.invitations?.[slug];
       if (!inv) return "";
       const title = slug === "birthday" ? "Daughter's Birthday" : "Naming Ceremony";
+      const lid = `det-${slug}`;
       return `
         <div class="detail-event-box" data-det-slug="${slug}">
           <div class="card-title-row">
@@ -931,20 +960,20 @@ async function openDetailModal(guestId) {
           </div>
           ${inv.is_invited ? `
           <div class="form-grid">
-            <div class="field"><label>Invite Status</label>
-              <select class="select" data-f="invite_status">${state.config.enums.invite_statuses.map((s) => `<option ${s === inv.invite_status ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+            <div class="field"><label for="${lid}-ist">Invite Status</label>
+              <select id="${lid}-ist" class="select" data-f="invite_status">${state.config.enums.invite_statuses.map((s) => `<option ${s === inv.invite_status ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
             </div>
-            <div class="field"><label>RSVP Status</label>
-              <select class="select" data-f="rsvp_status">${state.config.enums.rsvp_statuses.map((s) => `<option ${s === inv.rsvp_status ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+            <div class="field"><label for="${lid}-rsvp">RSVP Status</label>
+              <select id="${lid}-rsvp" class="select" data-f="rsvp_status">${state.config.enums.rsvp_statuses.map((s) => `<option ${s === inv.rsvp_status ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
             </div>
-            <div class="field"><label>Confirmed Adults</label>
-              <input class="input" type="number" min="0" data-f="confirmed_adults" value="${inv.confirmed_adults ?? g.default_adults}" />
+            <div class="field"><label for="${lid}-ad">Confirmed Adults</label>
+              <input id="${lid}-ad" class="input" type="number" min="0" data-f="confirmed_adults" value="${inv.confirmed_adults ?? g.default_adults}" />
             </div>
-            <div class="field"><label>Confirmed Kids</label>
-              <input class="input" type="number" min="0" data-f="confirmed_kids" value="${inv.confirmed_kids ?? g.default_kids}" />
+            <div class="field"><label for="${lid}-kd">Confirmed Kids</label>
+              <input id="${lid}-kd" class="input" type="number" min="0" data-f="confirmed_kids" value="${inv.confirmed_kids ?? g.default_kids}" />
             </div>
-            <div class="field span-2"><label>Blessing / Gift Note</label>
-              <input class="input" data-f="blessing_or_gift_note" value="${esc(inv.blessing_or_gift_note || "")}" placeholder="Optional thank-you note" />
+            <div class="field span-2"><label for="${lid}-note">Blessing / Gift Note</label>
+              <input id="${lid}-note" class="input" data-f="blessing_or_gift_note" value="${esc(inv.blessing_or_gift_note || "")}" placeholder="Optional thank-you note" />
             </div>
             <div class="field checkbox-field">
               <label class="inline-check"><input type="checkbox" data-f="attended" ${inv.attended ? "checked" : ""} /><span>Attended / Checked-in</span></label>
@@ -1549,13 +1578,13 @@ async function loadLogs() {
     .map(
       (l) => `
       <tr>
-        <td style="white-space:nowrap;">${formatDateTime(l.created_at)}</td>
-        <td><strong>${esc(l.full_name)}</strong></td>
-        <td class="mono">${esc(l.recipient_e164)}</td>
-        <td><span class="badge badge-neutral">${esc(l.event_scope)}</span></td>
-        <td><code>${esc(l.provider)}</code></td>
-        <td><span class="badge ${statusBadgeClass(l.status === "sent" ? "Sent" : l.status === "failed" ? "Failed" : "Opened in WA")}">${esc(l.status)}</span></td>
-        <td class="log-msg-cell" title="${esc(l.rendered_message)}">${esc(l.rendered_message)}</td>
+        <td data-label="Time" style="white-space:nowrap;">${formatDateTime(l.created_at)}</td>
+        <td data-label="Guest"><strong>${esc(l.full_name)}</strong></td>
+        <td data-label="Mobile" class="mono">${esc(l.recipient_e164)}</td>
+        <td data-label="Scope"><span class="badge badge-neutral">${esc(l.event_scope)}</span></td>
+        <td data-label="Provider"><code>${esc(l.provider)}</code></td>
+        <td data-label="Status"><span class="badge ${statusBadgeClass(l.status === "sent" ? "Sent" : l.status === "failed" ? "Failed" : "Opened in WA")}">${esc(l.status)}</span></td>
+        <td data-label="Message" class="log-msg-cell" title="${esc(l.rendered_message)}">${esc(l.rendered_message)}</td>
       </tr>`
     )
     .join("");

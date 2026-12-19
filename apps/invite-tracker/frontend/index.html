@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261219" />
 </head>
 <body>
   <div class="app-shell">
@@ -196,10 +196,9 @@
       <section id="tab-guests" class="tab-panel" role="tabpanel">
         <div class="toolbar card">
           <div class="search-row">
-            <input type="search" id="filter-q" class="input search-input" placeholder="Search name, mobile, city, notes…" />
+            <input type="search" id="filter-q" class="input search-input" aria-label="Search guests" placeholder="Search name, mobile, city, notes…" />
             <button class="btn btn-secondary" id="btn-open-import" type="button">Import CSV</button>
             <button class="btn btn-secondary" id="btn-export-json" type="button">Backup JSON</button>
-            <button class="btn btn-primary" id="btn-add-guest" type="button">+ Add Guest</button>
           </div>
           <div class="filter-row">
             <select id="filter-event" class="select" aria-label="Filter by event">
@@ -244,7 +243,7 @@
 
         <div class="card table-card">
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="data-table responsive-table">
               <thead>
                 <tr>
                   <th>Guest / Family</th>
@@ -406,16 +405,16 @@
               <span class="badge badge-naming">naming_ceremony</span>
             </div>
             <div class="form-grid">
-              <div class="field span-2"><label>Event Title</label><input class="input" name="title" required /></div>
-              <div class="field"><label>Daughter's Name</label><input class="input" name="honoree_name" /></div>
-              <div class="field"><label>Event Date</label><input class="input" name="event_date" type="date" /></div>
-              <div class="field"><label>Start Time</label><input class="input" name="start_time" type="time" /></div>
-              <div class="field"><label>End Time</label><input class="input" name="end_time" type="time" /></div>
-              <div class="field span-2"><label>Venue Name</label><input class="input" name="venue_name" placeholder="e.g., Rosewood Banquet Hall" /></div>
-              <div class="field span-2"><label>Venue Address</label><input class="input" name="venue_address" /></div>
-              <div class="field span-2"><label>Google Maps Link</label><input class="input" name="maps_url" type="url" placeholder="https://maps.google.com/..." /></div>
-              <div class="field span-2"><label>Hosted E-Invite Card Link (Image / PDF)</label><input class="input" name="e_invite_url" type="url" placeholder="https://..." /></div>
-              <div class="field span-2"><label>Dress Code</label><input class="input" name="dress_code" /></div>
+              <div class="field span-2"><label for="ev-n-title">Event Title</label><input class="input" id="ev-n-title" name="title" required /></div>
+              <div class="field"><label for="ev-n-honoree">Daughter's Name</label><input class="input" id="ev-n-honoree" name="honoree_name" /></div>
+              <div class="field"><label for="ev-n-date">Event Date</label><input class="input" id="ev-n-date" name="event_date" type="date" /></div>
+              <div class="field"><label for="ev-n-start">Start Time</label><input class="input" id="ev-n-start" name="start_time" type="time" /></div>
+              <div class="field"><label for="ev-n-end">End Time</label><input class="input" id="ev-n-end" name="end_time" type="time" /></div>
+              <div class="field span-2"><label for="ev-n-venue">Venue Name</label><input class="input" id="ev-n-venue" name="venue_name" placeholder="e.g., Rosewood Banquet Hall" /></div>
+              <div class="field span-2"><label for="ev-n-addr">Venue Address</label><input class="input" id="ev-n-addr" name="venue_address" /></div>
+              <div class="field span-2"><label for="ev-n-maps">Google Maps Link</label><input class="input" id="ev-n-maps" name="maps_url" type="url" placeholder="https://maps.google.com/..." /></div>
+              <div class="field span-2"><label for="ev-n-einv">Hosted E-Invite Card Link (Image / PDF)</label><input class="input" id="ev-n-einv" name="e_invite_url" type="url" placeholder="https://..." /></div>
+              <div class="field span-2"><label for="ev-n-dress">Dress Code</label><input class="input" id="ev-n-dress" name="dress_code" /></div>
             </div>
             <div class="form-footer"><button class="btn btn-primary" type="submit">Save Naming Ceremony</button></div>
           </form>
@@ -426,16 +425,16 @@
               <span class="badge badge-birthday">birthday</span>
             </div>
             <div class="form-grid">
-              <div class="field span-2"><label>Event Title</label><input class="input" name="title" required /></div>
-              <div class="field"><label>Daughter's Name</label><input class="input" name="honoree_name" /></div>
-              <div class="field"><label>Event Date</label><input class="input" name="event_date" type="date" /></div>
-              <div class="field"><label>Start Time</label><input class="input" name="start_time" type="time" /></div>
-              <div class="field"><label>End Time</label><input class="input" name="end_time" type="time" /></div>
-              <div class="field span-2"><label>Venue Name</label><input class="input" name="venue_name" placeholder="e.g., Garden Terrace Cafe" /></div>
-              <div class="field span-2"><label>Venue Address</label><input class="input" name="venue_address" /></div>
-              <div class="field span-2"><label>Google Maps Link</label><input class="input" name="maps_url" type="url" placeholder="https://maps.google.com/..." /></div>
-              <div class="field span-2"><label>Hosted E-Invite Card Link (Image / PDF)</label><input class="input" name="e_invite_url" type="url" placeholder="https://..." /></div>
-              <div class="field span-2"><label>Dress Code</label><input class="input" name="dress_code" /></div>
+              <div class="field span-2"><label for="ev-b-title">Event Title</label><input class="input" id="ev-b-title" name="title" required /></div>
+              <div class="field"><label for="ev-b-honoree">Daughter's Name</label><input class="input" id="ev-b-honoree" name="honoree_name" /></div>
+              <div class="field"><label for="ev-b-date">Event Date</label><input class="input" id="ev-b-date" name="event_date" type="date" /></div>
+              <div class="field"><label for="ev-b-start">Start Time</label><input class="input" id="ev-b-start" name="start_time" type="time" /></div>
+              <div class="field"><label for="ev-b-end">End Time</label><input class="input" id="ev-b-end" name="end_time" type="time" /></div>
+              <div class="field span-2"><label for="ev-b-venue">Venue Name</label><input class="input" id="ev-b-venue" name="venue_name" placeholder="e.g., Garden Terrace Cafe" /></div>
+              <div class="field span-2"><label for="ev-b-addr">Venue Address</label><input class="input" id="ev-b-addr" name="venue_address" /></div>
+              <div class="field span-2"><label for="ev-b-maps">Google Maps Link</label><input class="input" id="ev-b-maps" name="maps_url" type="url" placeholder="https://maps.google.com/..." /></div>
+              <div class="field span-2"><label for="ev-b-einv">Hosted E-Invite Card Link (Image / PDF)</label><input class="input" id="ev-b-einv" name="e_invite_url" type="url" placeholder="https://..." /></div>
+              <div class="field span-2"><label for="ev-b-dress">Dress Code</label><input class="input" id="ev-b-dress" name="dress_code" /></div>
             </div>
             <div class="form-footer"><button class="btn btn-primary" type="submit">Save Birthday</button></div>
           </form>
@@ -487,17 +486,17 @@
           <h3>General &amp; WhatsApp Preferences</h3>
           <div class="form-grid-3">
             <div class="field">
-              <label>Default Country Code</label>
-              <input class="input" name="default_country_code" placeholder="91" />
+              <label for="set-cc">Default Country Code</label>
+              <input class="input" id="set-cc" name="default_country_code" placeholder="91" />
               <span class="helper-text">Added automatically to 10-digit numbers (India = 91)</span>
             </div>
             <div class="field">
-              <label>Family Signature</label>
-              <input class="input" name="family_signature" placeholder="e.g., Raut Family" />
+              <label for="set-sig">Family Signature</label>
+              <input class="input" id="set-sig" name="family_signature" placeholder="e.g., Raut Family" />
             </div>
             <div class="field">
-              <label>Guests Invited to Both Events</label>
-              <select class="select" name="combined_invite_preference">
+              <label for="set-pref">Guests Invited to Both Events</label>
+              <select class="select" id="set-pref" name="combined_invite_preference">
                 <option value="combined">Send 1 Combined Invite (Recommended)</option>
                 <option value="separate">Send Separate Invites</option>
               </select>
@@ -527,7 +526,7 @@
             <button class="btn btn-secondary btn-sm" id="btn-refresh-logs" type="button">Refresh</button>
           </div>
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="data-table responsive-table">
               <thead>
                 <tr>
                   <th>Time</th>
@@ -579,16 +578,16 @@
         <input type="hidden" name="guest_id" />
         <div class="form-grid">
           <div class="field">
-            <label>Salutation</label>
-            <input class="input" name="salutation" placeholder="Mr. &amp; Mrs. / Uncle / Didi" />
+            <label for="g-salutation">Salutation</label>
+            <input class="input" id="g-salutation" name="salutation" placeholder="Mr. &amp; Mrs. / Uncle / Didi" />
           </div>
           <div class="field">
-            <label>Full Name *</label>
-            <input class="input" name="full_name" required placeholder="e.g., Ramesh Kulkarni" />
+            <label for="g-full-name">Full Name *</label>
+            <input class="input" id="g-full-name" name="full_name" required placeholder="e.g., Ramesh Kulkarni" />
           </div>
           <div class="field span-2">
-            <label>Mobile Number (WhatsApp)</label>
-            <input class="input mono" name="mobile_raw" placeholder="98765 43210 or +919876543210" autocomplete="off" />
+            <label for="g-mobile">Mobile Number (WhatsApp)</label>
+            <input class="input mono" id="g-mobile" name="mobile_raw" placeholder="98765 43210 or +919876543210" autocomplete="off" />
             <div id="phone-validation-feedback" class="phone-feedback"></div>
             <label id="allow-dup-wrap" class="dup-check" style="display:none;">
               <input type="checkbox" name="allow_duplicate" />
@@ -596,40 +595,40 @@
             </label>
           </div>
           <div class="field">
-            <label>Group Category</label>
-            <select class="select" name="group_category"></select>
+            <label for="g-group">Group Category</label>
+            <select class="select" id="g-group" name="group_category"></select>
           </div>
           <div class="field">
-            <label>Host Side</label>
-            <select class="select" name="host_side"></select>
+            <label for="g-side">Host Side</label>
+            <select class="select" id="g-side" name="host_side"></select>
           </div>
           <div class="field">
-            <label>Invited With</label>
-            <select class="select" name="invited_with"></select>
+            <label for="g-with">Invited With</label>
+            <select class="select" id="g-with" name="invited_with"></select>
           </div>
           <div class="field">
-            <label>Dietary Preference</label>
-            <select class="select" name="dietary_pref"></select>
+            <label for="g-diet">Dietary Preference</label>
+            <select class="select" id="g-diet" name="dietary_pref"></select>
           </div>
           <div class="field">
-            <label>Expected Adults</label>
-            <input class="input" name="default_adults" type="number" min="0" max="50" value="2" />
+            <label for="g-adults">Expected Adults</label>
+            <input class="input" id="g-adults" name="default_adults" type="number" min="0" max="50" value="2" />
           </div>
           <div class="field">
-            <label>Expected Kids</label>
-            <input class="input" name="default_kids" type="number" min="0" max="50" value="0" />
+            <label for="g-kids">Expected Kids</label>
+            <input class="input" id="g-kids" name="default_kids" type="number" min="0" max="50" value="0" />
           </div>
           <div class="field">
-            <label>Invite Channel</label>
-            <select class="select" name="invite_channel"></select>
+            <label for="g-channel">Invite Channel</label>
+            <select class="select" id="g-channel" name="invite_channel"></select>
           </div>
           <div class="field">
-            <label>Printed Card Status</label>
-            <select class="select" name="printed_card_status"></select>
+            <label for="g-card-status">Printed Card Status</label>
+            <select class="select" id="g-card-status" name="printed_card_status"></select>
           </div>
           <div class="field">
-            <label>City</label>
-            <input class="input" name="city" placeholder="e.g., Pune" />
+            <label for="g-city">City</label>
+            <input class="input" id="g-city" name="city" placeholder="e.g., Pune" />
           </div>
           <div class="field checkbox-field">
             <label class="inline-check">
@@ -638,8 +637,8 @@
             </label>
           </div>
           <div class="field span-2">
-            <label>Invite to Events</label>
-            <div class="event-check-row">
+            <span class="field-label-text">Invite to Events</span>
+            <div class="event-check-row" role="group" aria-label="Invite to Events">
               <label class="event-check-pill pill-naming">
                 <input type="checkbox" name="invite_naming_ceremony" checked />
                 <span>Naming Ceremony</span>
@@ -651,8 +650,8 @@
             </div>
           </div>
           <div class="field span-2">
-            <label>Notes</label>
-            <textarea class="input" name="notes" rows="2" placeholder="High chair, allergies, travel arrival, gift note…"></textarea>
+            <label for="g-notes">Notes</label>
+            <textarea class="input" id="g-notes" name="notes" rows="2" placeholder="High chair, allergies, travel arrival, gift note…"></textarea>
           </div>
         </div>
         <div class="modal-foot">
@@ -744,12 +743,12 @@
         <input type="hidden" name="id" />
         <div class="form-grid">
           <div class="field">
-            <label>Template Name *</label>
-            <input class="input" name="name" required />
+            <label for="mt-name">Template Name *</label>
+            <input class="input" id="mt-name" name="name" required />
           </div>
           <div class="field">
-            <label>Event Scope</label>
-            <select class="select" name="event_scope">
+            <label for="mt-scope">Event Scope</label>
+            <select class="select" id="mt-scope" name="event_scope">
               <option value="both">Combined (Both Events)</option>
               <option value="naming_ceremony">Naming Ceremony</option>
               <option value="birthday">Birthday</option>
@@ -758,13 +757,13 @@
             </select>
           </div>
           <div class="field span-2">
-            <label>Message Body *</label>
+            <label for="mt-body">Message Body *</label>
             <div class="placeholder-chips" id="placeholder-chips"></div>
             <textarea class="input mono" name="body" id="mt-body" rows="9" required></textarea>
           </div>
           <div class="field">
-            <label>Meta Cloud API Template Name (optional)</label>
-            <input class="input mono" name="wa_template_name" placeholder="e.g., naming_invite_v1" />
+            <label for="mt-wa-name">Meta Cloud API Template Name (optional)</label>
+            <input class="input mono" id="mt-wa-name" name="wa_template_name" placeholder="e.g., naming_invite_v1" />
           </div>
           <div class="field checkbox-field">
             <label class="inline-check">
@@ -791,7 +790,7 @@
       </div>
       <p class="muted">Supported columns: <code>full_name</code>, <code>salutation</code>, <code>mobile</code>, <code>group</code>, <code>side</code>, <code>adults</code>, <code>kids</code>, <code>diet</code>, <code>city</code>, <code>outstation</code>, <code>invite_birthday</code>, <code>invite_naming_ceremony</code>, <code>notes</code>.</p>
       <div class="import-controls">
-        <input type="file" id="csv-file-input" accept=".csv,text/csv" class="input" />
+        <input type="file" id="csv-file-input" aria-label="Choose CSV file to import" accept=".csv,text/csv" class="input" />
         <label class="inline-check">
           <input type="checkbox" id="csv-skip-dups" checked />
           <span>Skip duplicate phone numbers</span>
@@ -831,6 +830,6 @@
   </div>
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=20261219"></script>
 </body>
 </html>

@@ -1,16 +1,33 @@
 {
-  "buildTime": "2026-12-19T05:13:31.778154+00:00",
+  "buildTime": "2026-12-19T05:24:24.117237+00:00",
   "targetBranch": "main",
-  "headCommit": "ec3e802",
+  "headCommit": "22c7445",
   "gitCommitCount": 12,
   "recentCommits": [
+    {
+      "hash": "22c7445",
+      "fullHash": "22c7445d84fa2e40aaff1168c3870086dcd71635",
+      "author": "Abhijeet Raut",
+      "authorTag": "@arauthub",
+      "date": "2026-12-19 10:43:31 +0530",
+      "relativeDate": "11 minutes ago",
+      "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages",
+      "type": "feat",
+      "badge": "Feat",
+      "branch": "main",
+      "stats": {
+        "additions": 14,
+        "deletions": 2,
+        "filesChanged": 1
+      }
+    },
     {
       "hash": "ec3e802",
       "fullHash": "ec3e8022d2033d083d96db06db9202a3ae267ea6",
       "author": "Abhijeet Raut",
       "authorTag": "@arauthub",
       "date": "2026-12-19 09:48:31 +0530",
-      "relativeDate": "55 minutes ago",
+      "relativeDate": "66 minutes ago",
       "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization",
       "type": "chore",
       "badge": "Chore",
@@ -27,7 +44,7 @@
       "author": "Abhijeet Raut",
       "authorTag": "@arauthub",
       "date": "2026-12-19 09:46:32 +0530",
-      "relativeDate": "57 minutes ago",
+      "relativeDate": "68 minutes ago",
       "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker",
       "type": "feat",
       "badge": "Feat",
@@ -116,23 +133,6 @@
       "message": "feat(spatialcanvas-ai): execute recording commands and compile presentation demo walkthrough GIF",
       "type": "feat",
       "badge": "Feat",
-      "branch": "main",
-      "stats": {
-        "additions": 14,
-        "deletions": 2,
-        "filesChanged": 1
-      }
-    },
-    {
-      "hash": "dcdc1de",
-      "fullHash": "dcdc1de91d8dfb2e0ec006aca556f335da0ede52",
-      "author": "Abhijeet Raut",
-      "authorTag": "@arauthub",
-      "date": "2026-11-04 23:03:02 +0530",
-      "relativeDate": "6 weeks ago",
-      "message": "docs(spatialcanvas-ai): add video presentation script options and inspiration screenshots gallery",
-      "type": "docs",
-      "badge": "Docs",
       "branch": "main",
       "stats": {
         "additions": 14,
