@@ -14,6 +14,9 @@ services:
       DEFAULT_COUNTRY_CODE: ${DEFAULT_COUNTRY_CODE:-91}
       WHATSAPP_PROVIDER: ${WHATSAPP_PROVIDER:-wa_me}
       INVITE_DB_PATH: /app/data/invites.db
+      AUTH_ENABLED: ${AUTH_ENABLED:-true}
+      AUTH_USERNAME: ${AUTH_USERNAME:-admin}
+      AUTH_PASSCODE: ${AUTH_PASSCODE:-raut2026}
     volumes:
       - ./data:/app/data
     healthcheck:

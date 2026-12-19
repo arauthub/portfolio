@@ -161,6 +161,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     db_file = tmp_path / "test_invites.db"
     monkeypatch.setenv("INVITE_DB_PATH", str(db_file))
     monkeypatch.setenv("WHATSAPP_PROVIDER", "wa_me")
+    monkeypatch.setenv("AUTH_ENABLED", "false")
     monkeypatch.delenv("META_WA_ACCESS_TOKEN", raising=False)
     monkeypatch.delenv("META_WA_PHONE_NUMBER_ID", raising=False)
 
@@ -398,3 +399,42 @@ def test_bulk_send_wa_me_and_cloud_api(client: TestClient, monkeypatch: pytest.M
     assert cres.status_code == 200
     assert cres.json()["summary"] == {"total": 2, "ok": 2, "failed": 0, "skipped": 0}
     assert client.get(f"/api/guests/{g1['id']}").json()["invitations"]["birthday"]["invite_status"] == "Sent"
+
+
+def test_login_auth_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("INVITE_DB_PATH", str(tmp_path / "auth_test.db"))
+    monkeypatch.setenv("AUTH_ENABLED", "true")
+    monkeypatch.setenv("AUTH_USERNAME", "rautadmin")
+    monkeypatch.setenv("AUTH_PASSCODE", "secret123")
+    monkeypatch.setenv("AUTH_SECRET", "unit-test-signing-secret")
+
+    import backend.main as main_mod
+
+    importlib.reload(main_mod)
+    main_mod.init_db()
+    auth_client = TestClient(main_mod.app)
+
+    # Unauthenticated '/' redirects to /login; API returns 401
+    r_root = auth_client.get("/", follow_redirects=False)
+    assert r_root.status_code == 302
+    assert r_root.headers["location"] == "/login"
+    assert auth_client.get("/login").status_code == 200
+    assert auth_client.get("/api/guests").status_code == 401
+
+    # Public routes stay accessible without login (health + shared card image)
+    assert auth_client.get("/api/health").status_code == 200
+    assert auth_client.get("/api/card-image?lang=mr").status_code == 200
+
+    # Wrong passcode fails
+    bad = auth_client.post("/api/auth/login", json={"username": "rautadmin", "passcode": "wrong"})
+    assert bad.status_code == 401
+
+    # Valid login sets session cookie and unlocks dashboard + APIs
+    ok = auth_client.post("/api/auth/login", json={"username": "rautadmin", "passcode": "secret123"})
+    assert ok.status_code == 200
+    assert auth_client.get("/", follow_redirects=False).status_code == 200
+    assert auth_client.get("/api/guests").status_code == 200
+
+    # Logout clears session
+    assert auth_client.post("/api/auth/logout").status_code == 200
+    assert auth_client.get("/api/guests").status_code == 401

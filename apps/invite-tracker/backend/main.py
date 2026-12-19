@@ -12,9 +12,18 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+from .auth import (
+    SESSION_COOKIE_NAME,
+    SESSION_TTL_SECONDS,
+    create_session_token,
+    is_auth_enabled,
+    verify_credentials,
+    verify_session_token,
+)
 
 from .db import (
     BASE_DIR,
@@ -62,6 +71,44 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 CARD_IMAGE_DIR = BASE_DIR / "data"
 DEFAULT_ASSETS_DIR = BASE_DIR / "assets"
 CARD_ALLOWED_EXTS = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+
+PUBLIC_PATHS = {
+    "/login",
+    "/api/auth/login",
+    "/api/auth/logout",
+    "/api/auth/status",
+    "/api/health",
+    "/api/card-image",
+    "/api/card-image/info",
+    "/api/webhooks/whatsapp",
+    "/favicon.ico",
+    "/apple-touch-icon.png",
+    "/site.webmanifest",
+}
+
+
+@app.middleware("http")
+async def require_auth_middleware(request: Request, call_next):
+    if not is_auth_enabled():
+        return await call_next(request)
+
+    path = request.url.path
+    if path in PUBLIC_PATHS or path.startswith("/static/"):
+        return await call_next(request)
+
+    user = verify_session_token(request.cookies.get(SESSION_COOKIE_NAME))
+    if user:
+        request.state.auth_user = user
+        return await call_next(request)
+
+    if path.startswith("/api/"):
+        return JSONResponse(status_code=401, content={"detail": "Authentication required"})
+    return RedirectResponse(url="/login", status_code=302)
+
+
+class LoginRequest(BaseModel):
+    username: str
+    passcode: str
 
 
 def _find_card_image(lang: str = "mr") -> Optional[Path]:
@@ -365,6 +412,43 @@ def health() -> Dict[str, Any]:
     return {"status": "ok", "time": utc_now_iso()}
 
 
+@app.get("/api/auth/status")
+def auth_status(request: Request) -> Dict[str, Any]:
+    enabled = is_auth_enabled()
+    user = verify_session_token(request.cookies.get(SESSION_COOKIE_NAME)) if enabled else None
+    return {"auth_enabled": enabled, "authenticated": bool(user) or not enabled, "username": user or ""}
+
+
+@app.post("/api/auth/login")
+def auth_login(payload: LoginRequest, request: Request):
+    if not verify_credentials(payload.username, payload.passcode):
+        raise HTTPException(status_code=401, detail="Invalid username or passcode")
+    username = payload.username.strip()
+    token = create_session_token(username)
+    is_https = (
+        request.headers.get("x-forwarded-proto", "").lower() == "https"
+        or request.url.scheme == "https"
+    )
+    resp = JSONResponse({"ok": True, "username": username})
+    resp.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        max_age=SESSION_TTL_SECONDS,
+        httponly=True,
+        samesite="lax",
+        secure=is_https,
+        path="/",
+    )
+    return resp
+
+
+@app.post("/api/auth/logout")
+def auth_logout():
+    resp = JSONResponse({"ok": True})
+    resp.delete_cookie(key=SESSION_COOKIE_NAME, path="/")
+    return resp
+
+
 @app.get("/api/config")
 def get_config() -> Dict[str, Any]:
     wa_cfg = load_whatsapp_config()
@@ -378,6 +462,9 @@ def get_config() -> Dict[str, Any]:
             "provider": wa_cfg.provider,
             "cloud_api_ready": wa_cfg.cloud_api_ready,
             "api_version": wa_cfg.api_version,
+        },
+        "auth": {
+            "enabled": is_auth_enabled(),
         },
         "card_image": {
             **mr_info,
@@ -1856,6 +1943,16 @@ def serve_manifest():
     if manifest.exists():
         return FileResponse(str(manifest), media_type="application/manifest+json")
     raise HTTPException(status_code=404, detail="Manifest not found")
+
+
+@app.get("/login")
+def serve_login(request: Request):
+    if not is_auth_enabled() or verify_session_token(request.cookies.get(SESSION_COOKIE_NAME)):
+        return RedirectResponse(url="/", status_code=302)
+    login_file = FRONTEND_DIR / "login.html"
+    if not login_file.exists():
+        return PlainTextResponse("Login page not found", status_code=404)
+    return FileResponse(str(login_file), headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/")

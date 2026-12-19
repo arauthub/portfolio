@@ -90,6 +90,10 @@ async function api(url, options = {}) {
     headers["Content-Type"] = "application/json";
   }
   const resp = await fetch(url, { ...options, headers });
+  if (resp.status === 401 && !window.location.pathname.startsWith("/login")) {
+    window.location.href = "/login";
+    throw new Error("Session expired — redirecting to login");
+  }
   const isJson = (resp.headers.get("content-type") || "").includes("application/json");
   const data = isJson ? await resp.json() : await resp.text();
   if (!resp.ok) {
@@ -205,7 +209,16 @@ function switchTab(tabName) {
 
 async function init() {
   state.config = await api("/api/config");
-  const { enums, whatsapp } = state.config;
+  const { enums, whatsapp, auth } = state.config;
+
+  const logoutBtn = $("#btn-logout");
+  if (logoutBtn && auth?.enabled) {
+    logoutBtn.style.display = "inline-flex";
+    logoutBtn.addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      window.location.href = "/login";
+    });
+  }
 
   const pill = $("#provider-pill");
   if (whatsapp.provider === "cloud_api" && whatsapp.cloud_api_ready) {

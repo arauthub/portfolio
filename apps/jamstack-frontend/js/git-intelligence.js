@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-19T19:40:11.024750+00:00"
+    pushed_at: "2026-12-19T19:44:48.908055+00:00"
   },
   activeBranch: "main",
-  headCommit: "a537c8f",
+  headCommit: "18c5587",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "18c5587",
+        "fullHash": "18c558745a83ad0ada843e099f9657e16d331643",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 01:10:10 +0530",
+        "relativeDate": "5 minutes ago",
+        "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing",
+        "type": "feat",
+        "badge": "Feat",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "a537c8f",
         "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 00:56:18 +0530",
-        "relativeDate": "14 minutes ago",
+        "relativeDate": "19 minutes ago",
         "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful",
         "type": "chore",
         "badge": "Chore",
@@ -158,7 +175,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:43:31 +0530",
-        "relativeDate": "14 hours ago",
+        "relativeDate": "15 hours ago",
         "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages",
         "type": "feat",
         "badge": "Feat",
@@ -179,23 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization",
         "type": "chore",
         "badge": "Chore",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "6fbbf35",
-        "fullHash": "6fbbf35edcdc2943adf4ea4039d7550d70ab9929",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 09:46:32 +0530",
-        "relativeDate": "15 hours ago",
-        "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker",
-        "type": "feat",
-        "badge": "Feat",
         "branch": "main",
         "stats": {
             "additions": 14,

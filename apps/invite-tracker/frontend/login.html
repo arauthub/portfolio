@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sign In — स्नेह निमंत्रण | Raut Family Invite Tracker</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#a93f57" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261219d" />
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="card login-card" aria-labelledby="login-heading">
+      <div class="login-top-accent" aria-hidden="true"></div>
+      <div class="login-brand">
+        <img class="brand-mark-img login-logo" src="/static/favicon.svg" alt="Raut Family Celebration Crest" width="58" height="58" />
+        <span class="badge badge-birthday">🌸 स्नेह निमंत्रण</span>
+        <h1 id="login-heading">Celebration Invite Tracker</h1>
+        <p class="subtitle">आर्याचा ५ वा वाढदिवस &amp; नामकरण सोहळा · राऊत परिवार</p>
+      </div>
+
+      <div id="login-error" class="alert-banner alert-danger" role="alert" style="display:none;"></div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input
+            class="input"
+            id="login-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            required
+            autofocus
+            placeholder="Enter username"
+          />
+        </div>
+
+        <div class="field">
+          <label for="login-passcode">Passcode</label>
+          <div class="password-wrap">
+            <input
+              class="input"
+              id="login-passcode"
+              name="passcode"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter passcode"
+            />
+            <button
+              type="button"
+              id="btn-toggle-pass"
+              class="btn btn-ghost btn-sm password-toggle"
+              aria-label="Show passcode"
+            >Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary btn-lg login-submit">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="login-footer-note">
+        <div class="footer-gold-rule" style="margin:18px 0 12px;" aria-hidden="true"></div>
+        <p class="helper-text" style="text-align:center;margin:0;text-wrap:balance;">
+          Private guest &amp; WhatsApp invite manager · <strong style="white-space:nowrap;">राऊत परिवार ❤️</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("login-form");
+      const errBox = document.getElementById("login-error");
+      const passInput = document.getElementById("login-passcode");
+      const toggleBtn = document.getElementById("btn-toggle-pass");
+      const submitBtn = document.getElementById("btn-login-submit");
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        toggleBtn.textContent = isHidden ? "Hide" : "Show";
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide passcode" : "Show passcode");
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBox.style.display = "none";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Signing in…";
+        try {
+          const resp = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: document.getElementById("login-username").value.trim(),
+              passcode: passInput.value,
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            throw new Error(data.detail || "Invalid username or passcode");
+          }
+          window.location.href = "/";
+        } catch (err) {
+          errBox.textContent = err.message || "Sign in failed";
+          errBox.style.display = "block";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Sign In to Dashboard";
+          passInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
