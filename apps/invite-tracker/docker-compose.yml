@@ -1,0 +1,24 @@
+services:
+  invite-tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: invite-tracker
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8010}:8010"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DEFAULT_COUNTRY_CODE: ${DEFAULT_COUNTRY_CODE:-91}
+      WHATSAPP_PROVIDER: ${WHATSAPP_PROVIDER:-wa_me}
+      INVITE_DB_PATH: /app/data/invites.db
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

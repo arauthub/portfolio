@@ -1,0 +1,335 @@
+"""Tests for Event Invite Tracker backend."""
+
+from __future__ import annotations
+
+import importlib
+import io
+import os
+from pathlib import Path
+from unittest.mock import AsyncMock, patch
+
+import pytest
+from fastapi.testclient import TestClient
+
+from backend.phone import normalize_phone
+from backend.templates import render_message
+from backend.whatsapp import build_wa_me_url, build_wa_web_url
+
+
+def test_phone_normalization():
+    r1 = normalize_phone("98765 43210", "91")
+    assert r1.valid is True
+    assert r1.e164 == "+919876543210"
+    assert r1.digits == "919876543210"
+
+    r2 = normalize_phone("09876543210", "91")
+    assert r2.valid is True
+    assert r2.e164 == "+919876543210"
+
+    r3 = normalize_phone("+1 (415) 555-0198", "91")
+    assert r3.valid is True
+    assert r3.e164 == "+14155550198"
+
+    r4 = normalize_phone("00971501234567", "91")
+    assert r4.valid is True
+    assert r4.e164 == "+971501234567"
+
+    r_bad = normalize_phone("12345", "91")
+    assert r_bad.valid is False
+
+    r_in_bad = normalize_phone("1234567890", "91")
+    assert r_in_bad.valid is False
+
+
+def test_template_rendering_and_wa_url():
+    events = {
+        "birthday": {
+            "title": "Aarohi's 1st Birthday",
+            "honoree_name": "Aarohi",
+            "event_date": "2027-02-14",
+            "start_time": "17:00",
+            "end_time": "21:00",
+            "venue_name": "Garden Lawn",
+            "venue_address": "FC Road, Pune",
+            "maps_url": "https://maps.google.com/?q=pune",
+            "e_invite_url": "https://example.com/card.jpg",
+            "dress_code": "Pastel",
+        },
+        "naming_ceremony": {
+            "title": "Namkaran Ceremony",
+            "honoree_name": "Aarohi",
+            "event_date": "2027-02-14",
+            "start_time": "10:30",
+            "end_time": "13:00",
+            "venue_name": "Rosewood Hall",
+            "venue_address": "",
+            "maps_url": "",
+            "e_invite_url": "",
+            "dress_code": "Ethnic",
+        },
+    }
+    msg = render_message(
+        "Hello {{greeting}}!\n{{events_block}}\n{{e_invite_line}}From {{family_signature}}",
+        {"salutation": "Mr. & Mrs.", "full_name": "Deshmukh"},
+        events,
+        "both",
+        "Raut Family",
+    )
+    assert "Mr. & Mrs. Deshmukh" in msg
+    assert "Namkaran Ceremony" in msg
+    assert "Aarohi's 1st Birthday" in msg
+    assert "https://example.com/card.jpg" in msg
+    assert "Raut Family" in msg
+
+    url = build_wa_me_url("919876543210", msg)
+    assert url.startswith("https://wa.me/919876543210?text=")
+    assert "Aarohi" in url
+
+    web_url = build_wa_web_url("919876543210", "🌸 स्नेह निमंत्रण ❤️")
+    assert web_url.startswith("https://web.whatsapp.com/send?phone=919876543210&text=")
+    assert "%F0%9F%8C%B8" in web_url  # 🌸
+    assert "%E2%9D%A4%EF%B8%8F" in web_url  # ❤️
+
+
+@pytest.fixture()
+def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    db_file = tmp_path / "test_invites.db"
+    monkeypatch.setenv("INVITE_DB_PATH", str(db_file))
+    monkeypatch.setenv("WHATSAPP_PROVIDER", "wa_me")
+    monkeypatch.delenv("META_WA_ACCESS_TOKEN", raising=False)
+    monkeypatch.delenv("META_WA_PHONE_NUMBER_ID", raising=False)
+
+    import backend.main as main_mod
+
+    importlib.reload(main_mod)
+    main_mod.init_db()
+    return TestClient(main_mod.app)
+
+
+def test_full_guest_duplicate_and_whatsapp_flow(client: TestClient):
+    # Check health & events
+    assert client.get("/api/health").status_code == 200
+    events = client.get("/api/events").json()
+    assert {e["slug"] for e in events} == {"birthday", "naming_ceremony"}
+
+    # Create first guest
+    g1_resp = client.post(
+        "/api/guests",
+        json={
+            "full_name": "Ramesh Kulkarni",
+            "salutation": "Uncle",
+            "mobile_raw": "98765 43210",
+            "group_category": "Family",
+            "host_side": "Paternal",
+            "default_adults": 2,
+            "default_kids": 1,
+            "dietary_pref": "Veg",
+            "invite_birthday": True,
+            "invite_naming_ceremony": True,
+        },
+    )
+    assert g1_resp.status_code == 201
+    g1 = g1_resp.json()
+    assert g1["whatsapp_e164"] == "+919876543210"
+
+    # Duplicate phone rejected with 409 by default
+    dup_resp = client.post(
+        "/api/guests",
+        json={
+            "full_name": "Sunita Kulkarni",
+            "mobile_raw": "+919876543210",
+            "invite_birthday": True,
+            "invite_naming_ceremony": False,
+        },
+    )
+    assert dup_resp.status_code == 409
+    assert dup_resp.json()["code"] == "DUPLICATE_PHONE"
+
+    # Allowed when explicitly confirmed
+    dup_ok = client.post(
+        "/api/guests",
+        json={
+            "full_name": "Sunita Kulkarni",
+            "mobile_raw": "+919876543210",
+            "invite_birthday": True,
+            "invite_naming_ceremony": False,
+            "allow_duplicate": True,
+        },
+    )
+    assert dup_ok.status_code == 201
+    assert dup_ok.json()["is_duplicate_phone"] is True
+
+    # Preview combined invite for g1
+    prev = client.post("/api/whatsapp/preview", json={"guest_id": g1["id"], "scope": "auto"})
+    assert prev.status_code == 200
+    assert prev.json()["scope"] == "both"
+    assert prev.json()["wa_url"].startswith("https://wa.me/919876543210?text=")
+
+    # Send via wa_me marks both events as Sent
+    send_res = client.post(
+        "/api/whatsapp/send",
+        json={"guest_id": g1["id"], "scope": "both", "provider": "wa_me", "mark_status": "Sent"},
+    )
+    assert send_res.status_code == 200
+    assert send_res.json()["ok"] is True
+    assert send_res.json()["invite_status"] == "Sent"
+
+    # RSVP update
+    rsvp_res = client.patch(
+        f"/api/invitations/{g1['id']}/birthday",
+        json={"rsvp_status": "Confirmed", "confirmed_adults": 3, "confirmed_kids": 1},
+    )
+    assert rsvp_res.status_code == 200
+
+    dash = client.get("/api/dashboard").json()
+    assert dash["total_families"] == 2
+    assert dash["duplicate_phone_guests"] == 2
+    assert dash["events"]["birthday"]["rsvp_confirmed"] == 1
+    assert dash["events"]["birthday"]["confirmed_adults"] == 3
+    assert dash["events"]["naming_ceremony"]["sent_families"] == 1
+
+    # Queue should still have Sunita (Birthday only)
+    q = client.get("/api/whatsapp/queue?mode=not_sent").json()
+    assert len(q) == 1
+    assert q[0]["full_name"] == "Sunita Kulkarni"
+    assert q[0]["recommended_scope"] == "birthday"
+
+    # Cloud API gracefully fails with helpful error when unconfigured
+    cloud_fail = client.post(
+        "/api/whatsapp/send",
+        json={"guest_id": dup_ok.json()["id"], "scope": "birthday", "provider": "cloud_api"},
+    )
+    assert cloud_fail.status_code == 200
+    assert cloud_fail.json()["ok"] is False
+    assert "not configured" in cloud_fail.json()["error_detail"].lower()
+
+
+def test_csv_import_and_export(client: TestClient):
+    csv_text = (
+        "full_name,mobile,group,adults,kids,invite_birthday,invite_naming_ceremony\n"
+        "Anita Rao,9811122233,Friends,2,1,yes,yes\n"
+        "Anita Dup,09811122233,Friends,1,0,yes,no\n"
+        "Bad Number,123,Friends,1,0,yes,yes\n"
+    )
+    # Preview
+    prev = client.post(
+        "/api/import/csv?commit=false&skip_duplicates=true",
+        files={"file": ("guests.csv", io.BytesIO(csv_text.encode("utf-8")), "text/csv")},
+    )
+    assert prev.status_code == 200
+    assert prev.json()["summary"] == {"ready_or_imported": 1, "skipped": 1, "errors": 1}
+    assert client.get("/api/guests").json() == []
+
+    # Commit
+    imp = client.post(
+        "/api/import/csv?commit=true&skip_duplicates=true",
+        files={"file": ("guests.csv", io.BytesIO(csv_text.encode("utf-8")), "text/csv")},
+    )
+    assert imp.status_code == 200
+    assert imp.json()["summary"]["ready_or_imported"] == 1
+    assert len(client.get("/api/guests").json()) == 1
+
+    # Export CSV
+    exp = client.get("/api/export/csv")
+    assert exp.status_code == 200
+    assert "Anita Rao" in exp.text
+    assert "+919811122233" in exp.text
+
+
+def test_cloud_api_adapter_mocked(client: TestClient, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("WHATSAPP_PROVIDER", "cloud_api")
+    monkeypatch.setenv("META_WA_ACCESS_TOKEN", "test-token")
+    monkeypatch.setenv("META_WA_PHONE_NUMBER_ID", "123456789")
+
+    g = client.post(
+        "/api/guests",
+        json={"full_name": "Cloud Guest", "mobile_raw": "9888877777"},
+    ).json()
+
+    with patch(
+        "backend.main.send_via_cloud_api",
+        new=AsyncMock(
+            return_value={
+                "ok": True,
+                "status": "sent",
+                "provider_message_id": "wamid.test123",
+                "error_detail": "",
+            }
+        ),
+    ):
+        res = client.post(
+            "/api/whatsapp/send",
+            json={"guest_id": g["id"], "scope": "both", "provider": "cloud_api"},
+        )
+        assert res.status_code == 200
+        assert res.json()["ok"] is True
+        assert res.json()["provider_message_id"] == "wamid.test123"
+
+    # Webhook updates delivered status
+    wh = client.post(
+        "/api/webhooks/whatsapp",
+        json={
+            "entry": [
+                {
+                    "changes": [
+                        {
+                            "value": {
+                                "statuses": [{"id": "wamid.test123", "status": "delivered"}]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+    )
+    assert wh.status_code == 200
+    assert wh.json()["updated"] == 1
+    refreshed = client.get(f"/api/guests/{g['id']}").json()
+    assert refreshed["invitations"]["birthday"]["invite_status"] == "Delivered"
+    assert refreshed["invitations"]["naming_ceremony"]["invite_status"] == "Delivered"
+
+
+def test_bulk_send_wa_me_and_cloud_api(client: TestClient, monkeypatch: pytest.MonkeyPatch):
+    g1 = client.post("/api/guests", json={"full_name": "Guest One", "mobile_raw": "9810010001"}).json()
+    g2 = client.post("/api/guests", json={"full_name": "Guest Two", "mobile_raw": "9810010002"}).json()
+    g3 = client.post("/api/guests", json={"full_name": "No Phone Guest", "mobile_raw": ""}).json()
+
+    # wa_me batch prepare
+    res = client.post(
+        "/api/whatsapp/bulk-send",
+        json={
+            "guest_ids": [g1["id"], g2["id"], g3["id"]],
+            "scope": "auto",
+            "provider": "wa_me",
+            "mark_status": "Opened in WA",
+        },
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["summary"] == {"total": 3, "ok": 2, "failed": 0, "skipped": 1}
+    assert body["results"][0]["wa_web_url"].startswith("https://web.whatsapp.com/send?phone=919810010001")
+    assert body["results"][1]["wa_web_url"].startswith("https://web.whatsapp.com/send?phone=919810010002")
+
+    # Unconfigured Cloud API fails cleanly
+    unconf = client.post(
+        "/api/whatsapp/bulk-send",
+        json={"guest_ids": [g1["id"]], "provider": "cloud_api"},
+    )
+    assert unconf.status_code == 200
+    assert unconf.json()["cloud_api_ready"] is False
+    assert unconf.json()["ok"] is False
+
+    # Configured Cloud API sends to all selected guests with mocked HTTP
+    monkeypatch.setenv("META_WA_ACCESS_TOKEN", "tok")
+    monkeypatch.setenv("META_WA_PHONE_NUMBER_ID", "99999")
+    with patch(
+        "backend.main.send_via_cloud_api",
+        new=AsyncMock(return_value={"ok": True, "status": "sent", "provider_message_id": "wamid.bulk", "error_detail": ""}),
+    ):
+        cres = client.post(
+            "/api/whatsapp/bulk-send",
+            json={"guest_ids": [g1["id"], g2["id"]], "provider": "cloud_api", "delay_ms": 0},
+        )
+    assert cres.status_code == 200
+    assert cres.json()["summary"] == {"total": 2, "ok": 2, "failed": 0, "skipped": 0}
+    assert client.get(f"/api/guests/{g1['id']}").json()["invitations"]["birthday"]["invite_status"] == "Sent"

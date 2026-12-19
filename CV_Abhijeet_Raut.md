@@ -6,7 +6,7 @@ Pune, India • theabhijeetraut@gmail.com • [GitHub: github.com/arauthub](http
 
 ## Executive Summary
 
-> 📌 **Portfolio Monorepo Synchronization**: Verified up to date with repository on `2026-10-31 11:51 UTC` • Presubmit Suite Clean
+> 📌 **Portfolio Monorepo Synchronization**: Verified up to date with repository on `2026-12-19 04:16 UTC` • Presubmit Suite Clean
 
 Accomplished **Lead Software Engineer and Solutions Architect** with **12 years of hands-on experience** architecting high-concurrency backend services, distributed systems, and modern AI/ML solutions. 
 - **Cybage Software (Current)**: Lead Software Engineer & Solutions Architect driving enterprise architecture, scalable web platforms, Django/Wagtail CMS ecosystems, and RESTful/event-driven API architectures.
@@ -162,6 +162,12 @@ Accomplished **Lead Software Engineer and Solutions Architect** with **12 years 
 ### **Petit Maison Kids**
 *Repository*: [`Websites/petit-maison-kids/`](https://github.com/arauthub/All-Projects/tree/main/Websites/petit-maison-kids)  
 *Tech Stack*: Enterprise Luxury Storefront & CMS
+* Enterprise modular component engineered for high reliability, clean architecture, and decoupled deployment.
+
+
+### **Invite Tracker**
+*Repository*: [`apps/invite-tracker/`](https://github.com/arauthub/All-Projects/tree/main/apps/invite-tracker)  
+*Tech Stack*: Fullstack App / Distributed Service
 * Enterprise modular component engineered for high reliability, clean architecture, and decoupled deployment.
 
 ## Education

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary Meta Tags -->
+  <title>स्नेह निमंत्रण | Aarya's 5th Birthday &amp; Naming Ceremony — Raut Family</title>
+  <meta name="title" content="स्नेह निमंत्रण | Aarya's 5th Birthday &amp; Naming Ceremony — Raut Family" />
+  <meta name="description" content="Invitation, RSVP, guest headcount, and WhatsApp invite tracker for Aarya's 5th Birthday (आर्याचा पाचवा वाढदिवस) and Naming Ceremony (नामकरण सोहळा) — Friday, 25 December 2026 at Laxminagar, Nimgaon Ketki." />
+  <meta name="keywords" content="Aarya 5th Birthday, Naming Ceremony, Namkaran, स्नेह निमंत्रण, Raut Family, राऊत परिवार, Nimgaon Ketki, Invite Tracker, RSVP" />
+  <meta name="author" content="Raut Family (राऊत परिवार)" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#a93f57" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Mobile / PWA -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Raut Invites" />
+
+  <!-- Open Graph / WhatsApp / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Raut Family Celebrations" />
+  <meta property="og:title" content="स्नेह निमंत्रण — Aarya's 5th Birthday &amp; Naming Ceremony" />
+  <meta property="og:description" content="Join Raut Family on Friday, 25 December 2026, 5:00 PM onwards at Laxminagar, Nimgaon Ketki, Near Ram Dairy." />
+  <meta property="og:image" content="/api/card-image?lang=en" />
+  <meta property="og:image:alt" content="Warm Invitation — Aarya's 5th Birthday and Naming Ceremony by Raut Family" />
+  <meta property="og:locale" content="mr_IN" />
+  <meta property="og:locale:alternate" content="en_IN" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="स्नेह निमंत्रण — Aarya's 5th Birthday &amp; Naming Ceremony" />
+  <meta name="twitter:description" content="Friday, 25 December 2026 · 5:00 PM onwards · Laxminagar, Nimgaon Ketki, Near Ram Dairy." />
+  <meta name="twitter:image" content="/api/card-image?lang=en" />
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark-img" src="/static/favicon.svg" alt="Raut Family Celebration Crest" width="46" height="46" />
+        <div>
+          <h1 id="app-title">Celebration Invite Tracker</h1>
+          <p class="subtitle" id="app-subtitle">आर्याचा ५ वा वाढदिवस &amp; नामकरण सोहळा · राऊत परिवार</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="countdown-pill" id="countdown-pill" style="display:none;"></span>
+        <span class="provider-pill" id="provider-pill" title="Active WhatsApp trigger mode">wa.me Ready</span>
+        <button class="btn btn-secondary" id="btn-export-csv" type="button">Export CSV</button>
+        <button class="btn btn-primary" id="btn-add-guest-top" type="button">+ Add Guest</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Main sections">
+      <button class="tab active" data-tab="overview" role="tab" aria-selected="true" type="button">Overview</button>
+      <button class="tab" data-tab="guests" role="tab" aria-selected="false" type="button">
+        Guests <span class="tab-count" id="nav-guest-count">0</span>
+      </button>
+      <button class="tab" data-tab="queue" role="tab" aria-selected="false" type="button">
+        WhatsApp Queue <span class="tab-count tab-count-wa" id="nav-queue-count">0</span>
+      </button>
+      <button class="tab" data-tab="settings" role="tab" aria-selected="false" type="button">Templates &amp; Events</button>
+      <button class="tab" data-tab="logs" role="tab" aria-selected="false" type="button">Send Logs</button>
+    </nav>
+
+    <main class="content">
+      <!-- OVERVIEW TAB -->
+      <section id="tab-overview" class="tab-panel active" role="tabpanel">
+        <div id="overview-alerts"></div>
+
+        <article class="card invite-hero-card" id="overview-card-banner" style="display:none;">
+          <button type="button" class="invite-hero-thumb-btn" data-open-card-lightbox aria-label="View full invitation card">
+            <img id="ov-card-img" src="" alt="Invitation card" />
+          </button>
+          <div class="invite-hero-body">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge badge-birthday" id="ov-card-badge">स्नेह निमंत्रण · Marathi Card</span>
+              <div class="lang-toggle" role="group" aria-label="Invitation card language">
+                <button type="button" class="lang-btn active" data-set-card-lang="mr">मराठी</button>
+                <button type="button" class="lang-btn" data-set-card-lang="en">English</button>
+              </div>
+            </div>
+            <h2 id="ov-card-title">आर्याचा पाचवा वाढदिवस &amp; नामकरण सोहळा</h2>
+            <p class="muted" id="ov-card-meta">शुक्रवार, २५ डिसेंबर २०२६ · सायंकाळी ५ वाजल्यापासून · लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ.</p>
+            <div class="cta-actions" style="justify-content:flex-start;margin-top:12px;">
+              <button class="btn btn-wa btn-sm" data-copy-card-img type="button">Copy Card Image</button>
+              <a class="btn btn-secondary btn-sm" id="ov-card-download" href="/api/card-image?lang=mr&amp;download=true" download>Download Card</a>
+              <button class="btn btn-secondary btn-sm" data-open-card-lightbox type="button">View Full Size</button>
+              <a class="btn btn-secondary btn-sm" id="ov-maps-link" href="https://maps.app.goo.gl/eLEp6Gechky5UNb77" target="_blank" rel="noopener noreferrer" style="display:none;">📍 Open Map ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Families</div>
+            <div class="kpi-value" id="kpi-families">0</div>
+            <div class="kpi-sub" id="kpi-split">0 both · 0 birthday · 0 naming</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Expected Guests</div>
+            <div class="kpi-value" id="kpi-headcount">0</div>
+            <div class="kpi-sub" id="kpi-adults-kids">0 adults · 0 kids</div>
+          </div>
+          <div class="kpi-card kpi-wa">
+            <div class="kpi-label">Invites Triggered</div>
+            <div class="kpi-value" id="kpi-sent">0</div>
+            <div class="kpi-sub" id="kpi-pending-send">0 families pending send</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Attention Needed</div>
+            <div class="kpi-value" id="kpi-attention">0</div>
+            <div class="kpi-sub" id="kpi-attention-sub">0 duplicates · 0 missing phone</div>
+          </div>
+        </div>
+
+        <div class="event-cards-grid">
+          <article class="card event-card event-naming" id="card-event-naming">
+            <div class="event-card-head">
+              <div>
+                <span class="badge badge-naming">Naming Ceremony</span>
+                <h2 id="ov-naming-title">Naming Ceremony (Namkaran)</h2>
+                <p class="muted" id="ov-naming-meta">Date &amp; venue not set yet</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" data-jump-queue="naming_ceremony" type="button">Send Pending</button>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill fill-naming" id="ov-naming-progress"></div></div>
+              <span class="progress-text" id="ov-naming-progress-text">0 / 0 sent</span>
+            </div>
+            <div class="mini-stats" id="ov-naming-stats"></div>
+          </article>
+
+          <article class="card event-card event-birthday" id="card-event-birthday">
+            <div class="event-card-head">
+              <div>
+                <span class="badge badge-birthday">Birthday</span>
+                <h2 id="ov-birthday-title">Daughter's 1st Birthday</h2>
+                <p class="muted" id="ov-birthday-meta">Date &amp; venue not set yet</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" data-jump-queue="birthday" type="button">Send Pending</button>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill fill-birthday" id="ov-birthday-progress"></div></div>
+              <span class="progress-text" id="ov-birthday-progress-text">0 / 0 sent</span>
+            </div>
+            <div class="mini-stats" id="ov-birthday-stats"></div>
+          </article>
+        </div>
+
+        <div class="breakdown-grid">
+          <article class="card">
+            <h3>Dietary Headcount</h3>
+            <div id="breakdown-diet" class="bar-list"></div>
+          </article>
+          <article class="card">
+            <h3>Host Side (Families)</h3>
+            <div id="breakdown-side" class="bar-list"></div>
+          </article>
+          <article class="card">
+            <h3>Guest Groups (Families)</h3>
+            <div id="breakdown-group" class="bar-list"></div>
+          </article>
+        </div>
+
+        <article class="card empty-cta" id="overview-empty-cta" style="display:none;">
+          <h3>Get started in 60 seconds</h3>
+          <p class="muted">Configure your event dates and venues in <strong>Templates &amp; Events</strong>, then add your first guest or import a CSV spreadsheet.</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary" id="btn-empty-add" type="button">+ Add First Guest</button>
+            <button class="btn btn-secondary" id="btn-empty-import" type="button">Import CSV</button>
+            <button class="btn btn-secondary" id="btn-empty-settings" type="button">Set Event Dates</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- GUESTS TAB -->
+      <section id="tab-guests" class="tab-panel" role="tabpanel">
+        <div class="toolbar card">
+          <div class="search-row">
+            <input type="search" id="filter-q" class="input search-input" placeholder="Search name, mobile, city, notes…" />
+            <button class="btn btn-secondary" id="btn-open-import" type="button">Import CSV</button>
+            <button class="btn btn-secondary" id="btn-export-json" type="button">Backup JSON</button>
+            <button class="btn btn-primary" id="btn-add-guest" type="button">+ Add Guest</button>
+          </div>
+          <div class="filter-row">
+            <select id="filter-event" class="select" aria-label="Filter by event">
+              <option value="all">All Events</option>
+              <option value="both">Invited to Both</option>
+              <option value="naming_ceremony">Naming Ceremony</option>
+              <option value="birthday">Birthday</option>
+            </select>
+            <select id="filter-invite-status" class="select" aria-label="Filter by invite status">
+              <option value="all">All Invite Statuses</option>
+              <option value="Not Sent">Not Sent</option>
+              <option value="Opened in WA">Opened in WA</option>
+              <option value="Sent">Sent</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Read">Read</option>
+              <option value="Failed">Failed</option>
+            </select>
+            <select id="filter-rsvp" class="select" aria-label="Filter by RSVP status">
+              <option value="all">All RSVPs</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Maybe">Maybe</option>
+              <option value="Declined">Declined</option>
+            </select>
+            <select id="filter-group" class="select" aria-label="Filter by group">
+              <option value="all">All Groups</option>
+            </select>
+            <select id="filter-side" class="select" aria-label="Filter by host side">
+              <option value="all">All Sides</option>
+            </select>
+            <label class="chip-toggle">
+              <input type="checkbox" id="filter-duplicates" />
+              <span>Duplicates</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" id="filter-reminders" />
+              <span>Reminders Due</span>
+            </label>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-filters" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Guest / Family</th>
+                  <th>WhatsApp Mobile</th>
+                  <th>Group &amp; Pax</th>
+                  <th>Naming Ceremony</th>
+                  <th>Birthday</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="guests-tbody"></tbody>
+            </table>
+          </div>
+          <div id="guests-empty" class="empty-state" style="display:none;">
+            No guests match the current filters.
+          </div>
+        </div>
+      </section>
+
+      <!-- WHATSAPP QUEUE TAB -->
+      <section id="tab-queue" class="tab-panel" role="tabpanel">
+        <div class="toolbar card">
+          <div class="filter-row">
+            <select id="queue-mode" class="select" aria-label="Queue mode">
+              <option value="not_sent">Not Sent Yet</option>
+              <option value="reminders">RSVP Reminders (3+ days)</option>
+              <option value="failed">Failed Sends</option>
+              <option value="all">All Guests with WhatsApp</option>
+            </select>
+            <select id="queue-event" class="select" aria-label="Queue event filter">
+              <option value="all">All Events (Smart Combined)</option>
+              <option value="naming_ceremony">Naming Ceremony Only</option>
+              <option value="birthday">Birthday Only</option>
+            </select>
+            <select id="queue-group" class="select" aria-label="Queue group filter">
+              <option value="all">All Groups</option>
+            </select>
+            <select id="queue-side" class="select" aria-label="Queue side filter">
+              <option value="all">All Sides</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-queue" type="button">Refresh Queue</button>
+            <span class="queue-progress-label" id="queue-progress-label">0 guests in queue</span>
+          </div>
+        </div>
+
+        <div class="card bulk-send-card" id="bulk-send-card">
+          <div class="card-title-row" style="margin-bottom:8px;flex-wrap:wrap;">
+            <div>
+              <h3>Multi-Send to All Selected Guests</h3>
+              <p class="helper-text" id="bulk-send-subtitle">Select guests below (all selected by default) to prepare and trigger invites together.</p>
+            </div>
+            <span class="badge badge-ok" id="bulk-selected-badge">0 selected</span>
+          </div>
+          <div class="bulk-controls">
+            <button class="btn btn-wa" id="btn-bulk-open-web" type="button">Open All Selected in WhatsApp Web</button>
+            <button class="btn btn-primary" id="btn-bulk-cloud-send" type="button" style="display:none;">Auto-Send All (Cloud API)</button>
+            <button class="btn btn-secondary" id="btn-bulk-mark-sent" type="button">Mark All Selected as Sent</button>
+            <button class="btn btn-secondary" id="btn-bulk-copy-broadcast" type="button">Copy Broadcast Numbers + Text</button>
+          </div>
+          <p class="helper-text" id="bulk-mode-note">
+            <strong>How it works:</strong> Clicking <strong>Open All Selected in WhatsApp Web</strong> prepares personalized emoji-safe messages for every selected guest and opens up to 5 WhatsApp Web tabs per click (allow popups for <code>127.0.0.1:8010</code> if prompted). For <em>zero-click</em> silent sending straight to all phones without opening tabs, connect Meta WhatsApp Cloud API credentials in <code>.env</code>.
+          </p>
+          <div id="bulk-results-panel" class="bulk-results-panel" style="display:none;"></div>
+        </div>
+
+        <div class="queue-layout">
+          <aside class="card queue-list-card">
+            <div class="card-title-row" style="margin-bottom:8px;">
+              <h3>Up Next</h3>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-ghost btn-sm" id="btn-q-select-all" type="button">All</button>
+                <button class="btn btn-ghost btn-sm" id="btn-q-select-none" type="button">None</button>
+              </div>
+            </div>
+            <ul class="queue-list" id="queue-list"></ul>
+          </aside>
+
+          <div class="card queue-compose-card" id="queue-compose-card">
+            <div id="queue-empty-state" class="empty-state">
+              All caught up! No WhatsApp invites pending in this queue.
+            </div>
+            <div id="queue-active-state" style="display:none;">
+              <div class="compose-head">
+                <div>
+                  <span class="badge badge-naming" id="q-scope-badge">Combined</span>
+                  <h2 id="q-guest-name">—</h2>
+                  <p class="muted" id="q-guest-meta">—</p>
+                </div>
+                <div class="q-phone-box">
+                  <span class="mono" id="q-guest-phone">—</span>
+                  <span class="badge badge-warn" id="q-dup-badge" style="display:none;">Duplicate Phone</span>
+                </div>
+              </div>
+
+              <div class="compose-controls">
+                <div class="field">
+                  <label for="q-scope-select">Message Type</label>
+                  <select id="q-scope-select" class="select">
+                    <option value="both">Combined Invite (Both Events)</option>
+                    <option value="naming_ceremony">Naming Ceremony Only</option>
+                    <option value="birthday">Birthday Only</option>
+                    <option value="reminder">RSVP Reminder</option>
+                    <option value="thank_you">Thank You</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="q-template-select">Template</label>
+                  <select id="q-template-select" class="select"></select>
+                </div>
+              </div>
+
+              <div class="wa-compose-grid">
+                <div class="wa-bubble-wrap">
+                  <div class="wa-bubble-label">WhatsApp Message Preview (editable before sending)</div>
+                  <textarea id="q-message-text" class="wa-textarea" rows="12"></textarea>
+                  <div class="wa-card-hint" id="q-media-hint" style="display:none;"></div>
+                </div>
+                <div class="wa-card-panel" id="q-card-panel" style="display:none;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                    <div class="wa-bubble-label" style="margin-bottom:0;">Card</div>
+                    <div class="lang-toggle lang-toggle-sm" role="group" aria-label="Queue card language">
+                      <button type="button" class="lang-btn active" data-set-card-lang="mr">मराठी</button>
+                      <button type="button" class="lang-btn" data-set-card-lang="en">EN</button>
+                    </div>
+                  </div>
+                  <button type="button" class="wa-card-thumb-btn" data-open-card-lightbox aria-label="Preview full invitation card">
+                    <img id="q-card-img" src="" alt="Invitation card preview" />
+                  </button>
+                  <div class="wa-card-actions">
+                    <button class="btn btn-secondary btn-sm" data-copy-card-img type="button">Copy Card Image</button>
+                    <a class="btn btn-ghost btn-sm" id="q-card-download" href="/api/card-image?lang=mr&amp;download=true" download>Download</a>
+                  </div>
+                  <p class="helper-text" style="margin-top:6px;">After WhatsApp opens, press <strong>Cmd+V</strong> to attach the copied card image.</p>
+                </div>
+              </div>
+
+              <div class="queue-actions">
+                <button class="btn btn-wa btn-lg" id="btn-q-open-wa-web" type="button">1. Open in WhatsApp Web (Emoji-Safe)</button>
+                <button class="btn btn-secondary" id="btn-q-open-wa" type="button">Open App (wa.me)</button>
+                <button class="btn btn-primary btn-lg" id="btn-q-mark-sent" type="button">2. Mark Sent &amp; Next</button>
+                <button class="btn btn-secondary" id="btn-q-copy" type="button">Copy Text</button>
+                <button class="btn btn-secondary" id="btn-q-cloud-send" type="button" style="display:none;">Send via Cloud API</button>
+                <button class="btn btn-ghost" id="btn-q-skip" type="button">Skip →</button>
+              </div>
+              <p class="helper-text" id="q-cloud-hint">
+                <strong>Emoji tip:</strong> Use <strong>WhatsApp Web (Emoji-Safe)</strong> on desktop so emojis (🌸 📅 🕔 📍 ❤️) stay intact — <code>wa.me</code> redirects can sometimes strip emojis in WhatsApp Desktop. You can also click <strong>Copy Text</strong> and press <strong>Cmd+V</strong> directly in the chat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS & TEMPLATES TAB -->
+      <section id="tab-settings" class="tab-panel" role="tabpanel">
+        <div class="settings-grid">
+          <form class="card" id="form-event-naming">
+            <div class="card-title-row">
+              <h2>Naming Ceremony Details</h2>
+              <span class="badge badge-naming">naming_ceremony</span>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2"><label>Event Title</label><input class="input" name="title" required /></div>
+              <div class="field"><label>Daughter's Name</label><input class="input" name="honoree_name" /></div>
+              <div class="field"><label>Event Date</label><input class="input" name="event_date" type="date" /></div>
+              <div class="field"><label>Start Time</label><input class="input" name="start_time" type="time" /></div>
+              <div class="field"><label>End Time</label><input class="input" name="end_time" type="time" /></div>
+              <div class="field span-2"><label>Venue Name</label><input class="input" name="venue_name" placeholder="e.g., Rosewood Banquet Hall" /></div>
+              <div class="field span-2"><label>Venue Address</label><input class="input" name="venue_address" /></div>
+              <div class="field span-2"><label>Google Maps Link</label><input class="input" name="maps_url" type="url" placeholder="https://maps.google.com/..." /></div>
+              <div class="field span-2"><label>Hosted E-Invite Card Link (Image / PDF)</label><input class="input" name="e_invite_url" type="url" placeholder="https://..." /></div>
+              <div class="field span-2"><label>Dress Code</label><input class="input" name="dress_code" /></div>
+            </div>
+            <div class="form-footer"><button class="btn btn-primary" type="submit">Save Naming Ceremony</button></div>
+          </form>
+
+          <form class="card" id="form-event-birthday">
+            <div class="card-title-row">
+              <h2>Birthday Details</h2>
+              <span class="badge badge-birthday">birthday</span>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2"><label>Event Title</label><input class="input" name="title" required /></div>
+              <div class="field"><label>Daughter's Name</label><input class="input" name="honoree_name" /></div>
+              <div class="field"><label>Event Date</label><input class="input" name="event_date" type="date" /></div>
+              <div class="field"><label>Start Time</label><input class="input" name="start_time" type="time" /></div>
+              <div class="field"><label>End Time</label><input class="input" name="end_time" type="time" /></div>
+              <div class="field span-2"><label>Venue Name</label><input class="input" name="venue_name" placeholder="e.g., Garden Terrace Cafe" /></div>
+              <div class="field span-2"><label>Venue Address</label><input class="input" name="venue_address" /></div>
+              <div class="field span-2"><label>Google Maps Link</label><input class="input" name="maps_url" type="url" placeholder="https://maps.google.com/..." /></div>
+              <div class="field span-2"><label>Hosted E-Invite Card Link (Image / PDF)</label><input class="input" name="e_invite_url" type="url" placeholder="https://..." /></div>
+              <div class="field span-2"><label>Dress Code</label><input class="input" name="dress_code" /></div>
+            </div>
+            <div class="form-footer"><button class="btn btn-primary" type="submit">Save Birthday</button></div>
+          </form>
+        </div>
+
+        <article class="card settings-bar" id="card-image-settings">
+          <div class="card-title-row">
+            <h2>Invitation Card Images (Marathi &amp; English)</h2>
+          </div>
+          <p class="helper-text" style="margin-bottom:12px;">Switch between <strong>मराठी</strong> and <strong>English</strong> cards in Overview, WhatsApp Queue, and Send modal. Selecting an English or Marathi template automatically picks the matching card.</p>
+          <div class="dual-cards-grid">
+            <div class="dual-card-box">
+              <div class="card-title-row" style="margin-bottom:8px;">
+                <strong>मराठी Card (स्नेह निमंत्रण)</strong>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                    Replace
+                    <input type="file" id="card-upload-mr" data-card-upload="mr" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+                  </label>
+                  <a class="btn btn-ghost btn-sm" id="settings-card-dl-mr" href="/api/card-image?lang=mr&amp;download=true" download style="display:none;">Download</a>
+                </div>
+              </div>
+              <div class="dual-card-preview-row">
+                <img id="settings-card-img-mr" class="settings-card-preview" src="" alt="Marathi invitation card" style="display:none;" />
+                <p class="muted" id="settings-card-status-mr">No Marathi card uploaded yet.</p>
+              </div>
+            </div>
+
+            <div class="dual-card-box">
+              <div class="card-title-row" style="margin-bottom:8px;">
+                <strong>English Card (Warm Invitation)</strong>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                    Replace
+                    <input type="file" id="card-upload-en" data-card-upload="en" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+                  </label>
+                  <a class="btn btn-ghost btn-sm" id="settings-card-dl-en" href="/api/card-image?lang=en&amp;download=true" download style="display:none;">Download</a>
+                </div>
+              </div>
+              <div class="dual-card-preview-row">
+                <img id="settings-card-img-en" class="settings-card-preview" src="" alt="English invitation card" style="display:none;" />
+                <p class="muted" id="settings-card-status-en">No English card uploaded yet.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <form class="card settings-bar" id="form-global-settings">
+          <h3>General &amp; WhatsApp Preferences</h3>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Default Country Code</label>
+              <input class="input" name="default_country_code" placeholder="91" />
+              <span class="helper-text">Added automatically to 10-digit numbers (India = 91)</span>
+            </div>
+            <div class="field">
+              <label>Family Signature</label>
+              <input class="input" name="family_signature" placeholder="e.g., Raut Family" />
+            </div>
+            <div class="field">
+              <label>Guests Invited to Both Events</label>
+              <select class="select" name="combined_invite_preference">
+                <option value="combined">Send 1 Combined Invite (Recommended)</option>
+                <option value="separate">Send Separate Invites</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-footer">
+            <span class="muted" id="cloud-status-note">WhatsApp Provider: wa.me Click-to-Chat (Free)</span>
+            <button class="btn btn-primary" type="submit">Save Preferences</button>
+          </div>
+        </form>
+
+        <article class="card">
+          <div class="card-title-row">
+            <h2>Message Templates</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-new-template" type="button">+ New Template</button>
+          </div>
+          <p class="helper-text">Click a placeholder chip while editing to insert dynamic guest or event details.</p>
+          <div id="templates-list" class="templates-grid"></div>
+        </article>
+      </section>
+
+      <!-- SEND LOGS TAB -->
+      <section id="tab-logs" class="tab-panel" role="tabpanel">
+        <div class="card table-card">
+          <div class="card-title-row padded">
+            <h2>WhatsApp Send History</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-logs" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Guest</th>
+                  <th>Mobile</th>
+                  <th>Scope</th>
+                  <th>Provider</th>
+                  <th>Status</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody"></tbody>
+            </table>
+          </div>
+          <div id="logs-empty" class="empty-state" style="display:none;">
+            No invites have been triggered yet.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-gold-rule" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <div>
+          <strong class="footer-brand">राऊत परिवार · Raut Family</strong>
+          <p class="footer-meta">लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ · शुक्रवार, २५ डिसेंबर २०२६ · सायंकाळी ५ वाजल्यापासून</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://maps.app.goo.gl/eLEp6Gechky5UNb77" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+          <a href="/api/card-image?lang=mr" target="_blank" rel="noopener noreferrer">मराठी Card</a>
+          <a href="/api/card-image?lang=en" target="_blank" rel="noopener noreferrer">English Card</a>
+          <button type="button" class="footer-link-btn" id="btn-print-page">Print List</button>
+          <a href="/api/export/json">Backup JSON</a>
+        </div>
+      </div>
+      <p class="footer-signoff">Made with ❤️ for Aarya's 5th Birthday &amp; our little one's Naming Ceremony · All guest data stays private on your device.</p>
+    </footer>
+  </div>
+
+  <!-- MODAL: ADD / EDIT GUEST -->
+  <div class="modal-backdrop" id="modal-guest" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="modal-guest-title">
+      <div class="modal-head">
+        <h2 id="modal-guest-title">Add Guest</h2>
+        <button class="icon-btn" data-close-modal="modal-guest" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="form-guest">
+        <input type="hidden" name="guest_id" />
+        <div class="form-grid">
+          <div class="field">
+            <label>Salutation</label>
+            <input class="input" name="salutation" placeholder="Mr. &amp; Mrs. / Uncle / Didi" />
+          </div>
+          <div class="field">
+            <label>Full Name *</label>
+            <input class="input" name="full_name" required placeholder="e.g., Ramesh Kulkarni" />
+          </div>
+          <div class="field span-2">
+            <label>Mobile Number (WhatsApp)</label>
+            <input class="input mono" name="mobile_raw" placeholder="98765 43210 or +919876543210" autocomplete="off" />
+            <div id="phone-validation-feedback" class="phone-feedback"></div>
+            <label id="allow-dup-wrap" class="dup-check" style="display:none;">
+              <input type="checkbox" name="allow_duplicate" />
+              <span>I understand this mobile number is already used — save anyway</span>
+            </label>
+          </div>
+          <div class="field">
+            <label>Group Category</label>
+            <select class="select" name="group_category"></select>
+          </div>
+          <div class="field">
+            <label>Host Side</label>
+            <select class="select" name="host_side"></select>
+          </div>
+          <div class="field">
+            <label>Invited With</label>
+            <select class="select" name="invited_with"></select>
+          </div>
+          <div class="field">
+            <label>Dietary Preference</label>
+            <select class="select" name="dietary_pref"></select>
+          </div>
+          <div class="field">
+            <label>Expected Adults</label>
+            <input class="input" name="default_adults" type="number" min="0" max="50" value="2" />
+          </div>
+          <div class="field">
+            <label>Expected Kids</label>
+            <input class="input" name="default_kids" type="number" min="0" max="50" value="0" />
+          </div>
+          <div class="field">
+            <label>Invite Channel</label>
+            <select class="select" name="invite_channel"></select>
+          </div>
+          <div class="field">
+            <label>Printed Card Status</label>
+            <select class="select" name="printed_card_status"></select>
+          </div>
+          <div class="field">
+            <label>City</label>
+            <input class="input" name="city" placeholder="e.g., Pune" />
+          </div>
+          <div class="field checkbox-field">
+            <label class="inline-check">
+              <input type="checkbox" name="outstation" />
+              <span>Outstation guest (travel/stay)</span>
+            </label>
+          </div>
+          <div class="field span-2">
+            <label>Invite to Events</label>
+            <div class="event-check-row">
+              <label class="event-check-pill pill-naming">
+                <input type="checkbox" name="invite_naming_ceremony" checked />
+                <span>Naming Ceremony</span>
+              </label>
+              <label class="event-check-pill pill-birthday">
+                <input type="checkbox" name="invite_birthday" checked />
+                <span>Daughter's Birthday</span>
+              </label>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label>Notes</label>
+            <textarea class="input" name="notes" rows="2" placeholder="High chair, allergies, travel arrival, gift note…"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" data-close-modal="modal-guest" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="btn-save-guest">Save Guest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK WHATSAPP SEND -->
+  <div class="modal-backdrop" id="modal-send" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-send-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-send-title">Send WhatsApp Invite</h2>
+          <p class="muted" id="ms-subtitle">—</p>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-send" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="compose-controls">
+        <div class="field">
+          <label for="ms-scope">Message Type</label>
+          <select id="ms-scope" class="select">
+            <option value="both">Combined Invite (Both Events)</option>
+            <option value="naming_ceremony">Naming Ceremony Only</option>
+            <option value="birthday">Birthday Only</option>
+            <option value="reminder">RSVP Reminder</option>
+            <option value="thank_you">Thank You</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ms-template">Template</label>
+          <select id="ms-template" class="select"></select>
+        </div>
+      </div>
+      <div class="wa-card-strip" id="ms-card-strip" style="display:none;">
+        <img id="ms-card-img" src="" alt="Invitation card" />
+        <div class="wa-card-strip-info">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>Invitation Card</strong>
+            <div class="lang-toggle lang-toggle-sm" role="group" aria-label="Modal card language">
+              <button type="button" class="lang-btn active" data-set-card-lang="mr">मराठी</button>
+              <button type="button" class="lang-btn" data-set-card-lang="en">EN</button>
+            </div>
+          </div>
+          <span class="helper-text">Copy image, then paste (<code>Cmd+V</code>) into WhatsApp chat.</span>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button class="btn btn-secondary btn-sm" data-copy-card-img type="button">Copy Card Image</button>
+            <a class="btn btn-ghost btn-sm" id="ms-card-download" href="/api/card-image?lang=mr&amp;download=true" download>Download</a>
+          </div>
+        </div>
+      </div>
+      <div class="wa-bubble-wrap">
+        <textarea id="ms-message" class="wa-textarea" rows="10"></textarea>
+      </div>
+      <div class="modal-foot modal-foot-wrap">
+        <button class="btn btn-secondary" id="btn-ms-copy" type="button">Copy Text</button>
+        <button class="btn btn-secondary" id="btn-ms-cloud" type="button" style="display:none;">Send via Cloud API</button>
+        <button class="btn btn-secondary" id="btn-ms-open" type="button">Open App (wa.me)</button>
+        <button class="btn btn-wa" id="btn-ms-open-web" type="button">Open WhatsApp Web (Emoji-Safe)</button>
+        <button class="btn btn-primary" id="btn-ms-mark-sent" type="button">Mark Sent</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GUEST DETAIL / RSVP HEADCOUNT / CHECK-IN / HISTORY -->
+  <div class="modal-backdrop" id="modal-detail" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="md-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="md-title">Guest Details</h2>
+          <p class="muted" id="md-subtitle">—</p>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-detail" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="md-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TEMPLATE EDITOR -->
+  <div class="modal-backdrop" id="modal-template" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="mt-title">
+      <div class="modal-head">
+        <h2 id="mt-title">Edit Template</h2>
+        <button class="icon-btn" data-close-modal="modal-template" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="form-template">
+        <input type="hidden" name="id" />
+        <div class="form-grid">
+          <div class="field">
+            <label>Template Name *</label>
+            <input class="input" name="name" required />
+          </div>
+          <div class="field">
+            <label>Event Scope</label>
+            <select class="select" name="event_scope">
+              <option value="both">Combined (Both Events)</option>
+              <option value="naming_ceremony">Naming Ceremony</option>
+              <option value="birthday">Birthday</option>
+              <option value="reminder">RSVP Reminder</option>
+              <option value="thank_you">Thank You</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label>Message Body *</label>
+            <div class="placeholder-chips" id="placeholder-chips"></div>
+            <textarea class="input mono" name="body" id="mt-body" rows="9" required></textarea>
+          </div>
+          <div class="field">
+            <label>Meta Cloud API Template Name (optional)</label>
+            <input class="input mono" name="wa_template_name" placeholder="e.g., naming_invite_v1" />
+          </div>
+          <div class="field checkbox-field">
+            <label class="inline-check">
+              <input type="checkbox" name="is_default" />
+              <span>Use as default for this scope</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-danger-ghost" id="btn-delete-template" type="button" style="margin-right:auto;display:none;">Delete</button>
+          <button class="btn btn-ghost" data-close-modal="modal-template" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Template</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CSV IMPORT -->
+  <div class="modal-backdrop" id="modal-import" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="mi-title">
+      <div class="modal-head">
+        <h2 id="mi-title">Import Guests from CSV</h2>
+        <button class="icon-btn" data-close-modal="modal-import" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="muted">Supported columns: <code>full_name</code>, <code>salutation</code>, <code>mobile</code>, <code>group</code>, <code>side</code>, <code>adults</code>, <code>kids</code>, <code>diet</code>, <code>city</code>, <code>outstation</code>, <code>invite_birthday</code>, <code>invite_naming_ceremony</code>, <code>notes</code>.</p>
+      <div class="import-controls">
+        <input type="file" id="csv-file-input" accept=".csv,text/csv" class="input" />
+        <label class="inline-check">
+          <input type="checkbox" id="csv-skip-dups" checked />
+          <span>Skip duplicate phone numbers</span>
+        </label>
+        <button class="btn btn-secondary" id="btn-csv-preview" type="button">Validate &amp; Preview</button>
+      </div>
+      <div id="csv-preview-area"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close-modal="modal-import" type="button">Close</button>
+        <button class="btn btn-primary" id="btn-csv-commit" type="button" disabled>Confirm Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CARD LIGHTBOX -->
+  <div class="modal-backdrop" id="modal-card-lightbox" aria-hidden="true">
+    <div class="modal modal-card-view" role="dialog" aria-modal="true" aria-label="Invitation card preview">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2>Invitation Card Preview</h2>
+          <div class="lang-toggle lang-toggle-sm" role="group" aria-label="Lightbox card language">
+            <button type="button" class="lang-btn active" data-set-card-lang="mr">मराठी</button>
+            <button type="button" class="lang-btn" data-set-card-lang="en">English</button>
+          </div>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-card-lightbox" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-card-img" src="" alt="Full size invitation card" />
+      </div>
+      <div class="modal-foot">
+        <a class="btn btn-secondary" id="lightbox-card-download" href="/api/card-image?lang=mr&amp;download=true" download>Download Card</a>
+        <button class="btn btn-wa" data-copy-card-img type="button">Copy Card Image</button>
+        <button class="btn btn-primary" data-close-modal="modal-card-lightbox" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

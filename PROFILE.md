@@ -114,6 +114,11 @@ Here are highlights from my public [**All-Projects**](https://github.com/arauthu
 * **Category**: Enterprise Luxury Storefront & CMS
 * High-performance enterprise project showcasing modern engineering standards.
 
+
+### 🚀 [Invite Tracker](https://github.com/arauthub/All-Projects/tree/main/apps/invite-tracker)
+* **Category**: Fullstack App / Distributed Service
+* High-performance enterprise project showcasing modern engineering standards.
+
 ## 💼 Career Snapshot
 
 * **Lead Software Engineer & Solutions Architect** — *Cybage Software* (2017 – Present / Current)
