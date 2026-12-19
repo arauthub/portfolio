@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-19T05:14:08.479Z",
+  "buildTime": "2026-12-19T05:24:58.649Z",
   "targetBranch": "main",
-  "headCommit": "22c7445",
+  "headCommit": "fea4d64",
   "gitCommitCount": 15,
   "recentCommits": [
+    {
+      "hash": "fea4d64",
+      "fullHash": "fea4d645f4c2fb38fcfcbe795cf8cfb8299ca182",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-19 10:54:23 +0530",
+      "relativeDate": "35 seconds ago",
+      "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers"
+    },
     {
       "hash": "22c7445",
       "fullHash": "22c7445d84fa2e40aaff1168c3870086dcd71635",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 10:43:31 +0530",
-      "relativeDate": "37 seconds ago",
+      "relativeDate": "11 minutes ago",
       "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "ec3e8022d2033d083d96db06db9202a3ae267ea6",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 09:48:31 +0530",
-      "relativeDate": "56 minutes ago",
+      "relativeDate": "66 minutes ago",
       "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization"
     },
     {
@@ -25,7 +33,7 @@
       "fullHash": "6fbbf35edcdc2943adf4ea4039d7550d70ab9929",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 09:46:32 +0530",
-      "relativeDate": "58 minutes ago",
+      "relativeDate": "68 minutes ago",
       "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker"
     },
     {
@@ -59,14 +67,6 @@
       "date": "2026-11-04 23:44:24 +0530",
       "relativeDate": "6 weeks ago",
       "message": "feat(spatialcanvas): complete enterprise VR architecture overhaul"
-    },
-    {
-      "hash": "42146b9",
-      "fullHash": "42146b902c55714925205c76df9d549df5290270",
-      "author": "Abhijeet Raut",
-      "date": "2026-11-04 23:11:31 +0530",
-      "relativeDate": "6 weeks ago",
-      "message": "feat(spatialcanvas-ai): execute recording commands and compile presentation demo walkthrough GIF"
     }
   ],
   "systemsCount": 18,
