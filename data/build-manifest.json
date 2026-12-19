@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-19T05:40:48.444Z",
+  "buildTime": "2026-12-19T12:28:30.771Z",
   "targetBranch": "main",
-  "headCommit": "d258b83",
+  "headCommit": "4ada64c",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "4ada64c",
+      "fullHash": "4ada64c4d88f4d726c1e95e43bd087c22b6b602f",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-19 17:57:51 +0530",
+      "relativeDate": "39 seconds ago",
+      "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection"
+    },
     {
       "hash": "d258b83",
       "fullHash": "d258b83b51be7643fadd92b1f7378d01048f77b0",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 11:10:13 +0530",
-      "relativeDate": "35 seconds ago",
+      "relativeDate": "7 hours ago",
       "message": "feat(invite-tracker): auto-add period to abbreviated salutations everywhere"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "95e2ffe25c6aae29643b4730893e4db266a950db",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 11:05:22 +0530",
-      "relativeDate": "5 minutes ago",
+      "relativeDate": "7 hours ago",
       "message": "style(invite-tracker): upgrade typography to Playfair Display, Noto Serif Devanagari, Plus Jakarta Sans, Hind & JetBrains Mono"
     },
     {
@@ -25,7 +33,7 @@
       "fullHash": "564342cc8b9e26d4a29fdddf4859430a803309c1",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 10:59:16 +0530",
-      "relativeDate": "12 minutes ago",
+      "relativeDate": "7 hours ago",
       "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity"
     },
     {
@@ -33,7 +41,7 @@
       "fullHash": "fea4d645f4c2fb38fcfcbe795cf8cfb8299ca182",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 10:54:23 +0530",
-      "relativeDate": "16 minutes ago",
+      "relativeDate": "7 hours ago",
       "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers"
     },
     {
@@ -41,7 +49,7 @@
       "fullHash": "22c7445d84fa2e40aaff1168c3870086dcd71635",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 10:43:31 +0530",
-      "relativeDate": "27 minutes ago",
+      "relativeDate": "7 hours ago",
       "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages"
     },
     {
@@ -49,7 +57,7 @@
       "fullHash": "ec3e8022d2033d083d96db06db9202a3ae267ea6",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 09:48:31 +0530",
-      "relativeDate": "82 minutes ago",
+      "relativeDate": "8 hours ago",
       "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization"
     },
     {
@@ -57,16 +65,8 @@
       "fullHash": "6fbbf35edcdc2943adf4ea4039d7550d70ab9929",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 09:46:32 +0530",
-      "relativeDate": "84 minutes ago",
+      "relativeDate": "8 hours ago",
       "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker"
-    },
-    {
-      "hash": "8ef3048",
-      "fullHash": "8ef30483426001638c0f4eef73fb91031dad7db0",
-      "author": "Abhijeet Raut",
-      "date": "2026-11-05 00:19:27 +0530",
-      "relativeDate": "6 weeks ago",
-      "message": "feat(spatialcanvas): generate complete video visuals suite, master 1080p MP4, and storyboard"
     }
   ],
   "systemsCount": 18,
