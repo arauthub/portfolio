@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-19T05:36:36.370540+00:00"
+    pushed_at: "2026-12-19T05:40:13.403744+00:00"
   },
   activeBranch: "main",
-  headCommit: "95e2ffe",
+  headCommit: "cab78e4",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "cab78e4",
+        "fullHash": "cab78e412d488e3e00fdb46d9c4770c06a368f34",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-19 11:06:36 +0530",
+        "relativeDate": "4 minutes ago",
+        "message": "chore(invite-tracker): add proper punctuation (., ,, \"\") across Marathi & English templates",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "95e2ffe",
         "fullHash": "95e2ffe25c6aae29643b4730893e4db266a950db",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 11:05:22 +0530",
-        "relativeDate": "74 seconds ago",
+        "relativeDate": "5 minutes ago",
         "message": "style(invite-tracker): upgrade typography to Playfair Display, Noto Serif Devanagari, Plus Jakarta Sans, Hind & JetBrains Mono",
         "type": "chore",
         "badge": "Chore",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:59:16 +0530",
-        "relativeDate": "7 minutes ago",
+        "relativeDate": "11 minutes ago",
         "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity",
         "type": "feat",
         "badge": "Feat",
@@ -73,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:54:23 +0530",
-        "relativeDate": "12 minutes ago",
+        "relativeDate": "16 minutes ago",
         "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers",
         "type": "chore",
         "badge": "Chore",
@@ -90,7 +107,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 10:43:31 +0530",
-        "relativeDate": "23 minutes ago",
+        "relativeDate": "27 minutes ago",
         "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages",
         "type": "feat",
         "badge": "Feat",
@@ -107,7 +124,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 09:48:31 +0530",
-        "relativeDate": "78 minutes ago",
+        "relativeDate": "82 minutes ago",
         "message": "chore(invite-tracker): polish English invitation templates phrasing and capitalization",
         "type": "chore",
         "badge": "Chore",
@@ -124,7 +141,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 09:46:32 +0530",
-        "relativeDate": "80 minutes ago",
+        "relativeDate": "84 minutes ago",
         "message": "feat(invite-tracker): add Docker-ready birthday & naming ceremony WhatsApp invite tracker",
         "type": "feat",
         "badge": "Feat",
@@ -179,23 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "docs(spatialcanvas): add high-res screenshots suite and comprehensive video scripts",
         "type": "docs",
         "badge": "Docs",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "458c090",
-        "fullHash": "458c0904c45e4277663e824be105bddecf2dca0d",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-11-04 23:44:24 +0530",
-        "relativeDate": "6 weeks ago",
-        "message": "feat(spatialcanvas): complete enterprise VR architecture overhaul",
-        "type": "feat",
-        "badge": "Feat",
         "branch": "main",
         "stats": {
             "additions": 14,

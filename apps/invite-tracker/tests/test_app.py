@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.phone import normalize_phone
-from backend.templates import render_message
+from backend.templates import format_salutation, render_message
 from backend.whatsapp import build_wa_me_url, build_wa_web_url
 
 
@@ -100,6 +100,32 @@ def test_template_rendering_and_wa_url():
     assert "लोकेशन:" in mr_msg
     assert "निमंत्रण पत्रिका:" in mr_msg
     assert "*Map:*" not in mr_msg
+
+
+def test_salutation_formatting(client: TestClient):
+    assert format_salutation("Mr") == "Mr."
+    assert format_salutation("Mr.") == "Mr."
+    assert format_salutation("Mr..") == "Mr."
+    assert format_salutation("Mrs") == "Mrs."
+    assert format_salutation("Mr & Mrs") == "Mr. & Mrs."
+    assert format_salutation("dr") == "dr."
+    assert format_salutation("श्री व सौ") == "श्री. व सौ."
+    assert format_salutation("डॉ") == "डॉ."
+    assert format_salutation("Uncle") == "Uncle"
+    assert format_salutation("Uncle & Aunty") == "Uncle & Aunty"
+    assert format_salutation("") == ""
+
+    resp = client.post(
+        "/api/guests",
+        json={"salutation": "Mr & Mrs", "full_name": "Deshmukh", "mobile_raw": "9812345678"},
+    )
+    assert resp.status_code == 201
+    g = resp.json()
+    assert g["salutation"] == "Mr. & Mrs."
+
+    prev = client.post("/api/whatsapp/preview", json={"guest_id": g["id"], "scope": "both"})
+    assert prev.status_code == 200
+    assert "Mr. & Mrs. Deshmukh" in prev.json()["rendered_message"]
 
 
 @pytest.fixture()

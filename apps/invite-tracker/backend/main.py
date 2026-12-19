@@ -31,7 +31,7 @@ from .db import (
     utc_now_iso,
 )
 from .phone import normalize_phone
-from .templates import pick_default_scope_for_guest, render_message
+from .templates import format_salutation, pick_default_scope_for_guest, render_message
 from .whatsapp import build_wa_api_url, build_wa_me_url, build_wa_web_url, load_whatsapp_config, send_via_cloud_api
 
 
@@ -256,6 +256,7 @@ def _serialize_guests(conn: sqlite3.Connection, guest_ids: Optional[List[int]] =
     result = []
     for g in guest_rows:
         gd = dict(g)
+        gd["salutation"] = format_salutation(gd.get("salutation"))
         gd["outstation"] = bool(gd["outstation"])
         gd["is_duplicate_phone"] = bool(
             gd["whatsapp_digits"] and digits_counts.get(gd["whatsapp_digits"], 0) > 1
@@ -844,7 +845,7 @@ def create_guest(payload: GuestPayload) -> Dict[str, Any]:
             """,
             (
                 payload.full_name.strip(),
-                payload.salutation.strip(),
+                format_salutation(payload.salutation),
                 payload.mobile_raw.strip(),
                 phone_e164,
                 phone_digits,
@@ -911,7 +912,7 @@ def update_guest(guest_id: int, payload: GuestPayload) -> Dict[str, Any]:
             """,
             (
                 payload.full_name.strip(),
-                payload.salutation.strip(),
+                format_salutation(payload.salutation),
                 payload.mobile_raw.strip(),
                 phone_e164,
                 phone_digits,
@@ -1494,7 +1495,12 @@ def list_send_logs(limit: int = Query(100, ge=1, le=500)) -> List[Dict[str, Any]
             """,
             (limit,),
         ).fetchall()
-        return [dict(r) for r in rows]
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["salutation"] = format_salutation(d.get("salutation"))
+            out.append(d)
+        return out
 
 
 @app.get("/api/webhooks/whatsapp")
@@ -1681,7 +1687,7 @@ async def import_csv(
                     """,
                     (
                         name,
-                        _get_col(row, "salutation"),
+                        format_salutation(_get_col(row, "salutation")),
                         mobile,
                         phone_e164,
                         phone_digits,

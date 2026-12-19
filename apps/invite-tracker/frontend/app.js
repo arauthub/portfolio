@@ -50,6 +50,31 @@ function esc(str) {
     .replaceAll("'", "&#39;");
 }
 
+const EN_SALUTATION_ABBREVS = new Set([
+  "mr", "mrs", "ms", "dr", "prof", "er", "adv", "hon",
+  "shri", "smt", "kum", "capt", "col", "brig", "maj", "lt", "gen",
+  "rev", "fr", "sr", "jr", "st", "eng",
+]);
+const MR_SALUTATION_ABBREVS = new Set(["श्री", "सौ", "कु", "डॉ", "प्रा", "चि", "चिं", "स्व", "आ", "मा"]);
+
+function formatSalutation(raw) {
+  const cleaned = String(raw ?? "").trim().replace(/\s+/g, " ").replace(/\.{2,}/g, ".");
+  if (!cleaned) return "";
+  return cleaned.replace(/([A-Za-z\u0900-\u097F]+)(\.?)/g, (full, word, dot) => {
+    if (dot === ".") return full;
+    if (EN_SALUTATION_ABBREVS.has(word.toLowerCase()) || MR_SALUTATION_ABBREVS.has(word)) {
+      return `${word}.`;
+    }
+    return full;
+  });
+}
+
+function formatGuestDisplayName(guest) {
+  const sal = formatSalutation(guest?.salutation);
+  const name = String(guest?.full_name ?? "").trim();
+  return sal ? `${sal} ${name}` : name;
+}
+
 function toast(msg, kind = "info") {
   const container = $("#toast-container");
   const el = document.createElement("div");
@@ -440,8 +465,11 @@ function bindEvents() {
     loadGuests();
   });
 
-  // Guest form + live phone validation
+  // Guest form + live salutation dot + live phone validation
   const gf = $("#form-guest");
+  gf.elements.salutation.addEventListener("blur", () => {
+    gf.elements.salutation.value = formatSalutation(gf.elements.salutation.value);
+  });
   gf.elements.mobile_raw.addEventListener("input", () => {
     clearTimeout(state.phoneCheckTimer);
     state.phoneCheckTimer = setTimeout(runLivePhoneCheck, 220);
@@ -733,7 +761,7 @@ function renderGuestsTable() {
 
   tbody.innerHTML = state.guests
     .map((g) => {
-      const displayName = `${g.salutation ? g.salutation + " " : ""}${g.full_name}`;
+      const displayName = formatGuestDisplayName(g);
       const phoneHtml = g.whatsapp_e164
         ? `<div class="mono">${esc(g.whatsapp_e164)}</div>
            ${g.is_duplicate_phone ? `<span class="badge badge-warn">⚠ Duplicate</span>` : ""}`
@@ -889,7 +917,7 @@ async function submitGuestForm(e) {
 
   const payload = {
     full_name: f.full_name.value.trim(),
-    salutation: f.salutation.value.trim(),
+    salutation: formatSalutation(f.salutation.value),
     mobile_raw: f.mobile_raw.value.trim(),
     group_category: f.group_category.value,
     host_side: f.host_side.value,
@@ -943,7 +971,7 @@ async function deleteGuest(guest) {
 
 async function openDetailModal(guestId) {
   const g = await api(`/api/guests/${guestId}`);
-  $("#md-title").textContent = `${g.salutation ? g.salutation + " " : ""}${g.full_name}`;
+  $("#md-title").textContent = formatGuestDisplayName(g);
   $("#md-subtitle").textContent = `${g.whatsapp_e164 || "No phone"} · ${g.group_category} · ${g.host_side}`;
 
   const eventBoxes = ["naming_ceremony", "birthday"]
@@ -1040,7 +1068,7 @@ function openSendModal(guest) {
   const b = !!guest.invitations?.birthday?.is_invited;
   const n = !!guest.invitations?.naming_ceremony?.is_invited;
   const scope = b && n ? "both" : b ? "birthday" : "naming_ceremony";
-  $("#ms-subtitle").textContent = `${guest.full_name} · ${guest.whatsapp_e164 || "No phone"}`;
+  $("#ms-subtitle").textContent = `${formatGuestDisplayName(guest)} · ${guest.whatsapp_e164 || "No phone"}`;
   $("#ms-scope").value = scope;
   populateTemplateOptions($("#ms-template"), scope);
   $("#btn-ms-cloud").style.display = state.config.whatsapp.cloud_api_ready ? "inline-flex" : "none";
@@ -1319,7 +1347,7 @@ async function renderQueueCompose() {
   }[g.recommended_scope] || g.recommended_scope;
 
   $("#q-scope-badge").textContent = scopeLabel;
-  $("#q-guest-name").textContent = `${g.salutation ? g.salutation + " " : ""}${g.full_name}`;
+  $("#q-guest-name").textContent = formatGuestDisplayName(g);
   $("#q-guest-meta").textContent = `${g.group_category} · ${g.host_side} · ${g.default_adults}A + ${g.default_kids}K`;
   $("#q-guest-phone").textContent = g.whatsapp_e164 || "";
   $("#q-dup-badge").style.display = g.is_duplicate_phone ? "inline-flex" : "none";
@@ -1581,7 +1609,7 @@ async function loadLogs() {
       (l) => `
       <tr>
         <td data-label="Time" style="white-space:nowrap;">${formatDateTime(l.created_at)}</td>
-        <td data-label="Guest"><strong>${esc(l.full_name)}</strong></td>
+        <td data-label="Guest"><strong>${esc(formatGuestDisplayName(l))}</strong></td>
         <td data-label="Mobile" class="mono">${esc(l.recipient_e164)}</td>
         <td data-label="Scope"><span class="badge badge-neutral">${esc(l.event_scope)}</span></td>
         <td data-label="Provider"><code>${esc(l.provider)}</code></td>

@@ -7,6 +7,45 @@ from datetime import datetime
 from typing import Any, Mapping, Optional
 
 
+# Common English & Marathi title abbreviations that should end with "."
+_ENGLISH_TITLE_ABBREVS = {
+    "mr", "mrs", "ms", "dr", "prof", "er", "adv", "hon",
+    "shri", "smt", "kum", "capt", "col", "brig", "maj", "lt", "gen",
+    "rev", "fr", "sr", "jr", "st", "eng",
+}
+_MARATHI_TITLE_ABBREVS = {"श्री", "सौ", "कु", "डॉ", "प्रा", "चि", "चिं", "स्व", "आ", "मा"}
+
+
+def format_salutation(raw: Optional[str]) -> str:
+    """Ensure abbreviated salutations end with '.' across single and compound titles.
+
+    Examples:
+      "Mr" -> "Mr."
+      "Mrs." -> "Mrs."
+      "Mr & Mrs" -> "Mr. & Mrs."
+      "श्री व सौ" -> "श्री. व सौ."
+      "Uncle" -> "Uncle"
+    """
+    text = re.sub(r"\s+", " ", (raw or "").strip())
+    if not text:
+        return ""
+
+    # Collapse accidental repeated periods like "Mr.."
+    text = re.sub(r"\.{2,}", ".", text)
+
+    def _fix_token(match: re.Match[str]) -> str:
+        tok = match.group(0)
+        if tok.endswith("."):
+            return tok
+        lower = tok.lower()
+        if lower in _ENGLISH_TITLE_ABBREVS or tok in _MARATHI_TITLE_ABBREVS:
+            return f"{tok}."
+        return tok
+
+    # Match word tokens (English letters or Devanagari) optionally followed by '.'
+    return re.sub(r"[\w\u0900-\u097F]+\.?", _fix_token, text)
+
+
 def format_display_date(iso_date: str) -> str:
     raw = (iso_date or "").strip()
     if not raw:
@@ -74,7 +113,7 @@ def render_message(
     family_signature: str = "Our Family",
 ) -> str:
     """Render a WhatsApp invitation message with graceful handling of optional fields."""
-    salutation = (guest.get("salutation") or "").strip()
+    salutation = format_salutation(guest.get("salutation"))
     full_name = (guest.get("full_name") or "Friend").strip()
     greeting = f"{salutation} {full_name}".strip() if salutation else full_name
 
