@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-19T19:40:45.531Z",
+  "buildTime": "2026-12-19T19:45:34.381Z",
   "targetBranch": "main",
-  "headCommit": "18c5587",
+  "headCommit": "5559818",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "5559818",
+      "fullHash": "5559818973d4db1c236eaf39cd0eaec910546cf7",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-20 01:14:48 +0530",
+      "relativeDate": "46 seconds ago",
+      "message": "feat(invite-tracker): add themed login page with HMAC session auth & sign out"
+    },
     {
       "hash": "18c5587",
       "fullHash": "18c558745a83ad0ada843e099f9657e16d331643",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 01:10:10 +0530",
-      "relativeDate": "35 seconds ago",
+      "relativeDate": "5 minutes ago",
       "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 00:56:18 +0530",
-      "relativeDate": "14 minutes ago",
+      "relativeDate": "19 minutes ago",
       "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful"
     },
     {
@@ -59,14 +67,6 @@
       "date": "2026-12-19 10:54:23 +0530",
       "relativeDate": "14 hours ago",
       "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers"
-    },
-    {
-      "hash": "22c7445",
-      "fullHash": "22c7445d84fa2e40aaff1168c3870086dcd71635",
-      "author": "Abhijeet Raut",
-      "date": "2026-12-19 10:43:31 +0530",
-      "relativeDate": "14 hours ago",
-      "message": "feat(invite-tracker): bundle latest Marathi & English invitation cards and proofread messages"
     }
   ],
   "systemsCount": 18,
