@@ -548,6 +548,8 @@ def test_public_rsvp_mr_and_en_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("AUTH_PASSCODE", "secret123")
     monkeypatch.setenv("AUTH_SECRET", "unit-test-rsvp-secret")
     monkeypatch.setenv("PUBLIC_BASE_URL", "https://invite.example.com")
+    monkeypatch.setenv("PUBLIC_RSVP_BASE_URL", "")
+    monkeypatch.setenv("PUBLIC_RSVP_SYNC_URL", "")
 
     import backend.main as main_mod
 

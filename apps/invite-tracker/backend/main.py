@@ -7,6 +7,7 @@ import csv
 import io
 import os
 import sqlite3
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -848,6 +849,7 @@ def update_event(slug: str, payload: EventUpdate) -> Dict[str, Any]:
 
 @app.get("/api/dashboard")
 def dashboard() -> Dict[str, Any]:
+    _pull_public_rsvp_best_effort()
     cutoff = datetime.now(timezone.utc) - timedelta(days=3)
     with get_conn() as conn:
         events = _get_events_map(conn)
@@ -1021,6 +1023,7 @@ def list_guests(
     needs_reminder: bool = Query(False),
     duplicates_only: bool = Query(False),
 ) -> List[Dict[str, Any]]:
+    _pull_public_rsvp_best_effort()
     cutoff = datetime.now(timezone.utc) - timedelta(days=3)
     with get_conn() as conn:
         guests = _serialize_guests(conn)
@@ -1166,7 +1169,9 @@ def create_guest(payload: GuestPayload) -> Dict[str, Any]:
         )
         guest_id = cur.lastrowid
         _ensure_invitations(conn, guest_id, payload.invite_birthday, payload.invite_naming_ceremony)
-        return _serialize_guests(conn, [guest_id])[0]
+        created = _serialize_guests(conn, [guest_id])[0]
+    _sync_public_rsvp_best_effort([guest_id])
+    return created
 
 
 @app.put("/api/guests/{guest_id}")
@@ -1232,7 +1237,9 @@ def update_guest(guest_id: int, payload: GuestPayload) -> Dict[str, Any]:
             ),
         )
         _ensure_invitations(conn, guest_id, payload.invite_birthday, payload.invite_naming_ceremony)
-        return _serialize_guests(conn, [guest_id])[0]
+        updated = _serialize_guests(conn, [guest_id])[0]
+    _sync_public_rsvp_best_effort([guest_id])
+    return updated
 
 
 @app.delete("/api/guests/{guest_id}")
@@ -1423,6 +1430,8 @@ def whatsapp_preview(req: PreviewRequest, request: Request) -> Dict[str, Any]:
         primary_media = events.get("birthday", {}).get("e_invite_url", "")
     if not primary_media and scope in ("naming_ceremony", "both"):
         primary_media = events.get("naming_ceremony", {}).get("e_invite_url", "")
+
+    _sync_public_rsvp_best_effort([req.guest_id])
 
     return {
         "guest_id": guest["id"],
@@ -1752,6 +1761,7 @@ def whatsapp_queue(
     group: str = Query("all"),
     side: str = Query("all"),
 ) -> List[Dict[str, Any]]:
+    _pull_public_rsvp_best_effort()
     cutoff = datetime.now(timezone.utc) - timedelta(days=3)
     with get_conn() as conn:
         settings = _get_settings_dict(conn)
@@ -2374,26 +2384,36 @@ def public_rsvp_submit(token: str, payload: RsvpSubmitRequest) -> Dict[str, Any]
     return {"ok": True, "updated_events": updated_events, "rsvp_updated_at": now}
 
 
-def _sync_config() -> tuple[str, str]:
+_LAST_RSVP_PULL_AT = 0.0
+
+
+def _sync_config() -> tuple[str, Dict[str, str]]:
     url = (os.getenv("PUBLIC_RSVP_SYNC_URL") or "").strip().rstrip("/")
     token = (os.getenv("RSVP_SYNC_TOKEN") or "").strip()
-    if not url or not token:
+    if not url:
         raise HTTPException(
             status_code=400,
-            detail="PUBLIC_RSVP_SYNC_URL and RSVP_SYNC_TOKEN must be configured",
+            detail="PUBLIC_RSVP_SYNC_URL must be configured",
         )
-    return url, token
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    return url, headers
 
 
-@app.post("/api/rsvp-sync/push-guests")
-def push_guests_to_public_rsvp() -> Dict[str, Any]:
-    sync_url, sync_token = _sync_config()
+def _push_guests_to_public_rsvp(guest_ids: Optional[List[int]] = None) -> Dict[str, Any]:
+    sync_url, headers = _sync_config()
     with get_conn() as conn:
         settings = _get_settings_dict(conn)
         events = list(_get_events_map(conn).values())
-        guests = conn.execute(
-            "SELECT id, full_name, salutation, default_adults, default_kids FROM guests ORDER BY id ASC"
-        ).fetchall()
+        if guest_ids:
+            placeholders = ",".join("?" for _ in guest_ids)
+            guests = conn.execute(
+                f"SELECT id, full_name, salutation, default_adults, default_kids FROM guests WHERE id IN ({placeholders}) ORDER BY id ASC",
+                tuple(guest_ids),
+            ).fetchall()
+        else:
+            guests = conn.execute(
+                "SELECT id, full_name, salutation, default_adults, default_kids FROM guests ORDER BY id ASC"
+            ).fetchall()
         inv_rows = conn.execute(
             """
             SELECT i.guest_id, e.slug
@@ -2443,10 +2463,10 @@ def push_guests_to_public_rsvp() -> Dict[str, Any]:
         "guests": sanitized_guests,
     }
 
-    with httpx.Client(timeout=15.0) as client:
+    with httpx.Client(timeout=5.0) as client:
         res = client.post(
             f"{sync_url}/internal/sync/guests",
-            headers={"Authorization": f"Bearer {sync_token}"},
+            headers=headers,
             json=payload,
         )
     if res.status_code >= 400:
@@ -2454,14 +2474,22 @@ def push_guests_to_public_rsvp() -> Dict[str, Any]:
     return {"ok": True, **res.json()}
 
 
-@app.post("/api/rsvp-sync/pull")
-def pull_responses_from_public_rsvp() -> Dict[str, Any]:
-    sync_url, sync_token = _sync_config()
-    with httpx.Client(timeout=15.0) as client:
+def _sync_public_rsvp_best_effort(guest_ids: Optional[List[int]] = None) -> None:
+    if not (os.getenv("PUBLIC_RSVP_SYNC_URL") or "").strip():
+        return
+    try:
+        _push_guests_to_public_rsvp(guest_ids)
+    except Exception:
+        pass
+
+
+def _pull_responses_from_public_rsvp() -> Dict[str, Any]:
+    sync_url, headers = _sync_config()
+    with httpx.Client(timeout=5.0) as client:
         res = client.get(
             f"{sync_url}/internal/sync/responses",
             params={"only_unsynced": "true"},
-            headers={"Authorization": f"Bearer {sync_token}"},
+            headers=headers,
         )
     if res.status_code >= 400:
         raise HTTPException(status_code=502, detail=f"Public RSVP pull failed: {res.text}")
@@ -2501,14 +2529,38 @@ def pull_responses_from_public_rsvp() -> Dict[str, Any]:
                 acked_hashes.append(item["token_hash"])
 
     if acked_hashes:
-        with httpx.Client(timeout=15.0) as client:
+        with httpx.Client(timeout=5.0) as client:
             client.post(
                 f"{sync_url}/internal/sync/ack",
-                headers={"Authorization": f"Bearer {sync_token}"},
+                headers=headers,
                 json={"token_hashes": acked_hashes},
             )
 
     return {"ok": True, "applied_guests": applied_guests, "acked": len(acked_hashes)}
+
+
+def _pull_public_rsvp_best_effort() -> None:
+    global _LAST_RSVP_PULL_AT
+    if not (os.getenv("PUBLIC_RSVP_SYNC_URL") or "").strip():
+        return
+    now_ts = time.monotonic()
+    if now_ts - _LAST_RSVP_PULL_AT < 10.0:
+        return
+    _LAST_RSVP_PULL_AT = now_ts
+    try:
+        _pull_responses_from_public_rsvp()
+    except Exception:
+        pass
+
+
+@app.post("/api/rsvp-sync/push-guests")
+def push_guests_to_public_rsvp() -> Dict[str, Any]:
+    return _push_guests_to_public_rsvp()
+
+
+@app.post("/api/rsvp-sync/pull")
+def pull_responses_from_public_rsvp() -> Dict[str, Any]:
+    return _pull_responses_from_public_rsvp()
 
 
 @app.get("/rsvp")

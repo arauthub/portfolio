@@ -440,6 +440,23 @@ function bindEvents() {
   $("#btn-empty-import").addEventListener("click", () => openImportModal());
   $("#btn-empty-settings").addEventListener("click", () => switchTab("settings"));
   $("#btn-open-import").addEventListener("click", () => openImportModal());
+  $("#btn-sync-rsvp").addEventListener("click", async () => {
+    const btn = $("#btn-sync-rsvp");
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.textContent = "Syncing…";
+    try {
+      const pushed = await api("/api/rsvp-sync/push-guests", { method: "POST" });
+      const pulled = await api("/api/rsvp-sync/pull", { method: "POST" });
+      await Promise.all([loadDashboard(), loadGuests()]);
+      toast(`Synced ${pushed.upserted || 0} guests & pulled ${pulled.applied_guests || 0} RSVP(s)`);
+    } catch (err) {
+      toast(err.message || "RSVP sync failed", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
 
   $("#btn-export-csv").addEventListener("click", () => (window.location.href = "/api/export/csv"));
   $("#btn-export-json").addEventListener("click", () => (window.location.href = "/api/export/json"));

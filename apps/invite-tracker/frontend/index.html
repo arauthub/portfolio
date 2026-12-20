@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=20261220c" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261220e" />
 </head>
 <body>
   <div class="app-shell">
@@ -198,6 +198,7 @@
         <div class="toolbar card">
           <div class="search-row">
             <input type="search" id="filter-q" class="input search-input" aria-label="Search guests" placeholder="Search name, mobile, city, notes…" />
+            <button class="btn btn-secondary" id="btn-sync-rsvp" type="button">🔄 Sync RSVPs</button>
             <button class="btn btn-secondary" id="btn-open-import" type="button">Import CSV</button>
             <button class="btn btn-secondary" id="btn-export-json" type="button">Backup JSON</button>
           </div>
@@ -858,6 +859,6 @@
   </div>
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
-  <script src="/static/app.js?v=20261220c"></script>
+  <script src="/static/app.js?v=20261220e"></script>
 </body>
 </html>
