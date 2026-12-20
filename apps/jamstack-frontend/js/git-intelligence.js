@@ -17,16 +17,16 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T05:34:46.549750+00:00"
+    pushed_at: "2026-12-20T05:50:47.038409+00:00"
   },
   activeBranch: "main",
-  headCommit: "6cf02d2",
+  headCommit: "3bd0d56",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
     checks: [
       { name: "Sensitive Information & Secret Leak Scanner", status: "CLEAN", details: "0 secrets detected across working tree & staged diff" },
-      { name: "Project Prerequisites & Documentation Audit", status: "VERIFIED", details: "All 19 monorepo projects have valid README, DESIGN.md & configs" },
+      { name: "Project Prerequisites & Documentation Audit", status: "VERIFIED", details: "All 20 monorepo projects have valid README, DESIGN.md & configs" },
       { name: "Code Syntax & Monorepo Integrity", status: "VALID", details: "JSON schemas, Python compilation & Shell syntax 100% valid" },
       { name: "CV & Profile Bi-Directional Synchronization", status: "SYNCED", details: "Synchronized with CV_Abhijeet_Raut.md & PROFILE.md" },
       { name: "Root README Project Catalog Verification", status: "ALIGNED", details: "Master catalog in sync with all architectural domains" }
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "3bd0d56",
+        "fullHash": "3bd0d56e2c270b195d1e8022359c30751bdce650",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 11:04:46 +0530",
+        "relativeDate": "16 minutes ago",
+        "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable",
+        "type": "feat",
+        "badge": "Feat",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "6cf02d2",
         "fullHash": "6cf02d2c66bc581ba8798dc61388a4cec99768c9",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 10:59:49 +0530",
-        "relativeDate": "5 minutes ago",
+        "relativeDate": "21 minutes ago",
         "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
         "type": "feat",
         "badge": "Feat",
@@ -179,23 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "style(invite-tracker): upgrade typography to Playfair Display, Noto Serif Devanagari, Plus Jakarta Sans, Hind & JetBrains Mono",
         "type": "chore",
         "badge": "Chore",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "564342c",
-        "fullHash": "564342cc8b9e26d4a29fdddf4859430a803309c1",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 10:59:16 +0530",
-        "relativeDate": "24 hours ago",
-        "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity",
-        "type": "feat",
-        "badge": "Feat",
         "branch": "main",
         "stats": {
             "additions": 14,

@@ -99,18 +99,20 @@ PUBLIC_PATHS = {
 }
 
 
+def _is_public_rsvp_enabled() -> bool:
+    return (os.getenv("PUBLIC_RSVP_ENABLED") or "true").strip().lower() not in ("0", "false", "no", "off")
+
+
 @app.middleware("http")
 async def require_auth_middleware(request: Request, call_next):
     if not is_auth_enabled():
         return await call_next(request)
 
     path = request.url.path
-    if (
-        path in PUBLIC_PATHS
-        or path.startswith("/static/")
-        or path.startswith("/rsvp/")
-        or path.startswith("/api/rsvp/")
-    ):
+    is_rsvp_route = path == "/rsvp" or path.startswith("/rsvp/") or path.startswith("/api/rsvp/")
+    if (path in PUBLIC_PATHS and not is_rsvp_route) or path.startswith("/static/"):
+        return await call_next(request)
+    if is_rsvp_route and _is_public_rsvp_enabled():
         return await call_next(request)
 
     user = verify_session_token(request.cookies.get(SESSION_COOKIE_NAME))
@@ -311,7 +313,8 @@ def _guest_rsvp_links(
     request: Optional[Request] = None,
 ) -> Dict[str, str]:
     token = create_rsvp_token(guest_id)
-    base = _resolve_public_base_url(events, request)
+    rsvp_override = (os.getenv("PUBLIC_RSVP_BASE_URL") or "").strip().rstrip("/")
+    base = rsvp_override or _resolve_public_base_url(events, request)
     path = f"/rsvp/{token}"
     url_base = f"{base}{path}" if base else path
     return {
@@ -2369,6 +2372,143 @@ def public_rsvp_submit(token: str, payload: RsvpSubmitRequest) -> Dict[str, Any]
         raise HTTPException(status_code=400, detail="No invited events matched your RSVP submission")
 
     return {"ok": True, "updated_events": updated_events, "rsvp_updated_at": now}
+
+
+def _sync_config() -> tuple[str, str]:
+    url = (os.getenv("PUBLIC_RSVP_SYNC_URL") or "").strip().rstrip("/")
+    token = (os.getenv("RSVP_SYNC_TOKEN") or "").strip()
+    if not url or not token:
+        raise HTTPException(
+            status_code=400,
+            detail="PUBLIC_RSVP_SYNC_URL and RSVP_SYNC_TOKEN must be configured",
+        )
+    return url, token
+
+
+@app.post("/api/rsvp-sync/push-guests")
+def push_guests_to_public_rsvp() -> Dict[str, Any]:
+    sync_url, sync_token = _sync_config()
+    with get_conn() as conn:
+        settings = _get_settings_dict(conn)
+        events = list(_get_events_map(conn).values())
+        guests = conn.execute(
+            "SELECT id, full_name, salutation, default_adults, default_kids FROM guests ORDER BY id ASC"
+        ).fetchall()
+        inv_rows = conn.execute(
+            """
+            SELECT i.guest_id, e.slug
+            FROM invitations i
+            JOIN events e ON e.id = i.event_id
+            WHERE i.is_invited = 1
+            """
+        ).fetchall()
+
+    invited_by_guest: Dict[int, List[str]] = {}
+    for r in inv_rows:
+        invited_by_guest.setdefault(r["guest_id"], []).append(r["slug"])
+
+    sanitized_guests = []
+    for g in guests:
+        sal = format_salutation(g["salutation"])
+        display_name = f"{sal} {g['full_name']}".strip()
+        sanitized_guests.append(
+            {
+                "token": create_rsvp_token(g["id"]),
+                "guest_id": g["id"],
+                "display_name": display_name,
+                "default_adults": g["default_adults"],
+                "default_kids": g["default_kids"],
+                "invited_events": invited_by_guest.get(g["id"], ["birthday", "naming_ceremony"]),
+            }
+        )
+
+    payload = {
+        "family_signature": settings.get("family_signature", "Raut Family"),
+        "rsvp_meal_options": settings.get("rsvp_meal_options", "Veg"),
+        "rsvp_default_meal": settings.get("rsvp_default_meal", "Veg"),
+        "events": [
+            {
+                "slug": ev["slug"],
+                "title": ev["title"],
+                "title_mr": ev.get("title_mr", ""),
+                "date_text": ev.get("date_text", ""),
+                "time_text": ev.get("time_text", ""),
+                "venue_name": ev.get("venue_name", ""),
+                "venue_address": ev.get("venue_address", ""),
+                "maps_url": ev.get("maps_url", ""),
+                "dress_code": ev.get("dress_code", ""),
+            }
+            for ev in events
+        ],
+        "guests": sanitized_guests,
+    }
+
+    with httpx.Client(timeout=15.0) as client:
+        res = client.post(
+            f"{sync_url}/internal/sync/guests",
+            headers={"Authorization": f"Bearer {sync_token}"},
+            json=payload,
+        )
+    if res.status_code >= 400:
+        raise HTTPException(status_code=502, detail=f"Public RSVP sync failed: {res.text}")
+    return {"ok": True, **res.json()}
+
+
+@app.post("/api/rsvp-sync/pull")
+def pull_responses_from_public_rsvp() -> Dict[str, Any]:
+    sync_url, sync_token = _sync_config()
+    with httpx.Client(timeout=15.0) as client:
+        res = client.get(
+            f"{sync_url}/internal/sync/responses",
+            params={"only_unsynced": "true"},
+            headers={"Authorization": f"Bearer {sync_token}"},
+        )
+    if res.status_code >= 400:
+        raise HTTPException(status_code=502, detail=f"Public RSVP pull failed: {res.text}")
+
+    responses = res.json().get("responses", [])
+    applied_guests = 0
+    acked_hashes: List[str] = []
+    now = utc_now_iso()
+
+    with get_conn() as conn:
+        for item in responses:
+            gid = item.get("guest_id")
+            status = item.get("rsvp_status")
+            if not gid or status not in ("Confirmed", "Maybe", "Declined"):
+                continue
+            adults = 0 if status == "Declined" else int(item.get("confirmed_adults") or 0)
+            kids = 0 if status == "Declined" else int(item.get("confirmed_kids") or 0)
+            dietary = (item.get("dietary_pref") or "Veg").strip()
+            note = (item.get("blessing_or_gift_note") or "").strip()
+            submitted_at = item.get("submitted_at") or now
+
+            conn.execute(
+                "UPDATE guests SET dietary_pref = ?, updated_at = ? WHERE id = ?",
+                (dietary, now, gid),
+            )
+            conn.execute(
+                """
+                UPDATE invitations
+                SET rsvp_status = ?, confirmed_adults = ?, confirmed_kids = ?,
+                    blessing_or_gift_note = ?, rsvp_updated_at = ?
+                WHERE guest_id = ? AND is_invited = 1
+                """,
+                (status, adults, kids, note, submitted_at, gid),
+            )
+            applied_guests += 1
+            if item.get("token_hash"):
+                acked_hashes.append(item["token_hash"])
+
+    if acked_hashes:
+        with httpx.Client(timeout=15.0) as client:
+            client.post(
+                f"{sync_url}/internal/sync/ack",
+                headers={"Authorization": f"Bearer {sync_token}"},
+                json={"token_hashes": acked_hashes},
+            )
+
+    return {"ok": True, "applied_guests": applied_guests, "acked": len(acked_hashes)}
 
 
 @app.get("/rsvp")

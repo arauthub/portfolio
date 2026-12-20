@@ -1,0 +1,16 @@
+services:
+  invite-rsvp-public:
+    build: .
+    container_name: invite-rsvp-public
+    ports:
+      - "8020:8020"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

@@ -6,7 +6,7 @@ Pune, India • theabhijeetraut@gmail.com • [GitHub: github.com/arauthub](http
 
 ## Executive Summary
 
-> 📌 **Portfolio Monorepo Synchronization**: Verified up to date with repository on `2026-12-19 05:13 UTC` • Presubmit Suite Clean
+> 📌 **Portfolio Monorepo Synchronization**: Verified up to date with repository on `2026-12-20 05:50 UTC` • Presubmit Suite Clean
 
 Accomplished **Lead Software Engineer and Solutions Architect** with **12 years of hands-on experience** architecting high-concurrency backend services, distributed systems, and modern AI/ML solutions. 
 - **Cybage Software (Current)**: Lead Software Engineer & Solutions Architect driving enterprise architecture, scalable web platforms, Django/Wagtail CMS ecosystems, and RESTful/event-driven API architectures.
@@ -173,6 +173,12 @@ Accomplished **Lead Software Engineer and Solutions Architect** with **12 years 
 
 ### **Gemma Invite Assistant**
 *Repository*: [`apps/gemma-invite-assistant/`](https://github.com/arauthub/All-Projects/tree/main/apps/gemma-invite-assistant)  
+*Tech Stack*: Fullstack App / Distributed Service
+* Enterprise modular component engineered for high reliability, clean architecture, and decoupled deployment.
+
+
+### **Invite Rsvp Public**
+*Repository*: [`apps/invite-rsvp-public/`](https://github.com/arauthub/All-Projects/tree/main/apps/invite-rsvp-public)  
 *Tech Stack*: Fullstack App / Distributed Service
 * Enterprise modular component engineered for high reliability, clean architecture, and decoupled deployment.
 

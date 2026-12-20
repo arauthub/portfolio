@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>RSVP · सस्नेह निमंत्रण — राऊत परिवार</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/rsvp.css" />
+</head>
+<body>
+  <main class="rsvp-shell">
+    <header class="rsvp-topbar">
+      <div class="rsvp-brand">
+        <span class="rsvp-emblem" aria-hidden="true">🌸</span>
+        <div>
+          <p class="rsvp-kicker" id="ui-kicker">सस्नेह निमंत्रण</p>
+          <h1 class="rsvp-title" id="ui-title">राऊत परिवार · RSVP</h1>
+        </div>
+      </div>
+
+      <div class="rsvp-lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="rsvp-lang-btn active" data-lang="mr">मराठी</button>
+        <button type="button" class="rsvp-lang-btn" data-lang="en">English</button>
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <section class="rsvp-card rsvp-center" id="view-loading">
+      <p id="ui-loading">माहिती लोड होत आहे…</p>
+    </section>
+
+    <!-- Error / Closed state -->
+    <section class="rsvp-card rsvp-center" id="view-error" hidden>
+      <p class="rsvp-error-icon" aria-hidden="true">🙏</p>
+      <h2 id="ui-error-title">निमंत्रण सापडले नाही</h2>
+      <p class="rsvp-muted" id="ui-error-desc">ही वैयक्तिक RSVP लिंक अवैध आहे किंवा मुदत संपली आहे. कृपया व्हॉट्सॲपवर पाठवलेली लिंक पुन्हा तपासा.</p>
+    </section>
+
+    <!-- Unified Personalized Guest RSVP Form -->
+    <div id="view-form" hidden>
+      <section class="rsvp-card rsvp-greeting-card">
+        <div class="rsvp-hero-card-wrap" id="guest-card-wrap" hidden>
+          <img id="guest-card-img" class="rsvp-hero-img" alt="Invitation Card" />
+        </div>
+        <p class="rsvp-greeting" id="ui-greeting"></p>
+        <p class="rsvp-subtitle" id="ui-invite-intro"></p>
+      </section>
+
+      <!-- Combined Celebration Details -->
+      <section class="rsvp-card rsvp-event-card" id="combined-ceremony-card">
+        <div class="rsvp-event-head">
+          <span class="rsvp-event-badge" id="ui-combined-badge">🌸 एकत्रित आनंदसोहळा</span>
+        </div>
+        <div class="rsvp-ceremonies-list" id="ceremonies-list"></div>
+        <div class="rsvp-event-meta" id="combined-meta"></div>
+      </section>
+
+      <!-- Single Unified RSVP Response Form -->
+      <form id="rsvp-form" class="rsvp-events-list">
+        <!-- Honeypot trap for automated bots -->
+        <div class="rsvp-hp-field" aria-hidden="true">
+          <label for="hp-website">Website</label>
+          <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <section class="rsvp-card" id="unified-response-card">
+          <h3 class="rsvp-section-title" id="ui-attendance-label">तुमची उपस्थिती</h3>
+          <div class="rsvp-choice-grid" id="choice-grid"></div>
+
+          <div class="rsvp-counts-grid" id="counts-grid">
+            <div class="rsvp-counter">
+              <span class="rsvp-counter-label" id="ui-adults-label">प्रौढ (Adults)</span>
+              <div class="rsvp-stepper">
+                <button type="button" class="rsvp-step-btn" data-step="adults" data-delta="-1" aria-label="Decrease adults">−</button>
+                <strong id="count-adults">2</strong>
+                <button type="button" class="rsvp-step-btn" data-step="adults" data-delta="1" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="rsvp-counter">
+              <span class="rsvp-counter-label" id="ui-kids-label">लहान मुले (Kids)</span>
+              <div class="rsvp-stepper">
+                <button type="button" class="rsvp-step-btn" data-step="kids" data-delta="-1" aria-label="Decrease kids">−</button>
+                <strong id="count-kids">0</strong>
+                <button type="button" class="rsvp-step-btn" data-step="kids" data-delta="1" aria-label="Increase kids">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rsvp-card" id="dietary-section">
+          <h3 class="rsvp-section-title" id="ui-dietary-label">जेवणाची पसंती</h3>
+          <div class="rsvp-diet-grid" id="dietary-options"></div>
+        </section>
+
+        <section class="rsvp-card">
+          <label class="rsvp-note-wrap">
+            <span class="rsvp-section-title" id="ui-note-label">शुभेच्छा किंवा संदेश (ऐच्छिक)</span>
+            <textarea id="rsvp-note" rows="3" maxlength="500" placeholder="आर्या व आमच्या चिमुकलीसाठी शुभेच्छा लिहा…"></textarea>
+          </label>
+        </section>
+
+        <section class="rsvp-card rsvp-submit-card">
+          <p class="rsvp-inline-error" id="submit-error" hidden></p>
+          <button type="submit" class="rsvp-btn-primary rsvp-btn-lg" id="ui-submit-btn">RSVP जतन करा</button>
+          <p class="rsvp-footnote" id="ui-footnote">तुम्ही हीच लिंक पुन्हा उघडून कधीही तुमचा प्रतिसाद बदलू शकता.</p>
+        </section>
+      </form>
+    </div>
+
+    <!-- Confirmation state -->
+    <section class="rsvp-card rsvp-center rsvp-success" id="view-success" hidden>
+      <div class="rsvp-success-badge" aria-hidden="true">❤️</div>
+      <h2 id="ui-success-title">मनःपूर्वक धन्यवाद!</h2>
+      <p id="ui-success-desc"></p>
+      <p class="rsvp-signature" id="ui-success-sig"></p>
+      <button type="button" class="rsvp-btn-secondary" id="ui-edit-again">माहिती बदला</button>
+    </section>
+
+    <footer class="rsvp-footer">
+      <span id="ui-footer-sig">राऊत परिवार ❤️</span>
+    </footer>
+  </main>
+
+  <script src="/static/rsvp.js"></script>
+</body>
+</html>

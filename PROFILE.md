@@ -124,6 +124,11 @@ Here are highlights from my public [**All-Projects**](https://github.com/arauthu
 * **Category**: Fullstack App / Distributed Service
 * High-performance enterprise project showcasing modern engineering standards.
 
+
+### 🚀 [Invite Rsvp Public](https://github.com/arauthub/All-Projects/tree/main/apps/invite-rsvp-public)
+* **Category**: Fullstack App / Distributed Service
+* High-performance enterprise project showcasing modern engineering standards.
+
 ## 💼 Career Snapshot
 
 * **Lead Software Engineer & Solutions Architect** — *Cybage Software* (2017 – Present / Current)

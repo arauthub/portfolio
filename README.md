@@ -48,6 +48,7 @@ All-Projects/
 
 | Project | Category | Primary Tech Stack | Technical Design | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| [**Invite Rsvp Public**](apps/invite-rsvp-public/) | Fullstack App / Distributed Service | Native Stack | [DESIGN.md](apps/invite-rsvp-public/DESIGN.md) | Modular architecture component. |
 | [**Gemma Invite Assistant**](apps/gemma-invite-assistant/) | Fullstack App / Distributed Service | Native Stack | [DESIGN.md](apps/gemma-invite-assistant/DESIGN.md) | Modular architecture component. |
 | [**Invite Tracker**](apps/invite-tracker/) | Fullstack App / Distributed Service | Native Stack | [DESIGN.md](apps/invite-tracker/DESIGN.md) | Modular architecture component. |
 | [**Atelier Clothing Brand**](Websites/atelier-clothing-brand/) | Enterprise Luxury Storefront & CMS | Wagtail CMS 7.1, Django 4.2 LTS, Angular 19/22, PostgreSQL 18, Stripe, Razorpay UPI, PWA, Tailwind CSS | [DESIGN.md](Websites/atelier-clothing-brand/DESIGN.md) | High-fashion enterprise digital storefront marrying headless Wagtail 7.1 CMS with an ultra-responsive Angular client. Features VIP Privé gated security, real-time POS barcode inventory sync, tiered memberships, multi-gateway payments, and WCAG 2.1 AA accessibility. |

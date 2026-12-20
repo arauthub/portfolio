@@ -1,0 +1,1 @@
+# Public RSVP collector package
