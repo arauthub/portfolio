@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T06:39:42.442246+00:00"
+    pushed_at: "2026-12-20T06:46:30.797464+00:00"
   },
   activeBranch: "main",
-  headCommit: "98e99af",
+  headCommit: "767af19",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,46 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "767af19",
+        "fullHash": "767af19ba0a814fbb2724574836be6c9914678a3",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 12:09:42 +0530",
+        "relativeDate": "7 minutes ago",
+        "message": "fix(invite-tracker): pixel-align topbar, filter rows, queue actions, and template cards across desktop and mobile",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
+        "hash": "d483635",
+        "fullHash": "d483635f73e47acddb461eb6625c6dcaf256516f",
+        "author": "Akshay Hegade",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 01:23:49 -0500",
+        "relativeDate": "23 minutes ago",
+        "message": "fix(invite-rsvp-public): require RSVP_SYNC_TOKEN for dashboard sync",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "98e99af",
         "fullHash": "98e99af03dd2a2fa2383923f300bb5007ec02bdd",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:58:31 +0530",
-        "relativeDate": "11 minutes ago",
+        "relativeDate": "18 minutes ago",
         "message": "fix(invite-tracker): fix mobile Send Logs layout, inline select wrapping, queue buttons, and responsive grid",
         "type": "chore",
         "badge": "Chore",
@@ -56,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:50:02 +0530",
-        "relativeDate": "20 minutes ago",
+        "relativeDate": "26 minutes ago",
         "message": "fix(invite-rsvp-public): polish bilingual event card, mobile header, portrait frame, and active meal pill",
         "type": "chore",
         "badge": "Chore",
@@ -73,7 +107,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:35:02 +0530",
-        "relativeDate": "35 minutes ago",
+        "relativeDate": "41 minutes ago",
         "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing",
         "type": "chore",
         "badge": "Chore",
@@ -90,7 +124,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:20:46 +0530",
-        "relativeDate": "49 minutes ago",
+        "relativeDate": "56 minutes ago",
         "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync",
         "type": "feat",
         "badge": "Feat",
@@ -107,7 +141,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:04:46 +0530",
-        "relativeDate": "65 minutes ago",
+        "relativeDate": "72 minutes ago",
         "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable",
         "type": "feat",
         "badge": "Feat",
@@ -124,7 +158,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 10:59:49 +0530",
-        "relativeDate": "70 minutes ago",
+        "relativeDate": "77 minutes ago",
         "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
         "type": "feat",
         "badge": "Feat",
@@ -162,40 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "feat(invite-tracker): add themed login page with HMAC session auth & sign out",
         "type": "feat",
         "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "18c5587",
-        "fullHash": "18c558745a83ad0ada843e099f9657e16d331643",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-20 01:10:10 +0530",
-        "relativeDate": "11 hours ago",
-        "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing",
-        "type": "feat",
-        "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "a537c8f",
-        "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-20 00:56:18 +0530",
-        "relativeDate": "11 hours ago",
-        "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful",
-        "type": "chore",
-        "badge": "Chore",
         "branch": "main",
         "stats": {
             "additions": 14,
