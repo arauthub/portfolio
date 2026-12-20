@@ -163,7 +163,11 @@ def get_card_image(lang: str = Query("mr")):
 def rsvp_page(token: str):
     if not is_valid_token_format(token):
         raise HTTPException(status_code=404, detail="Invitation not found")
-    return FileResponse(str(FRONTEND_DIR / "rsvp.html"), media_type="text/html")
+    return FileResponse(
+        str(FRONTEND_DIR / "rsvp.html"),
+        media_type="text/html",
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @app.get("/api/rsvp/{token}")
@@ -420,6 +424,11 @@ def internal_sync_guests(
                         """,
                         (t_hash, g.guest_id, g.rsvp_status, r_adults, r_kids, r_diet, r_note, now),
                     )
+            else:
+                conn.execute(
+                    "DELETE FROM public_rsvp_responses WHERE token_hash = ? AND synced_to_admin = 1",
+                    (t_hash,),
+                )
 
     return {"ok": True, "upserted": upserted}
 

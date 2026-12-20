@@ -1305,7 +1305,9 @@ def patch_invitation(guest_id: int, event_slug: str, payload: InvitationPatch) -
             params.append(inv["id"])
             conn.execute(f"UPDATE invitations SET {', '.join(fields)} WHERE id = ?", params)
 
-        return _serialize_guests(conn, [guest_id])[0]
+        updated = _serialize_guests(conn, [guest_id])[0]
+    _sync_public_rsvp_best_effort([guest_id])
+    return updated
 
 
 # ---------- Endpoints: Templates ----------
