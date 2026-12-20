@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-20T06:32:02.566Z",
+  "buildTime": "2026-12-20T06:40:55.993Z",
   "targetBranch": "main",
-  "headCommit": "d483635",
+  "headCommit": "767af19",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "767af19",
+      "fullHash": "767af19ba0a814fbb2724574836be6c9914678a3",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-20 12:09:42 +0530",
+      "relativeDate": "73 seconds ago",
+      "message": "fix(invite-tracker): pixel-align topbar, filter rows, queue actions, and template cards across desktop and mobile"
+    },
     {
       "hash": "d483635",
       "fullHash": "d483635f73e47acddb461eb6625c6dcaf256516f",
       "author": "Akshay Hegade",
       "date": "2026-12-20 01:23:49 -0500",
-      "relativeDate": "8 minutes ago",
+      "relativeDate": "17 minutes ago",
       "message": "fix(invite-rsvp-public): require RSVP_SYNC_TOKEN for dashboard sync"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "98e99af03dd2a2fa2383923f300bb5007ec02bdd",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:58:31 +0530",
-      "relativeDate": "4 minutes ago",
+      "relativeDate": "12 minutes ago",
       "message": "fix(invite-tracker): fix mobile Send Logs layout, inline select wrapping, queue buttons, and responsive grid"
     },
     {
@@ -25,7 +33,7 @@
       "fullHash": "274e3b372c61fe89cad309c6677af743b351a992",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:50:02 +0530",
-      "relativeDate": "12 minutes ago",
+      "relativeDate": "21 minutes ago",
       "message": "fix(invite-rsvp-public): polish bilingual event card, mobile header, portrait frame, and active meal pill"
     },
     {
@@ -33,7 +41,7 @@
       "fullHash": "0366fc53c2f6951a3075c5fdae3efa067852f653",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:35:02 +0530",
-      "relativeDate": "27 minutes ago",
+      "relativeDate": "36 minutes ago",
       "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing"
     },
     {
@@ -41,7 +49,7 @@
       "fullHash": "053d70b3a0956e03a0474b9aada83faca5102fd5",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:20:46 +0530",
-      "relativeDate": "41 minutes ago",
+      "relativeDate": "50 minutes ago",
       "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync"
     },
     {
@@ -49,7 +57,7 @@
       "fullHash": "3bd0d56e2c270b195d1e8022359c30751bdce650",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:04:46 +0530",
-      "relativeDate": "57 minutes ago",
+      "relativeDate": "66 minutes ago",
       "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable"
     },
     {
@@ -57,16 +65,8 @@
       "fullHash": "6cf02d2c66bc581ba8798dc61388a4cec99768c9",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 10:59:49 +0530",
-      "relativeDate": "62 minutes ago",
+      "relativeDate": "71 minutes ago",
       "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs"
-    },
-    {
-      "hash": "9dd94e6",
-      "fullHash": "9dd94e6b8931735d1104f6fb1dc02c59275028ed",
-      "author": "Abhijeet Raut",
-      "date": "2026-12-20 01:22:05 +0530",
-      "relativeDate": "11 hours ago",
-      "message": "feat(invite-tracker): add Google OAuth 2.0 sign-in with email allowlist"
     }
   ],
   "systemsCount": 19,
