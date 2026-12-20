@@ -1700,7 +1700,7 @@ async function loadLogs() {
         <td data-label="Scope"><span class="badge badge-neutral">${esc(l.event_scope)}</span></td>
         <td data-label="Provider"><code>${esc(l.provider)}</code></td>
         <td data-label="Status"><span class="badge ${statusBadgeClass(l.status === "sent" ? "Sent" : l.status === "failed" ? "Failed" : "Opened in WA")}">${esc(l.status)}</span></td>
-        <td data-label="Message" class="log-msg-cell" title="${esc(l.rendered_message)}">${linkifyUrls(l.rendered_message)}</td>
+        <td data-label="Message" class="log-msg-cell" title="${esc(l.rendered_message)}"><div class="log-msg-body">${linkifyUrls(l.rendered_message)}</div></td>
       </tr>`
     )
     .join("");

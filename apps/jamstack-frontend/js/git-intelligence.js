@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T06:20:02.656891+00:00"
+    pushed_at: "2026-12-20T06:28:31.187350+00:00"
   },
   activeBranch: "main",
-  headCommit: "0366fc5",
+  headCommit: "274e3b3",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "274e3b3",
+        "fullHash": "274e3b372c61fe89cad309c6677af743b351a992",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 11:50:02 +0530",
+        "relativeDate": "8 minutes ago",
+        "message": "fix(invite-rsvp-public): polish bilingual event card, mobile header, portrait frame, and active meal pill",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "0366fc5",
         "fullHash": "0366fc53c2f6951a3075c5fdae3efa067852f653",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:35:02 +0530",
-        "relativeDate": "15 minutes ago",
+        "relativeDate": "23 minutes ago",
         "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing",
         "type": "chore",
         "badge": "Chore",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:20:46 +0530",
-        "relativeDate": "29 minutes ago",
+        "relativeDate": "38 minutes ago",
         "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync",
         "type": "feat",
         "badge": "Feat",
@@ -73,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:04:46 +0530",
-        "relativeDate": "45 minutes ago",
+        "relativeDate": "54 minutes ago",
         "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable",
         "type": "feat",
         "badge": "Feat",
@@ -90,7 +107,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 10:59:49 +0530",
-        "relativeDate": "50 minutes ago",
+        "relativeDate": "59 minutes ago",
         "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
         "type": "feat",
         "badge": "Feat",
@@ -107,7 +124,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 01:22:05 +0530",
-        "relativeDate": "10 hours ago",
+        "relativeDate": "11 hours ago",
         "message": "feat(invite-tracker): add Google OAuth 2.0 sign-in with email allowlist",
         "type": "feat",
         "badge": "Feat",
@@ -177,23 +194,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "date": "2026-12-19 17:57:51 +0530",
         "relativeDate": "18 hours ago",
         "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection",
-        "type": "feat",
-        "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "d258b83",
-        "fullHash": "d258b83b51be7643fadd92b1f7378d01048f77b0",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 11:10:13 +0530",
-        "relativeDate": "25 hours ago",
-        "message": "feat(invite-tracker): auto-add period to abbreviated salutations everywhere",
         "type": "feat",
         "badge": "Feat",
         "branch": "main",
