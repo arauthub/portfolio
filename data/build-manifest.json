@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-20T05:35:21.306Z",
+  "buildTime": "2026-12-20T05:51:20.632Z",
   "targetBranch": "main",
-  "headCommit": "3bd0d56",
+  "headCommit": "053d70b",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "053d70b",
+      "fullHash": "053d70b3a0956e03a0474b9aada83faca5102fd5",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-20 11:20:46 +0530",
+      "relativeDate": "34 seconds ago",
+      "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync"
+    },
     {
       "hash": "3bd0d56",
       "fullHash": "3bd0d56e2c270b195d1e8022359c30751bdce650",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:04:46 +0530",
-      "relativeDate": "35 seconds ago",
+      "relativeDate": "17 minutes ago",
       "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "6cf02d2c66bc581ba8798dc61388a4cec99768c9",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 10:59:49 +0530",
-      "relativeDate": "6 minutes ago",
+      "relativeDate": "22 minutes ago",
       "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs"
     },
     {
@@ -59,17 +67,9 @@
       "date": "2026-12-19 17:57:51 +0530",
       "relativeDate": "17 hours ago",
       "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection"
-    },
-    {
-      "hash": "d258b83",
-      "fullHash": "d258b83b51be7643fadd92b1f7378d01048f77b0",
-      "author": "Abhijeet Raut",
-      "date": "2026-12-19 11:10:13 +0530",
-      "relativeDate": "24 hours ago",
-      "message": "feat(invite-tracker): auto-add period to abbreviated salutations everywhere"
     }
   ],
-  "systemsCount": 18,
+  "systemsCount": 19,
   "developer": "Abhijeet Raut",
   "jamstackVersion": "1.0.0"
 }
