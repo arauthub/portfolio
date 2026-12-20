@@ -135,6 +135,9 @@ function setLang(lang) {
   applyTranslations();
   if (inviteData) {
     renderForm();
+    if (selectedStatus) {
+      renderSuccessView();
+    }
   }
 }
 
@@ -299,6 +302,26 @@ function renderDietary() {
   });
 }
 
+function renderSuccessView() {
+  const t = I18N[currentLang];
+  const summaryEl = $("ui-success-summary");
+  if (summaryEl && selectedStatus) {
+    const statusLabel = t.choices[selectedStatus] || selectedStatus;
+    const mealLabel = t.dietary[selectedDietary] || selectedDietary;
+    if (selectedStatus === "Declined") {
+      summaryEl.textContent = `${inviteData?.display_name ? `${inviteData.display_name} · ` : ""}${statusLabel}`;
+    } else {
+      const paxLabel =
+        currentLang === "mr"
+          ? `${confirmedAdults} प्रौढ, ${confirmedKids} मुले`
+          : `${confirmedAdults} Adults, ${confirmedKids} Kids`;
+      summaryEl.textContent = `${inviteData?.display_name ? `${inviteData.display_name} · ` : ""}${statusLabel} · ${paxLabel} · ${mealLabel}`;
+    }
+    summaryEl.hidden = false;
+  }
+  $("ui-success-sig").textContent =
+    currentLang === "en" ? `— ${inviteData?.family_signature || "Raut Family"} ❤️` : "— राऊत परिवार ❤️";
+}
 function renderForm() {
   const t = I18N[currentLang];
   $("ui-greeting").textContent = t.greeting(inviteData.display_name);
@@ -349,8 +372,15 @@ async function handleRsvpSubmit(e) {
     if (!res.ok) {
       throw new Error(data.detail || "Save failed");
     }
-    $("ui-success-sig").textContent =
-      currentLang === "en" ? `— ${inviteData.family_signature || "Raut Family"} ❤️` : "— राऊत परिवार ❤️";
+    inviteData.response = {
+      ...(inviteData.response || {}),
+      rsvp_status: selectedStatus,
+      confirmed_adults: selectedStatus === "Declined" ? 0 : confirmedAdults,
+      confirmed_kids: selectedStatus === "Declined" ? 0 : confirmedKids,
+      dietary_pref: selectedDietary,
+      blessing_or_gift_note: $("rsvp-note").value.trim(),
+    };
+    renderSuccessView();
     showView("view-success");
   } catch (err) {
     errEl.textContent = err.message;
@@ -376,7 +406,12 @@ async function loadGuestRsvp(token) {
     confirmedKids = resp.confirmed_kids ?? inviteData.default_kids ?? 0;
     selectedDietary = resp.dietary_pref || inviteData.default_dietary_pref || "Veg";
     renderForm();
-    showView("view-form");
+    if (selectedStatus) {
+      renderSuccessView();
+      showView("view-success");
+    } else {
+      showView("view-form");
+    }
   } catch {
     showView("view-error");
   }

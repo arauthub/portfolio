@@ -2407,16 +2407,16 @@ def _push_guests_to_public_rsvp(guest_ids: Optional[List[int]] = None) -> Dict[s
         if guest_ids:
             placeholders = ",".join("?" for _ in guest_ids)
             guests = conn.execute(
-                f"SELECT id, full_name, salutation, default_adults, default_kids FROM guests WHERE id IN ({placeholders}) ORDER BY id ASC",
+                f"SELECT id, full_name, salutation, default_adults, default_kids, dietary_pref FROM guests WHERE id IN ({placeholders}) ORDER BY id ASC",
                 tuple(guest_ids),
             ).fetchall()
         else:
             guests = conn.execute(
-                "SELECT id, full_name, salutation, default_adults, default_kids FROM guests ORDER BY id ASC"
+                "SELECT id, full_name, salutation, default_adults, default_kids, dietary_pref FROM guests ORDER BY id ASC"
             ).fetchall()
         inv_rows = conn.execute(
             """
-            SELECT i.guest_id, e.slug
+            SELECT i.guest_id, e.slug, i.rsvp_status, i.confirmed_adults, i.confirmed_kids, i.blessing_or_gift_note
             FROM invitations i
             JOIN events e ON e.id = i.event_id
             WHERE i.is_invited = 1
@@ -2424,13 +2424,23 @@ def _push_guests_to_public_rsvp(guest_ids: Optional[List[int]] = None) -> Dict[s
         ).fetchall()
 
     invited_by_guest: Dict[int, List[str]] = {}
+    rsvp_by_guest: Dict[int, Dict[str, Any]] = {}
     for r in inv_rows:
-        invited_by_guest.setdefault(r["guest_id"], []).append(r["slug"])
+        gid = r["guest_id"]
+        invited_by_guest.setdefault(gid, []).append(r["slug"])
+        if r["rsvp_status"] in ("Confirmed", "Maybe", "Declined") and gid not in rsvp_by_guest:
+            rsvp_by_guest[gid] = {
+                "rsvp_status": r["rsvp_status"],
+                "confirmed_adults": r["confirmed_adults"],
+                "confirmed_kids": r["confirmed_kids"],
+                "blessing_or_gift_note": r["blessing_or_gift_note"] or "",
+            }
 
     sanitized_guests = []
     for g in guests:
         sal = format_salutation(g["salutation"])
         display_name = f"{sal} {g['full_name']}".strip()
+        existing_rsvp = rsvp_by_guest.get(g["id"], {})
         sanitized_guests.append(
             {
                 "token": create_rsvp_token(g["id"]),
@@ -2439,6 +2449,8 @@ def _push_guests_to_public_rsvp(guest_ids: Optional[List[int]] = None) -> Dict[s
                 "default_adults": g["default_adults"],
                 "default_kids": g["default_kids"],
                 "invited_events": invited_by_guest.get(g["id"], ["birthday", "naming_ceremony"]),
+                "dietary_pref": g["dietary_pref"],
+                **existing_rsvp,
             }
         )
 

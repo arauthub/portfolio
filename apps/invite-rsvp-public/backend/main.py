@@ -105,6 +105,11 @@ class SyncGuestItem(BaseModel):
     default_adults: int = Field(default=2, ge=0, le=50)
     default_kids: int = Field(default=0, ge=0, le=50)
     invited_events: List[str] = Field(default_factory=lambda: ["birthday", "naming_ceremony"])
+    rsvp_status: Optional[str] = None
+    confirmed_adults: Optional[int] = Field(default=None, ge=0, le=50)
+    confirmed_kids: Optional[int] = Field(default=None, ge=0, le=50)
+    dietary_pref: Optional[str] = None
+    blessing_or_gift_note: Optional[str] = None
 
 
 class SyncEventMeta(BaseModel):
@@ -386,6 +391,35 @@ def internal_sync_guests(
                 ),
             )
             upserted += 1
+            if g.rsvp_status in ALLOWED_RSVP_STATUSES:
+                existing_pub = conn.execute(
+                    "SELECT synced_to_admin FROM public_rsvp_responses WHERE token_hash = ?",
+                    (t_hash,),
+                ).fetchone()
+                if not existing_pub or existing_pub["synced_to_admin"] == 1:
+                    r_adults = 0 if g.rsvp_status == "Declined" else (g.confirmed_adults if g.confirmed_adults is not None else g.default_adults)
+                    r_kids = 0 if g.rsvp_status == "Declined" else (g.confirmed_kids if g.confirmed_kids is not None else g.default_kids)
+                    r_diet = (g.dietary_pref or default_meal).strip()
+                    if r_diet not in meal_options:
+                        r_diet = default_meal
+                    r_note = (g.blessing_or_gift_note or "").strip()
+                    conn.execute(
+                        """
+                        INSERT INTO public_rsvp_responses (
+                            token_hash, guest_id, rsvp_status, confirmed_adults, confirmed_kids,
+                            dietary_pref, blessing_or_gift_note, submitted_at, synced_to_admin
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
+                        ON CONFLICT(token_hash) DO UPDATE SET
+                            rsvp_status = excluded.rsvp_status,
+                            confirmed_adults = excluded.confirmed_adults,
+                            confirmed_kids = excluded.confirmed_kids,
+                            dietary_pref = excluded.dietary_pref,
+                            blessing_or_gift_note = excluded.blessing_or_gift_note,
+                            submitted_at = excluded.submitted_at,
+                            synced_to_admin = 1
+                        """,
+                        (t_hash, g.guest_id, g.rsvp_status, r_adults, r_kids, r_diet, r_note, now),
+                    )
 
     return {"ok": True, "upserted": upserted}
 
