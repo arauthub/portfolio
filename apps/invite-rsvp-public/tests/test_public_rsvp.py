@@ -55,7 +55,7 @@ def test_sync_auth_and_unified_rsvp_flow(tmp_path: Path, monkeypatch: pytest.Mon
     )
     token = "11-a36b5800183d39141dd14d18"
 
-    # Sync endpoints require valid Bearer token when RSVP_SYNC_TOKEN is set
+    # Sync endpoints require the shared Bearer token
     assert client.post("/internal/sync/guests", json={"guests": []}).status_code == 401
     assert client.get("/internal/sync/responses").status_code == 401
     assert (
@@ -150,21 +150,29 @@ def test_sync_auth_and_unified_rsvp_flow(tmp_path: Path, monkeypatch: pytest.Mon
     assert ack.json()["acked"] == 1
 
 
-def test_zero_secret_sync_blocks_proxied_requests_and_rate_limit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    _, _, client = _setup_app(tmp_path, monkeypatch, RATE_LIMIT_POST_PER_MIN="2")
+def test_sync_token_required_and_rate_limit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    _, _, client = _setup_app(
+        tmp_path,
+        monkeypatch,
+        RSVP_SYNC_TOKEN="test-sync-bearer-secret-987654",
+        RATE_LIMIT_POST_PER_MIN="2",
+    )
     token = "5-9168de05c003d2d98e5ec8cf"
 
-    # Proxied internet requests (with X-Forwarded-For) are blocked in zero-secret mode
-    proxied = client.post(
-        "/internal/sync/guests",
-        headers={"X-Forwarded-For": "203.0.113.10"},
-        json={"guests": []},
+    # Sync stays closed without the shared bearer token
+    assert client.post("/internal/sync/guests", json={"guests": []}).status_code == 401
+    assert (
+        client.post(
+            "/internal/sync/guests",
+            headers={"Authorization": "Bearer wrong-token"},
+            json={"guests": []},
+        ).status_code
+        == 401
     )
-    assert proxied.status_code == 401
 
-    # Direct localhost sync works with zero secrets
     res = client.post(
         "/internal/sync/guests",
+        headers={"Authorization": "Bearer test-sync-bearer-secret-987654"},
         json={
             "guests": [
                 {

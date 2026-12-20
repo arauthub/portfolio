@@ -23,20 +23,15 @@ def hash_token(token: str) -> str:
 
 def verify_sync_access(request: Request, auth_header: Optional[str]) -> bool:
     expected = (os.getenv("RSVP_SYNC_TOKEN") or "").strip()
-    if expected:
-        prefix = "Bearer "
-        if not auth_header or not auth_header.startswith(prefix):
-            return False
-        provided = auth_header[len(prefix) :].strip()
-        if not provided:
-            return False
-        return hmac.compare_digest(provided.encode("utf-8"), expected.encode("utf-8"))
-
-    # Zero-secret mode: allow only direct, non-proxied localhost sync calls
-    if request.headers.get("x-forwarded-for"):
+    if not expected:
         return False
-    client_host = request.client.host if request.client else ""
-    return client_host in ("127.0.0.1", "::1", "localhost", "testclient")
+    prefix = "Bearer "
+    if not auth_header or not auth_header.startswith(prefix):
+        return False
+    provided = auth_header[len(prefix) :].strip()
+    if not provided:
+        return False
+    return hmac.compare_digest(provided.encode("utf-8"), expected.encode("utf-8"))
 
 
 def is_rsvp_open() -> bool:
