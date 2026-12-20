@@ -230,6 +230,8 @@ def render_message(
         return str(replacements[key]) if key in replacements else match.group(0)
 
     rendered = re.sub(r"\{\{\s*([a-zA-Z0-9_]+)\s*\}\}", _sub, template_body)
+    if rsvp_line and scope != "thank_you" and localized_rsvp_url and localized_rsvp_url not in rendered:
+        rendered = f"{rendered.rstrip()}\n\n{rsvp_line.strip()}"
     # Collapse 3+ consecutive blank lines into max 2
     rendered = re.sub(r"\n{3,}", "\n\n", rendered).strip()
     return rendered
