@@ -2,6 +2,7 @@ const I18N = {
   mr: {
     kicker: "सस्नेह निमंत्रण",
     title: "राऊत परिवार · RSVP",
+    docTitle: "RSVP · सस्नेह निमंत्रण — राऊत परिवार",
     loading: "माहिती लोड होत आहे…",
     errorTitle: "निमंत्रण सापडले नाही",
     errorDesc: "ही वैयक्तिक RSVP लिंक अवैध आहे किंवा मुदत संपली आहे. कृपया व्हॉट्सॲपवर पाठवलेली लिंक पुन्हा तपासा.",
@@ -12,8 +13,11 @@ const I18N = {
     combinedBadge: "🌸 एकत्रित आनंदसोहळा",
     eventTitlesFallback: {
       birthday: "🎂 आर्याचा पाचवा वाढदिवस",
-      naming_ceremony: "👶 आमच्या धाकट्या लेकीचा नामकरण सोहळा",
+      naming_ceremony: "👶 धाकट्या लेकीचा नामकरण सोहळा",
     },
+    dateFallback: "शुक्रवार, २५ डिसेंबर २०२६",
+    timeFallback: "सायंकाळी ५:०० वाजल्यापासून",
+    venueFallback: "लक्ष्मीनगर, निमगाव केतकी, राम डेअरीजवळ.",
     mapsLabel: "Google Maps दिशा पहा ↗",
     dressLabel: "पेहराव",
     attendanceLabel: "तुमची उपस्थिती",
@@ -45,6 +49,7 @@ const I18N = {
   en: {
     kicker: "Warm Invitation",
     title: "Raut Family · RSVP",
+    docTitle: "RSVP · Warm Invitation — Raut Family",
     loading: "Loading your invitation…",
     errorTitle: "Invitation Not Found",
     errorDesc: "This personal RSVP link looks invalid or expired. Please check the link sent to you on WhatsApp.",
@@ -57,6 +62,9 @@ const I18N = {
       birthday: "🎂 Aarya's 5th Birthday",
       naming_ceremony: "👶 Baby's Naming Ceremony",
     },
+    dateFallback: "Friday, 25 December 2026",
+    timeFallback: "5:00 PM onwards",
+    venueFallback: "Lakshminagar, Nimgaon Ketki, near Ram Dairy.",
     mapsLabel: "Open in Google Maps ↗",
     dressLabel: "Dress Code",
     attendanceLabel: "Your Attendance",
@@ -132,6 +140,7 @@ function setLang(lang) {
 
 function applyTranslations() {
   const t = I18N[currentLang];
+  document.title = t.docTitle;
   $("ui-kicker").textContent = t.kicker;
   $("ui-title").textContent = t.title;
   $("ui-loading").textContent = t.loading;
@@ -167,6 +176,10 @@ function renderCardHero() {
   }
 }
 
+function hasDevanagari(str) {
+  return /[\u0900-\u097F]/.test(str || "");
+}
+
 function renderCombinedCeremonies() {
   const t = I18N[currentLang];
   const list = $("ceremonies-list");
@@ -176,10 +189,17 @@ function renderCombinedCeremonies() {
   events.forEach((ev) => {
     const item = document.createElement("div");
     item.className = "rsvp-ceremony-item";
-    const titleText =
-      currentLang === "mr"
-        ? ev.title_mr || t.eventTitlesFallback[ev.slug] || ev.title
-        : ev.title || t.eventTitlesFallback[ev.slug] || ev.slug;
+    let titleText;
+    if (currentLang === "mr") {
+      titleText = hasDevanagari(ev.title_mr)
+        ? ev.title_mr
+        : t.eventTitlesFallback[ev.slug] || ev.title_mr || ev.title;
+    } else {
+      titleText =
+        ev.title && !hasDevanagari(ev.title)
+          ? ev.title
+          : t.eventTitlesFallback[ev.slug] || ev.slug;
+    }
     const prefix = ev.slug === "birthday" ? "🎂 " : ev.slug === "naming_ceremony" ? "👶 " : "✨ ";
     item.textContent = titleText.startsWith("🎂") || titleText.startsWith("👶") ? titleText : prefix + titleText;
     list.appendChild(item);
@@ -197,9 +217,23 @@ function renderCombinedCeremonies() {
     meta.appendChild(row);
   };
 
-  addMetaLine("📅", primary.date_text || "Friday, 25 December 2026");
-  addMetaLine("🕔", primary.time_text || "5:00 PM onwards");
-  addMetaLine("📍", primary.venue_address || primary.venue_name || "");
+  const dateVal =
+    currentLang === "mr"
+      ? hasDevanagari(primary.date_text) ? primary.date_text : t.dateFallback
+      : primary.date_text && !hasDevanagari(primary.date_text) ? primary.date_text : t.dateFallback;
+  const timeVal =
+    currentLang === "mr"
+      ? hasDevanagari(primary.time_text) ? primary.time_text : t.timeFallback
+      : primary.time_text && !hasDevanagari(primary.time_text) ? primary.time_text : t.timeFallback;
+  const rawVenue = primary.venue_address || primary.venue_name || "";
+  const venueVal =
+    currentLang === "mr"
+      ? hasDevanagari(rawVenue) ? rawVenue : t.venueFallback
+      : rawVenue && !hasDevanagari(rawVenue) ? rawVenue : t.venueFallback;
+
+  addMetaLine("📅", dateVal);
+  addMetaLine("🕔", timeVal);
+  addMetaLine("📍", venueVal);
 
   if (primary.maps_url) {
     const mapLink = document.createElement("a");

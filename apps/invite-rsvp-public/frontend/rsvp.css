@@ -740,3 +740,41 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Polish: tighter portrait card frame, stronger active meal pill, crisp single-line mobile header */
+.rsvp-hero-card-wrap {
+  max-width: 340px;
+  margin: 0 auto 14px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.rsvp-hero-img {
+  max-height: 460px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(93, 24, 40, 0.14);
+}
+
+.rsvp-diet-pill.selected {
+  background: #fde8ef;
+  border-color: #9a2a42;
+  color: #7a1c31;
+  box-shadow: 0 4px 12px rgba(154, 42, 66, 0.16);
+}
+
+.rsvp-diet-pill.selected::before {
+  content: "✓ ";
+  font-weight: 800;
+}
+
+@media (max-width: 440px) {
+  .rsvp-title {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .rsvp-lang-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}
