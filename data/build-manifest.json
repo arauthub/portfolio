@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-20T05:51:20.632Z",
+  "buildTime": "2026-12-20T06:05:50.737Z",
   "targetBranch": "main",
-  "headCommit": "053d70b",
+  "headCommit": "0366fc5",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "0366fc5",
+      "fullHash": "0366fc53c2f6951a3075c5fdae3efa067852f653",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-20 11:35:02 +0530",
+      "relativeDate": "48 seconds ago",
+      "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing"
+    },
     {
       "hash": "053d70b",
       "fullHash": "053d70b3a0956e03a0474b9aada83faca5102fd5",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:20:46 +0530",
-      "relativeDate": "34 seconds ago",
+      "relativeDate": "15 minutes ago",
       "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "3bd0d56e2c270b195d1e8022359c30751bdce650",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 11:04:46 +0530",
-      "relativeDate": "17 minutes ago",
+      "relativeDate": "31 minutes ago",
       "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable"
     },
     {
@@ -25,7 +33,7 @@
       "fullHash": "6cf02d2c66bc581ba8798dc61388a4cec99768c9",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 10:59:49 +0530",
-      "relativeDate": "22 minutes ago",
+      "relativeDate": "36 minutes ago",
       "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs"
     },
     {
@@ -57,16 +65,8 @@
       "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 00:56:18 +0530",
-      "relativeDate": "10 hours ago",
+      "relativeDate": "11 hours ago",
       "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful"
-    },
-    {
-      "hash": "4ada64c",
-      "fullHash": "4ada64c4d88f4d726c1e95e43bd087c22b6b602f",
-      "author": "Abhijeet Raut",
-      "date": "2026-12-19 17:57:51 +0530",
-      "relativeDate": "17 hours ago",
-      "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection"
     }
   ],
   "systemsCount": 19,
