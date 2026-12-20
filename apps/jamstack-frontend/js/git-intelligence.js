@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T06:28:31.187350+00:00"
+    pushed_at: "2026-12-20T06:39:42.442246+00:00"
   },
   activeBranch: "main",
-  headCommit: "274e3b3",
+  headCommit: "98e99af",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "98e99af",
+        "fullHash": "98e99af03dd2a2fa2383923f300bb5007ec02bdd",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 11:58:31 +0530",
+        "relativeDate": "11 minutes ago",
+        "message": "fix(invite-tracker): fix mobile Send Logs layout, inline select wrapping, queue buttons, and responsive grid",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "274e3b3",
         "fullHash": "274e3b372c61fe89cad309c6677af743b351a992",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:50:02 +0530",
-        "relativeDate": "8 minutes ago",
+        "relativeDate": "20 minutes ago",
         "message": "fix(invite-rsvp-public): polish bilingual event card, mobile header, portrait frame, and active meal pill",
         "type": "chore",
         "badge": "Chore",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:35:02 +0530",
-        "relativeDate": "23 minutes ago",
+        "relativeDate": "35 minutes ago",
         "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing",
         "type": "chore",
         "badge": "Chore",
@@ -73,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:20:46 +0530",
-        "relativeDate": "38 minutes ago",
+        "relativeDate": "49 minutes ago",
         "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync",
         "type": "feat",
         "badge": "Feat",
@@ -90,7 +107,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:04:46 +0530",
-        "relativeDate": "54 minutes ago",
+        "relativeDate": "65 minutes ago",
         "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable",
         "type": "feat",
         "badge": "Feat",
@@ -107,7 +124,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 10:59:49 +0530",
-        "relativeDate": "59 minutes ago",
+        "relativeDate": "70 minutes ago",
         "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
         "type": "feat",
         "badge": "Feat",
@@ -179,23 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful",
         "type": "chore",
         "badge": "Chore",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "4ada64c",
-        "fullHash": "4ada64c4d88f4d726c1e95e43bd087c22b6b602f",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 17:57:51 +0530",
-        "relativeDate": "18 hours ago",
-        "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection",
-        "type": "feat",
-        "badge": "Feat",
         "branch": "main",
         "stats": {
             "additions": 14,
