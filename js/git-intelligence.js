@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T06:05:02.981694+00:00"
+    pushed_at: "2026-12-20T06:20:02.656891+00:00"
   },
   activeBranch: "main",
-  headCommit: "053d70b",
+  headCommit: "0366fc5",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "0366fc5",
+        "fullHash": "0366fc53c2f6951a3075c5fdae3efa067852f653",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 11:35:02 +0530",
+        "relativeDate": "15 minutes ago",
+        "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "053d70b",
         "fullHash": "053d70b3a0956e03a0474b9aada83faca5102fd5",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:20:46 +0530",
-        "relativeDate": "14 minutes ago",
+        "relativeDate": "29 minutes ago",
         "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync",
         "type": "feat",
         "badge": "Feat",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:04:46 +0530",
-        "relativeDate": "30 minutes ago",
+        "relativeDate": "45 minutes ago",
         "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable",
         "type": "feat",
         "badge": "Feat",
@@ -73,7 +90,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 10:59:49 +0530",
-        "relativeDate": "35 minutes ago",
+        "relativeDate": "50 minutes ago",
         "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
         "type": "feat",
         "badge": "Feat",
@@ -107,7 +124,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 01:14:48 +0530",
-        "relativeDate": "10 hours ago",
+        "relativeDate": "11 hours ago",
         "message": "feat(invite-tracker): add themed login page with HMAC session auth & sign out",
         "type": "feat",
         "badge": "Feat",
@@ -124,7 +141,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 01:10:10 +0530",
-        "relativeDate": "10 hours ago",
+        "relativeDate": "11 hours ago",
         "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing",
         "type": "feat",
         "badge": "Feat",
@@ -175,27 +192,10 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 11:10:13 +0530",
-        "relativeDate": "24 hours ago",
+        "relativeDate": "25 hours ago",
         "message": "feat(invite-tracker): auto-add period to abbreviated salutations everywhere",
         "type": "feat",
         "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "cab78e4",
-        "fullHash": "cab78e412d488e3e00fdb46d9c4770c06a368f34",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 11:06:36 +0530",
-        "relativeDate": "24 hours ago",
-        "message": "chore(invite-tracker): add proper punctuation (., ,, \"\") across Marathi & English templates",
-        "type": "chore",
-        "badge": "Chore",
         "branch": "main",
         "stats": {
             "additions": 14,
