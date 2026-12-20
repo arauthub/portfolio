@@ -129,6 +129,29 @@ def test_template_rendering_and_wa_url():
     )
     assert "lang=mr&v=1797657236" in mr_lang_msg
 
+    # Language-aware RSVP URL rendering
+    en_rsvp_msg = render_message(
+        "Hello {{greeting}},\n{{rsvp_line}}",
+        {"salutation": "Mr.", "full_name": "Raut"},
+        lang_events,
+        "both",
+        "Raut Family",
+        rsvp_url="https://invite.example.com/rsvp/1-abc123?lang=mr",
+    )
+    assert "Kindly confirm your RSVP:" in en_rsvp_msg
+    assert "https://invite.example.com/rsvp/1-abc123?lang=en" in en_rsvp_msg
+
+    mr_rsvp_msg = render_message(
+        "नमस्कार {{greeting}},\n{{rsvp_line}}",
+        {"salutation": "श्री.", "full_name": "राऊत"},
+        lang_events,
+        "both",
+        "राऊत परिवार",
+        rsvp_url="https://invite.example.com/rsvp/1-abc123",
+    )
+    assert "कृपया तुमची उपस्थिती कळवा (RSVP):" in mr_rsvp_msg
+    assert "https://invite.example.com/rsvp/1-abc123?lang=mr" in mr_rsvp_msg
+
 
 def test_salutation_formatting(client: TestClient):
     assert format_salutation("Mr") == "Mr."
@@ -514,3 +537,105 @@ def test_google_oauth_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     assert allowed.status_code == 302
     assert allowed.headers["location"] == "/"
     assert gclient.get("/api/guests").status_code == 200
+
+
+def test_public_rsvp_mr_and_en_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("INVITE_DB_PATH", str(tmp_path / "rsvp_test.db"))
+    monkeypatch.setenv("AUTH_ENABLED", "true")
+    monkeypatch.setenv("AUTH_USERNAME", "rautadmin")
+    monkeypatch.setenv("AUTH_PASSCODE", "secret123")
+    monkeypatch.setenv("AUTH_SECRET", "unit-test-rsvp-secret")
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://invite.example.com")
+
+    import backend.main as main_mod
+
+    importlib.reload(main_mod)
+    main_mod.init_db()
+    admin = TestClient(main_mod.app)
+    guest_client = TestClient(main_mod.app)
+
+    # Admin logs in and creates a guest invited to both events
+    assert admin.post("/api/auth/login", json={"username": "rautadmin", "passcode": "secret123"}).status_code == 200
+    g = admin.post(
+        "/api/guests",
+        json={
+            "salutation": "Mr & Mrs",
+            "full_name": "Kulkarni",
+            "mobile_raw": "9876501234",
+            "default_adults": 2,
+            "default_kids": 1,
+            "invite_birthday": True,
+            "invite_naming_ceremony": True,
+        },
+    ).json()
+    token = g["rsvp_token"]
+    assert g["rsvp_url_mr"] == f"https://invite.example.com/rsvp/{token}?lang=mr"
+    assert g["rsvp_url_en"] == f"https://invite.example.com/rsvp/{token}?lang=en"
+
+    # WhatsApp preview embeds lang=mr for Marathi template and lang=en for English template
+    tpls = admin.get("/api/templates").json()
+    mr_both = next(t for t in tpls if t["event_scope"] == "both" and t["is_default"] == 1)
+    en_both = next(t for t in tpls if t["event_scope"] == "both" and t["is_default"] == 0)
+    prev_mr = admin.post("/api/whatsapp/preview", json={"guest_id": g["id"], "template_id": mr_both["id"]}).json()
+    prev_en = admin.post("/api/whatsapp/preview", json={"guest_id": g["id"], "template_id": en_both["id"]}).json()
+    assert f"/rsvp/{token}?lang=mr" in prev_mr["rendered_message"]
+    assert f"/rsvp/{token}?lang=en" in prev_en["rendered_message"]
+
+    # Public RSVP pages & API work WITHOUT login
+    assert guest_client.get("/rsvp?lang=mr").status_code == 200
+    assert guest_client.get(f"/rsvp/{token}?lang=en").status_code == 200
+    assert guest_client.get("/api/rsvp/999-badtoken").status_code == 404
+
+    # Lookup by phone number finds the signed RSVP links
+    lookup = guest_client.post("/api/rsvp/lookup", json={"mobile": "98765 01234"})
+    assert lookup.status_code == 200
+    assert lookup.json()["matches"][0]["rsvp_url_mr"].endswith(f"/rsvp/{token}?lang=mr")
+    assert lookup.json()["matches"][0]["rsvp_url_en"].endswith(f"/rsvp/{token}?lang=en")
+
+    # Fetch guest RSVP payload (does not leak private phone number)
+    info = guest_client.get(f"/api/rsvp/{token}?lang=mr")
+    assert info.status_code == 200
+    body = info.json()
+    assert body["lang"] == "mr"
+    assert body["display_name"] == "Mr. & Mrs. Kulkarni"
+    assert "9876501234" not in str(body)
+    assert len(body["events"]) == 2
+
+    # Submit RSVP: Confirmed for birthday (3 adults, 2 kids), Declined for naming_ceremony
+    sub = guest_client.post(
+        f"/api/rsvp/{token}",
+        json={
+            "dietary_pref": "Veg",
+            "responses": [
+                {
+                    "event_slug": "birthday",
+                    "rsvp_status": "Confirmed",
+                    "confirmed_adults": 3,
+                    "confirmed_kids": 2,
+                    "blessing_or_gift_note": "Happy Birthday Aarya!",
+                },
+                {
+                    "event_slug": "naming_ceremony",
+                    "rsvp_status": "Declined",
+                    "confirmed_adults": 9,
+                    "confirmed_kids": 9,
+                    "blessing_or_gift_note": "Sending blessings!",
+                },
+            ],
+        },
+    )
+    assert sub.status_code == 200
+    assert sub.json()["ok"] is True
+    assert sub.json()["updated_events"] == 2
+
+    # Admin sees updated RSVP, headcounts (0/0 for Declined), dietary preference & notes
+    refreshed = admin.get(f"/api/guests/{g['id']}").json()
+    assert refreshed["dietary_pref"] == "Veg"
+    assert refreshed["invitations"]["birthday"]["rsvp_status"] == "Confirmed"
+    assert refreshed["invitations"]["birthday"]["confirmed_adults"] == 3
+    assert refreshed["invitations"]["birthday"]["confirmed_kids"] == 2
+    assert refreshed["invitations"]["birthday"]["blessing_or_gift_note"] == "Happy Birthday Aarya!"
+    assert refreshed["invitations"]["naming_ceremony"]["rsvp_status"] == "Declined"
+    assert refreshed["invitations"]["naming_ceremony"]["confirmed_adults"] == 0
+    assert refreshed["invitations"]["naming_ceremony"]["confirmed_kids"] == 0
+    assert refreshed["invitations"]["naming_ceremony"]["blessing_or_gift_note"] == "Sending blessings!"

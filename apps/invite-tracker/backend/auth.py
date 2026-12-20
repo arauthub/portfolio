@@ -108,3 +108,25 @@ def verify_session_token(token: Optional[str]) -> Optional[str]:
         return str(data.get("u") or "")
     except Exception:
         return None
+
+
+def create_rsvp_token(guest_id: int) -> str:
+    """Create a deterministic HMAC-signed RSVP token for a guest (no DB migration needed)."""
+    msg = f"rsvp:{guest_id}".encode("ascii")
+    sig = hmac.new(_get_signing_secret(), msg, hashlib.sha256).hexdigest()[:24]
+    return f"{guest_id}-{sig}"
+
+
+def verify_rsvp_token(token: Optional[str]) -> Optional[int]:
+    """Verify a signed RSVP token and return its guest_id, or None if invalid."""
+    if not token or "-" not in token:
+        return None
+    raw_id, sig = token.rsplit("-", 1)
+    if not raw_id.isdigit() or not sig:
+        return None
+    guest_id = int(raw_id)
+    msg = f"rsvp:{guest_id}".encode("ascii")
+    expected = hmac.new(_get_signing_secret(), msg, hashlib.sha256).hexdigest()[:24]
+    if not hmac.compare_digest(sig, expected):
+        return None
+    return guest_id

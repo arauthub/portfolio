@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlparse
 
 import httpx
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
@@ -23,12 +23,14 @@ from .auth import (
     SESSION_COOKIE_NAME,
     SESSION_TTL_SECONDS,
     create_oauth_state,
+    create_rsvp_token,
     create_session_token,
     get_google_oauth_config,
     is_auth_enabled,
     is_google_oauth_ready,
     verify_credentials,
     verify_oauth_state,
+    verify_rsvp_token,
     verify_session_token,
 )
 
@@ -81,6 +83,7 @@ CARD_ALLOWED_EXTS = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image
 
 PUBLIC_PATHS = {
     "/login",
+    "/rsvp",
     "/api/auth/login",
     "/api/auth/logout",
     "/api/auth/status",
@@ -102,7 +105,12 @@ async def require_auth_middleware(request: Request, call_next):
         return await call_next(request)
 
     path = request.url.path
-    if path in PUBLIC_PATHS or path.startswith("/static/"):
+    if (
+        path in PUBLIC_PATHS
+        or path.startswith("/static/")
+        or path.startswith("/rsvp/")
+        or path.startswith("/api/rsvp/")
+    ):
         return await call_next(request)
 
     user = verify_session_token(request.cookies.get(SESSION_COOKIE_NAME))
@@ -246,6 +254,58 @@ def _get_events_map(conn: sqlite3.Connection) -> Dict[str, Dict[str, Any]]:
     return {row["slug"]: dict(row) for row in rows}
 
 
+class RsvpEventSubmission(BaseModel):
+    event_slug: str = Field(..., pattern="^(birthday|naming_ceremony)$")
+    rsvp_status: str
+    confirmed_adults: Optional[int] = Field(default=None, ge=0, le=50)
+    confirmed_kids: Optional[int] = Field(default=None, ge=0, le=50)
+    blessing_or_gift_note: Optional[str] = Field(default=None, max_length=500)
+
+
+class RsvpSubmitRequest(BaseModel):
+    dietary_pref: Optional[str] = None
+    responses: List[RsvpEventSubmission] = Field(..., min_length=1)
+
+
+class RsvpLookupRequest(BaseModel):
+    mobile: str = Field(..., min_length=1, max_length=32)
+
+
+def _resolve_public_base_url(
+    events: Optional[Dict[str, Dict[str, Any]]] = None,
+    request: Optional[Request] = None,
+) -> str:
+    env_base = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if env_base:
+        return env_base
+    if events:
+        for slug in ("naming_ceremony", "birthday"):
+            e_url = (events.get(slug) or {}).get("e_invite_url", "").strip()
+            if e_url.startswith(("http://", "https://")):
+                parsed = urlparse(e_url)
+                if parsed.scheme and parsed.netloc:
+                    return f"{parsed.scheme}://{parsed.netloc}"
+    if request is not None:
+        return str(request.base_url).rstrip("/")
+    return ""
+
+
+def _guest_rsvp_links(
+    guest_id: int,
+    events: Optional[Dict[str, Dict[str, Any]]] = None,
+    request: Optional[Request] = None,
+) -> Dict[str, str]:
+    token = create_rsvp_token(guest_id)
+    base = _resolve_public_base_url(events, request)
+    path = f"/rsvp/{token}"
+    url_base = f"{base}{path}" if base else path
+    return {
+        "rsvp_token": token,
+        "rsvp_url_mr": f"{url_base}?lang=mr",
+        "rsvp_url_en": f"{url_base}?lang=en",
+    }
+
+
 def _find_duplicate_guests(
     conn: sqlite3.Connection, digits: Optional[str], exclude_guest_id: Optional[int] = None
 ) -> List[Dict[str, Any]]:
@@ -309,6 +369,7 @@ def _serialize_guests(conn: sqlite3.Connection, guest_ids: Optional[List[int]] =
     ).fetchall()
     send_counts = {r["guest_id"]: (r["cnt"], r["last_at"]) for r in send_counts_rows}
 
+    events_map = _get_events_map(conn)
     result = []
     for g in guest_rows:
         gd = dict(g)
@@ -322,6 +383,7 @@ def _serialize_guests(conn: sqlite3.Connection, guest_ids: Optional[List[int]] =
         cnt, last_at = send_counts.get(gd["id"], (0, None))
         gd["send_count"] = cnt
         gd["last_send_at"] = last_at
+        gd.update(_guest_rsvp_links(gd["id"], events_map))
         result.append(gd)
     return result
 
@@ -1308,7 +1370,7 @@ def delete_template(tpl_id: int) -> Dict[str, Any]:
 
 
 @app.post("/api/whatsapp/preview")
-def whatsapp_preview(req: PreviewRequest) -> Dict[str, Any]:
+def whatsapp_preview(req: PreviewRequest, request: Request) -> Dict[str, Any]:
     with get_conn() as conn:
         items = _serialize_guests(conn, [req.guest_id])
         if not items:
@@ -1319,7 +1381,15 @@ def whatsapp_preview(req: PreviewRequest) -> Dict[str, Any]:
         scope = _resolve_scope(guest, req.scope, settings["combined_invite_preference"])
         tpl = _select_template(conn, scope, req.template_id)
 
-    rendered = render_message(tpl["body"], guest, events, scope, settings["family_signature"])
+    rsvp_links = _guest_rsvp_links(guest["id"], events, request)
+    rendered = render_message(
+        tpl["body"],
+        guest,
+        events,
+        scope,
+        settings["family_signature"],
+        rsvp_url=rsvp_links["rsvp_url_mr"],
+    )
     digits = guest.get("whatsapp_digits") or ""
     wa_url = build_wa_me_url(digits, rendered) if digits else ""
     wa_web_url = build_wa_web_url(digits, rendered) if digits else ""
@@ -1344,11 +1414,12 @@ def whatsapp_preview(req: PreviewRequest) -> Dict[str, Any]:
         "wa_web_url": wa_web_url,
         "wa_api_url": wa_api_url,
         "media_url": primary_media,
+        **rsvp_links,
     }
 
 
 @app.post("/api/whatsapp/send")
-async def whatsapp_send(req: SendRequest) -> Dict[str, Any]:
+async def whatsapp_send(req: SendRequest, request: Request) -> Dict[str, Any]:
     wa_cfg = load_whatsapp_config()
     now = utc_now_iso()
     with get_conn() as conn:
@@ -1364,10 +1435,18 @@ async def whatsapp_send(req: SendRequest) -> Dict[str, Any]:
         scope = _resolve_scope(guest, req.scope, settings["combined_invite_preference"])
         tpl = _select_template(conn, scope, req.template_id)
 
+    rsvp_links = _guest_rsvp_links(guest["id"], events, request)
     rendered = (
         req.custom_message.strip()
         if req.custom_message and req.custom_message.strip()
-        else render_message(tpl["body"], guest, events, scope, settings["family_signature"])
+        else render_message(
+            tpl["body"],
+            guest,
+            events,
+            scope,
+            settings["family_signature"],
+            rsvp_url=rsvp_links["rsvp_url_mr"],
+        )
     )
     wa_url = build_wa_me_url(digits, rendered)
     wa_web_url = build_wa_web_url(digits, rendered)
@@ -1460,7 +1539,7 @@ async def whatsapp_send(req: SendRequest) -> Dict[str, Any]:
 
 
 @app.post("/api/whatsapp/bulk-send")
-async def whatsapp_bulk_send(req: BulkSendRequest) -> Dict[str, Any]:
+async def whatsapp_bulk_send(req: BulkSendRequest, request: Request) -> Dict[str, Any]:
     wa_cfg = load_whatsapp_config()
     provider = req.provider if req.provider in ("wa_me", "cloud_api") else wa_cfg.provider
     target_mark = req.mark_status if req.mark_status in INVITE_STATUSES else "Opened in WA"
@@ -1523,7 +1602,15 @@ async def whatsapp_bulk_send(req: BulkSendRequest) -> Dict[str, Any]:
             with get_conn() as conn:
                 tpl = _select_template(conn, scope, None)
 
-        rendered = render_message(tpl["body"], guest, events, scope, settings["family_signature"])
+        rsvp_links = _guest_rsvp_links(guest["id"], events, request)
+        rendered = render_message(
+            tpl["body"],
+            guest,
+            events,
+            scope,
+            settings["family_signature"],
+            rsvp_url=rsvp_links["rsvp_url_mr"],
+        )
         wa_url = build_wa_me_url(digits, rendered)
         wa_web_url = build_wa_web_url(digits, rendered)
         wa_api_url = build_wa_api_url(digits, rendered)
@@ -2069,6 +2156,195 @@ def serve_manifest():
     if manifest.exists():
         return FileResponse(str(manifest), media_type="application/manifest+json")
     raise HTTPException(status_code=404, detail="Manifest not found")
+
+
+# ---------- Endpoints: Public Guest RSVP (Marathi & English) ----------
+
+
+@app.post("/api/rsvp/lookup")
+def public_rsvp_lookup(payload: RsvpLookupRequest, request: Request) -> Dict[str, Any]:
+    with get_conn() as conn:
+        settings = _get_settings_dict(conn)
+        events = _get_events_map(conn)
+        pr = normalize_phone(payload.mobile, settings["default_country_code"])
+        if not pr.valid or not pr.digits:
+            raise HTTPException(status_code=400, detail="Please enter a valid mobile number")
+        rows = conn.execute(
+            "SELECT id, full_name, salutation FROM guests WHERE whatsapp_digits = ? ORDER BY id ASC",
+            (pr.digits,),
+        ).fetchall()
+    if not rows:
+        raise HTTPException(status_code=404, detail="No invitation found for this mobile number")
+    matches = []
+    for r in rows:
+        links = _guest_rsvp_links(r["id"], events, request)
+        sal = format_salutation(r["salutation"])
+        matches.append(
+            {
+                "display_name": f"{sal} {r['full_name']}".strip(),
+                **links,
+            }
+        )
+    return {"matches": matches}
+
+
+@app.get("/api/rsvp/{token}")
+def public_rsvp_get(token: str, lang: str = Query("mr")) -> Dict[str, Any]:
+    guest_id = verify_rsvp_token(token)
+    if guest_id is None:
+        raise HTTPException(status_code=404, detail="Invalid or expired RSVP link")
+    safe_lang = "en" if (lang or "mr").lower() == "en" else "mr"
+    with get_conn() as conn:
+        guest_row = conn.execute(
+            "SELECT id, full_name, salutation, default_adults, default_kids, dietary_pref FROM guests WHERE id = ?",
+            (guest_id,),
+        ).fetchone()
+        if not guest_row:
+            raise HTTPException(status_code=404, detail="Invitation not found")
+        settings = _get_settings_dict(conn)
+        events_map = _get_events_map(conn)
+        inv_rows = conn.execute(
+            """
+            SELECT e.slug, i.is_invited, i.rsvp_status, i.confirmed_adults, i.confirmed_kids,
+                   i.blessing_or_gift_note, i.rsvp_updated_at
+            FROM invitations i
+            JOIN events e ON e.id = i.event_id
+            WHERE i.guest_id = ? AND i.is_invited = 1
+            ORDER BY e.id ASC
+            """,
+            (guest_id,),
+        ).fetchall()
+
+    salutation = format_salutation(guest_row["salutation"])
+    display_name = f"{salutation} {guest_row['full_name']}".strip()
+    invited_events = []
+    for row in inv_rows:
+        slug = row["slug"]
+        ev = events_map.get(slug, {})
+        invited_events.append(
+            {
+                "slug": slug,
+                "title": ev.get("title", slug),
+                "honoree_name": ev.get("honoree_name", ""),
+                "event_date": ev.get("event_date", ""),
+                "start_time": ev.get("start_time", ""),
+                "end_time": ev.get("end_time", ""),
+                "venue_name": ev.get("venue_name", ""),
+                "venue_address": ev.get("venue_address", ""),
+                "maps_url": ev.get("maps_url", ""),
+                "dress_code": ev.get("dress_code", ""),
+                "rsvp_status": row["rsvp_status"],
+                "confirmed_adults": (
+                    row["confirmed_adults"]
+                    if row["confirmed_adults"] is not None
+                    else guest_row["default_adults"]
+                ),
+                "confirmed_kids": (
+                    row["confirmed_kids"]
+                    if row["confirmed_kids"] is not None
+                    else guest_row["default_kids"]
+                ),
+                "blessing_or_gift_note": row["blessing_or_gift_note"] or "",
+                "rsvp_updated_at": row["rsvp_updated_at"],
+            }
+        )
+
+    return {
+        "lang": safe_lang,
+        "display_name": display_name,
+        "family_signature": settings["family_signature"],
+        "default_adults": guest_row["default_adults"],
+        "default_kids": guest_row["default_kids"],
+        "dietary_pref": guest_row["dietary_pref"] or "Unknown",
+        "dietary_options": list(DIETARY_PREFS),
+        "cards": {
+            "mr": _card_info_dict("mr"),
+            "en": _card_info_dict("en"),
+        },
+        "events": invited_events,
+    }
+
+
+@app.post("/api/rsvp/{token}")
+def public_rsvp_submit(token: str, payload: RsvpSubmitRequest) -> Dict[str, Any]:
+    guest_id = verify_rsvp_token(token)
+    if guest_id is None:
+        raise HTTPException(status_code=404, detail="Invalid or expired RSVP link")
+    now = utc_now_iso()
+    allowed_statuses = {"Confirmed", "Maybe", "Declined", "Pending"}
+    with get_conn() as conn:
+        guest_row = conn.execute(
+            "SELECT id, default_adults, default_kids FROM guests WHERE id = ?",
+            (guest_id,),
+        ).fetchone()
+        if not guest_row:
+            raise HTTPException(status_code=404, detail="Invitation not found")
+
+        if payload.dietary_pref is not None:
+            if payload.dietary_pref not in DIETARY_PREFS:
+                raise HTTPException(status_code=400, detail="Invalid dietary preference")
+            conn.execute(
+                "UPDATE guests SET dietary_pref = ?, updated_at = ? WHERE id = ?",
+                (payload.dietary_pref, now, guest_id),
+            )
+
+        updated_events = 0
+        for item in payload.responses:
+            if item.rsvp_status not in allowed_statuses:
+                raise HTTPException(status_code=400, detail="Invalid RSVP status")
+            ev = conn.execute("SELECT id FROM events WHERE slug = ?", (item.event_slug,)).fetchone()
+            if not ev:
+                continue
+            inv = conn.execute(
+                "SELECT id FROM invitations WHERE guest_id = ? AND event_id = ? AND is_invited = 1",
+                (guest_id, ev["id"]),
+            ).fetchone()
+            if not inv:
+                continue
+
+            if item.rsvp_status == "Declined":
+                adults = 0
+                kids = 0
+            else:
+                adults = item.confirmed_adults if item.confirmed_adults is not None else guest_row["default_adults"]
+                kids = item.confirmed_kids if item.confirmed_kids is not None else guest_row["default_kids"]
+
+            note = (item.blessing_or_gift_note or "").strip() if item.blessing_or_gift_note is not None else None
+            if note is not None:
+                conn.execute(
+                    """
+                    UPDATE invitations
+                    SET rsvp_status = ?, confirmed_adults = ?, confirmed_kids = ?,
+                        blessing_or_gift_note = ?, rsvp_updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (item.rsvp_status, adults, kids, note, now, inv["id"]),
+                )
+            else:
+                conn.execute(
+                    """
+                    UPDATE invitations
+                    SET rsvp_status = ?, confirmed_adults = ?, confirmed_kids = ?,
+                        rsvp_updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (item.rsvp_status, adults, kids, now, inv["id"]),
+                )
+            updated_events += 1
+
+    if updated_events == 0:
+        raise HTTPException(status_code=400, detail="No invited events matched your RSVP submission")
+
+    return {"ok": True, "updated_events": updated_events, "rsvp_updated_at": now}
+
+
+@app.get("/rsvp")
+@app.get("/rsvp/{token}")
+def serve_rsvp_page(token: Optional[str] = None):
+    rsvp_file = FRONTEND_DIR / "rsvp.html"
+    if not rsvp_file.exists():
+        return PlainTextResponse("RSVP page not found", status_code=404)
+    return FileResponse(str(rsvp_file), headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/login")

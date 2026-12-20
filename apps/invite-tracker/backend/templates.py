@@ -111,6 +111,7 @@ def render_message(
     events_by_slug: Mapping[str, Mapping[str, Any]],
     scope: str,
     family_signature: str = "Our Family",
+    rsvp_url: str = "",
 ) -> str:
     """Render a WhatsApp invitation message with graceful handling of optional fields."""
     salutation = format_salutation(guest.get("salutation"))
@@ -166,6 +167,20 @@ def render_message(
     else:
         e_invite_line = ""
 
+    raw_rsvp_url = (rsvp_url or "").strip()
+    if raw_rsvp_url:
+        target_lang = "mr" if is_marathi else "en"
+        if "lang=" in raw_rsvp_url:
+            localized_rsvp_url = re.sub(r"([?&]lang=)(?:en|mr)\b", rf"\1{target_lang}", raw_rsvp_url)
+        else:
+            sep = "&" if "?" in raw_rsvp_url else "?"
+            localized_rsvp_url = f"{raw_rsvp_url}{sep}lang={target_lang}"
+        rsvp_label = "कृपया तुमची उपस्थिती कळवा (RSVP)" if is_marathi else "Kindly confirm your RSVP"
+        rsvp_line = f"✅ {rsvp_label}:\n{localized_rsvp_url}\n"
+    else:
+        localized_rsvp_url = ""
+        rsvp_line = ""
+
     honoree = (
         (primary.get("honoree_name") or "").strip()
         or (birthday.get("honoree_name") or "").strip()
@@ -194,6 +209,8 @@ def render_message(
         "dress_code_line": f"👗 *{dress_label}:* {dress_code}\n" if dress_code else "",
         "e_invite_url": e_invite_urls[0] if e_invite_urls else "",
         "e_invite_line": e_invite_line,
+        "rsvp_url": localized_rsvp_url,
+        "rsvp_line": rsvp_line,
         "events_block": events_block,
         "family_signature": (family_signature or "Our Family").strip(),
         "birthday_title": birthday.get("title", "Daughter's Birthday"),

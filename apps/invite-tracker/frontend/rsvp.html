@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>RSVP · सस्नेह निमंत्रण — राऊत परिवार</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/rsvp.css" />
+</head>
+<body>
+  <main class="rsvp-shell">
+    <header class="rsvp-topbar">
+      <div class="rsvp-brand">
+        <span class="rsvp-emblem" aria-hidden="true">🌸</span>
+        <div>
+          <p class="rsvp-kicker" id="ui-kicker">सस्नेह निमंत्रण</p>
+          <h1 class="rsvp-title" id="ui-title">राऊत परिवार · RSVP</h1>
+        </div>
+      </div>
+
+      <div class="rsvp-lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="rsvp-lang-btn active" data-lang="mr">मराठी</button>
+        <button type="button" class="rsvp-lang-btn" data-lang="en">English</button>
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <section class="rsvp-card rsvp-center" id="view-loading">
+      <p id="ui-loading">माहिती लोड होत आहे…</p>
+    </section>
+
+    <!-- Error state -->
+    <section class="rsvp-card rsvp-center" id="view-error" hidden>
+      <p class="rsvp-error-icon" aria-hidden="true">🙏</p>
+      <h2 id="ui-error-title">लिंक सापडली नाही</h2>
+      <p class="rsvp-muted" id="ui-error-desc">ही RSVP लिंक अवैध आहे किंवा बदलली आहे. कृपया तुमचा मोबाईल क्रमांक टाकून तुमचे निमंत्रण शोधा.</p>
+      <button type="button" class="rsvp-btn-secondary" id="btn-go-lookup">मोबाईल क्रमांकाने शोधा</button>
+    </section>
+
+    <!-- Generic Lookup View (/rsvp?lang=mr|en without token) -->
+    <section class="rsvp-card" id="view-lookup" hidden>
+      <div class="rsvp-hero-card-wrap" id="lookup-card-wrap" hidden>
+        <img id="lookup-card-img" class="rsvp-hero-img" alt="Invitation Card" />
+      </div>
+      <h2 id="ui-lookup-heading">तुमची उपस्थिती कळवा (RSVP)</h2>
+      <p class="rsvp-muted" id="ui-lookup-desc">तुमचे वैयक्तिक निमंत्रण उघडण्यासाठी कृपया तुमचा नोंदवलेला व्हॉट्सॲप / मोबाईल क्रमांक टाका.</p>
+      <form id="lookup-form" class="rsvp-lookup-form">
+        <input
+          type="tel"
+          id="lookup-mobile"
+          inputmode="tel"
+          placeholder="उदा. 98765 43210"
+          autocomplete="tel"
+          required
+        />
+        <button type="submit" class="rsvp-btn-primary" id="ui-lookup-btn">निमंत्रण शोधा</button>
+      </form>
+      <p class="rsvp-inline-error" id="lookup-error" hidden></p>
+      <div id="lookup-matches" class="rsvp-matches" hidden></div>
+    </section>
+
+    <!-- Personalized Guest RSVP Form -->
+    <div id="view-form" hidden>
+      <section class="rsvp-card rsvp-greeting-card">
+        <div class="rsvp-hero-card-wrap" id="guest-card-wrap" hidden>
+          <img id="guest-card-img" class="rsvp-hero-img" alt="Invitation Card" />
+        </div>
+        <p class="rsvp-greeting" id="ui-greeting"></p>
+        <p class="rsvp-subtitle" id="ui-invite-intro"></p>
+      </section>
+
+      <form id="rsvp-form" class="rsvp-events-list">
+        <div id="events-container"></div>
+
+        <section class="rsvp-card" id="dietary-section">
+          <h3 class="rsvp-section-title" id="ui-dietary-label">जेवणाची पसंती</h3>
+          <div class="rsvp-diet-grid" id="dietary-options"></div>
+        </section>
+
+        <section class="rsvp-card rsvp-submit-card">
+          <p class="rsvp-inline-error" id="submit-error" hidden></p>
+          <button type="submit" class="rsvp-btn-primary rsvp-btn-lg" id="ui-submit-btn">RSVP जतन करा</button>
+          <p class="rsvp-footnote" id="ui-footnote">तुम्ही हीच लिंक पुन्हा उघडून कधीही तुमचा प्रतिसाद बदलू शकता.</p>
+        </section>
+      </form>
+    </div>
+
+    <!-- Confirmation state -->
+    <section class="rsvp-card rsvp-center rsvp-success" id="view-success" hidden>
+      <div class="rsvp-success-badge" aria-hidden="true">❤️</div>
+      <h2 id="ui-success-title">मनःपूर्वक धन्यवाद!</h2>
+      <p id="ui-success-desc"></p>
+      <p class="rsvp-signature" id="ui-success-sig"></p>
+      <button type="button" class="rsvp-btn-secondary" id="ui-edit-again">माहिती बदला</button>
+    </section>
+
+    <footer class="rsvp-footer">
+      <span id="ui-footer-sig">राऊत परिवार ❤️</span>
+    </footer>
+  </main>
+
+  <script src="/static/rsvp.js"></script>
+</body>
+</html>
