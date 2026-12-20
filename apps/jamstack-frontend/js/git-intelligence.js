@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T05:50:47.038409+00:00"
+    pushed_at: "2026-12-20T06:05:02.981694+00:00"
   },
   activeBranch: "main",
-  headCommit: "3bd0d56",
+  headCommit: "053d70b",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "053d70b",
+        "fullHash": "053d70b3a0956e03a0474b9aada83faca5102fd5",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 11:20:46 +0530",
+        "relativeDate": "14 minutes ago",
+        "message": "feat(rsvp): separate hardened public RSVP service with unified single-response ceremony form and authenticated sync",
+        "type": "feat",
+        "badge": "Feat",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "3bd0d56",
         "fullHash": "3bd0d56e2c270b195d1e8022359c30751bdce650",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 11:04:46 +0530",
-        "relativeDate": "16 minutes ago",
+        "relativeDate": "30 minutes ago",
         "message": "feat(invite-tracker): default RSVP meal preference to Veg and make meal options configurable",
         "type": "feat",
         "badge": "Feat",
@@ -56,7 +73,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 10:59:49 +0530",
-        "relativeDate": "21 minutes ago",
+        "relativeDate": "35 minutes ago",
         "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
         "type": "feat",
         "badge": "Feat",
@@ -124,7 +141,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-20 00:56:18 +0530",
-        "relativeDate": "10 hours ago",
+        "relativeDate": "11 hours ago",
         "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful",
         "type": "chore",
         "badge": "Chore",
@@ -141,7 +158,7 @@ export const STATIC_GIT_SNAPSHOT = {
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-19 17:57:51 +0530",
-        "relativeDate": "17 hours ago",
+        "relativeDate": "18 hours ago",
         "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection",
         "type": "feat",
         "badge": "Feat",
@@ -177,23 +194,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "date": "2026-12-19 11:06:36 +0530",
         "relativeDate": "24 hours ago",
         "message": "chore(invite-tracker): add proper punctuation (., ,, \"\") across Marathi & English templates",
-        "type": "chore",
-        "badge": "Chore",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "95e2ffe",
-        "fullHash": "95e2ffe25c6aae29643b4730893e4db266a950db",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 11:05:22 +0530",
-        "relativeDate": "24 hours ago",
-        "message": "style(invite-tracker): upgrade typography to Playfair Display, Noto Serif Devanagari, Plus Jakarta Sans, Hind & JetBrains Mono",
         "type": "chore",
         "badge": "Chore",
         "branch": "main",

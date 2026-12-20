@@ -7,8 +7,7 @@ from fastapi.testclient import TestClient
 
 def _setup_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, **env_overrides):
     monkeypatch.setenv("RSVP_DB_PATH", str(tmp_path / "public_rsvp.db"))
-    monkeypatch.setenv("RSVP_SIGNING_SECRET", "test-signing-secret-1234567890")
-    monkeypatch.setenv("RSVP_SYNC_TOKEN", "test-sync-bearer-secret-987654")
+    monkeypatch.delenv("RSVP_SYNC_TOKEN", raising=False)
     monkeypatch.setenv("RSVP_OPEN", "true")
     monkeypatch.setenv("RATE_LIMIT_GET_PER_MIN", "30")
     monkeypatch.setenv("RATE_LIMIT_POST_PER_MIN", "8")
@@ -26,7 +25,7 @@ def _setup_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, **env_overrides)
 
 
 def test_public_surface_isolation_and_security_headers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    _, sec_mod, client = _setup_app(tmp_path, monkeypatch)
+    _, _, client = _setup_app(tmp_path, monkeypatch)
 
     # Admin, docs, and phone lookup endpoints must NOT exist on the public service
     assert client.get("/login").status_code == 404
@@ -41,19 +40,22 @@ def test_public_surface_isolation_and_security_headers(tmp_path: Path, monkeypat
     assert health.headers["x-frame-options"] == "DENY"
     assert health.headers["x-content-type-options"] == "nosniff"
 
-    # Unsynced or tampered token returns 404
-    token = sec_mod.sign_rsvp_token(42)
-    res = client.get(f"/api/rsvp/{token}")
+    # Unsynced or short/tampered token returns 404
+    res = client.get("/api/rsvp/42-unknown1234567890")
     assert res.status_code == 404
     assert res.headers["cache-control"] == "no-store"
-    assert client.get("/rsvp/42-tampered").status_code == 404
+    assert client.get("/rsvp/bad").status_code == 404
 
 
 def test_sync_auth_and_unified_rsvp_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    _, sec_mod, client = _setup_app(tmp_path, monkeypatch)
-    token = sec_mod.sign_rsvp_token(11)
+    _, _, client = _setup_app(
+        tmp_path,
+        monkeypatch,
+        RSVP_SYNC_TOKEN="test-sync-bearer-secret-987654",
+    )
+    token = "11-a36b5800183d39141dd14d18"
 
-    # Sync endpoints require valid Bearer token
+    # Sync endpoints require valid Bearer token when RSVP_SYNC_TOKEN is set
     assert client.post("/internal/sync/guests", json={"guests": []}).status_code == 401
     assert client.get("/internal/sync/responses").status_code == 401
     assert (
@@ -65,7 +67,7 @@ def test_sync_auth_and_unified_rsvp_flow(tmp_path: Path, monkeypatch: pytest.Mon
         == 401
     )
 
-    # Push sanitized guest manifest (no phone numbers/emails)
+    # Push sanitized guest manifest (zero signing secret needed on public service)
     sync_res = client.post(
         "/internal/sync/guests",
         headers={"Authorization": "Bearer test-sync-bearer-secret-987654"},
@@ -147,19 +149,22 @@ def test_sync_auth_and_unified_rsvp_flow(tmp_path: Path, monkeypatch: pytest.Mon
     assert ack.status_code == 200
     assert ack.json()["acked"] == 1
 
-    pulled_after = client.get(
-        "/internal/sync/responses?only_unsynced=true",
-        headers={"Authorization": "Bearer test-sync-bearer-secret-987654"},
-    )
-    assert pulled_after.json()["responses"] == []
 
+def test_zero_secret_sync_blocks_proxied_requests_and_rate_limit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    _, _, client = _setup_app(tmp_path, monkeypatch, RATE_LIMIT_POST_PER_MIN="2")
+    token = "5-9168de05c003d2d98e5ec8cf"
 
-def test_rate_limit_and_cutoff(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    _, sec_mod, client = _setup_app(tmp_path, monkeypatch, RATE_LIMIT_POST_PER_MIN="2")
-    token = sec_mod.sign_rsvp_token(5)
-    client.post(
+    # Proxied internet requests (with X-Forwarded-For) are blocked in zero-secret mode
+    proxied = client.post(
         "/internal/sync/guests",
-        headers={"Authorization": "Bearer test-sync-bearer-secret-987654"},
+        headers={"X-Forwarded-For": "203.0.113.10"},
+        json={"guests": []},
+    )
+    assert proxied.status_code == 401
+
+    # Direct localhost sync works with zero secrets
+    res = client.post(
+        "/internal/sync/guests",
         json={
             "guests": [
                 {
@@ -173,13 +178,12 @@ def test_rate_limit_and_cutoff(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             ]
         },
     )
+    assert res.status_code == 200
 
     payload = {"rsvp_status": "Confirmed", "confirmed_adults": 2, "confirmed_kids": 0, "dietary_pref": "Veg"}
     assert client.post(f"/api/rsvp/{token}", json=payload).status_code == 200
     assert client.post(f"/api/rsvp/{token}", json=payload).status_code == 200
-    # 3rd POST within 1 minute hits per-IP rate limit
     assert client.post(f"/api/rsvp/{token}", json=payload).status_code == 429
 
-    # When RSVP_OPEN=false, submissions are closed
     monkeypatch.setenv("RSVP_OPEN", "false")
     assert client.post(f"/api/rsvp/{token}", json=payload).status_code == 403

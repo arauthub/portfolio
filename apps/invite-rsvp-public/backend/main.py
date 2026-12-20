@@ -15,8 +15,8 @@ from .security import (
     SlidingWindowRateLimiter,
     hash_token,
     is_rsvp_open,
-    verify_rsvp_token,
-    verify_sync_bearer,
+    is_valid_token_format,
+    verify_sync_access,
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -156,7 +156,7 @@ def get_card_image(lang: str = Query("mr")):
 
 @app.get("/rsvp/{token}")
 def rsvp_page(token: str):
-    if verify_rsvp_token(token) is None:
+    if not is_valid_token_format(token):
         raise HTTPException(status_code=404, detail="Invitation not found")
     return FileResponse(str(FRONTEND_DIR / "rsvp.html"), media_type="text/html")
 
@@ -167,8 +167,7 @@ def public_rsvp_get(token: str, request: Request, lang: str = Query("mr")) -> Di
     if not rate_limiter.allow(f"get:{_client_ip(request)}", max_requests=limit):
         raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment.")
 
-    guest_id = verify_rsvp_token(token)
-    if guest_id is None:
+    if not is_valid_token_format(token):
         raise HTTPException(status_code=404, detail="Invitation not found")
 
     t_hash = hash_token(token)
@@ -252,8 +251,7 @@ def public_rsvp_submit(token: str, payload: UnifiedRsvpSubmitRequest, request: R
     if (payload.website or "").strip():
         raise HTTPException(status_code=400, detail="Invalid submission")
 
-    guest_id = verify_rsvp_token(token)
-    if guest_id is None:
+    if not is_valid_token_format(token):
         raise HTTPException(status_code=404, detail="Invitation not found")
 
     if payload.rsvp_status not in ALLOWED_RSVP_STATUSES:
@@ -269,6 +267,7 @@ def public_rsvp_submit(token: str, payload: UnifiedRsvpSubmitRequest, request: R
         ).fetchone()
         if not guest:
             raise HTTPException(status_code=404, detail="Invitation not found")
+        guest_id = guest["guest_id"]
 
         cfg = _get_config(conn)
         meal_options = _parse_meal_options(cfg.get("rsvp_meal_options", "Veg"))
@@ -317,17 +316,18 @@ def public_rsvp_submit(token: str, payload: UnifiedRsvpSubmitRequest, request: R
     }
 
 
-def _require_sync_auth(authorization: Optional[str]) -> None:
-    if not verify_sync_bearer(authorization):
-        raise HTTPException(status_code=401, detail="Unauthorized sync token")
+def _require_sync_auth(request: Request, authorization: Optional[str]) -> None:
+    if not verify_sync_access(request, authorization):
+        raise HTTPException(status_code=401, detail="Unauthorized sync request")
 
 
 @app.post("/internal/sync/guests")
 def internal_sync_guests(
     payload: SyncGuestsPayload,
+    request: Request,
     authorization: Optional[str] = Header(default=None),
 ) -> Dict[str, Any]:
-    _require_sync_auth(authorization)
+    _require_sync_auth(request, authorization)
     now = utc_now_iso()
     meal_options = _parse_meal_options(payload.rsvp_meal_options)
     default_meal = payload.rsvp_default_meal.strip()
@@ -359,7 +359,7 @@ def internal_sync_guests(
 
         upserted = 0
         for g in payload.guests:
-            if verify_rsvp_token(g.token) != g.guest_id:
+            if not is_valid_token_format(g.token):
                 continue
             t_hash = hash_token(g.token)
             conn.execute(
@@ -392,10 +392,11 @@ def internal_sync_guests(
 
 @app.get("/internal/sync/responses")
 def internal_sync_responses(
+    request: Request,
     only_unsynced: bool = Query(True),
     authorization: Optional[str] = Header(default=None),
 ) -> Dict[str, Any]:
-    _require_sync_auth(authorization)
+    _require_sync_auth(request, authorization)
     with get_conn() as conn:
         if only_unsynced:
             rows = conn.execute(
@@ -411,9 +412,10 @@ def internal_sync_responses(
 @app.post("/internal/sync/ack")
 def internal_sync_ack(
     payload: SyncAckPayload,
+    request: Request,
     authorization: Optional[str] = Header(default=None),
 ) -> Dict[str, Any]:
-    _require_sync_auth(authorization)
+    _require_sync_auth(request, authorization)
     if not payload.token_hashes:
         return {"ok": True, "acked": 0}
     with get_conn() as conn:
