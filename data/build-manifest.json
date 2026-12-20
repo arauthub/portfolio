@@ -1,15 +1,23 @@
 {
-  "buildTime": "2026-12-19T19:52:37.739Z",
+  "buildTime": "2026-12-20T05:30:37.383Z",
   "targetBranch": "main",
-  "headCommit": "9dd94e6",
+  "headCommit": "6cf02d2",
   "gitCommitCount": 14,
   "recentCommits": [
+    {
+      "hash": "6cf02d2",
+      "fullHash": "6cf02d2c66bc581ba8798dc61388a4cec99768c9",
+      "author": "Abhijeet Raut",
+      "date": "2026-12-20 10:59:49 +0530",
+      "relativeDate": "48 seconds ago",
+      "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs"
+    },
     {
       "hash": "9dd94e6",
       "fullHash": "9dd94e6b8931735d1104f6fb1dc02c59275028ed",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 01:22:05 +0530",
-      "relativeDate": "32 seconds ago",
+      "relativeDate": "10 hours ago",
       "message": "feat(invite-tracker): add Google OAuth 2.0 sign-in with email allowlist"
     },
     {
@@ -17,7 +25,7 @@
       "fullHash": "5559818973d4db1c236eaf39cd0eaec910546cf7",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 01:14:48 +0530",
-      "relativeDate": "8 minutes ago",
+      "relativeDate": "10 hours ago",
       "message": "feat(invite-tracker): add themed login page with HMAC session auth & sign out"
     },
     {
@@ -25,7 +33,7 @@
       "fullHash": "18c558745a83ad0ada843e099f9657e16d331643",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 01:10:10 +0530",
-      "relativeDate": "12 minutes ago",
+      "relativeDate": "10 hours ago",
       "message": "feat(invite-tracker): update Marathi & English templates to warm family invite phrasing"
     },
     {
@@ -33,7 +41,7 @@
       "fullHash": "a537c8f12b236f0eba1b264d1b4b530d0b860c0f",
       "author": "Abhijeet Raut",
       "date": "2026-12-20 00:56:18 +0530",
-      "relativeDate": "26 minutes ago",
+      "relativeDate": "10 hours ago",
       "message": "chore(invite-tracker): refine Marathi & English invites to be humble, polite, and requestful"
     },
     {
@@ -41,7 +49,7 @@
       "fullHash": "4ada64c4d88f4d726c1e95e43bd087c22b6b602f",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 17:57:51 +0530",
-      "relativeDate": "7 hours ago",
+      "relativeDate": "17 hours ago",
       "message": "feat(invite-tracker): configure hosted e-invite card URLs with Marathi/English auto-selection"
     },
     {
@@ -49,7 +57,7 @@
       "fullHash": "d258b83b51be7643fadd92b1f7378d01048f77b0",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 11:10:13 +0530",
-      "relativeDate": "14 hours ago",
+      "relativeDate": "24 hours ago",
       "message": "feat(invite-tracker): auto-add period to abbreviated salutations everywhere"
     },
     {
@@ -57,16 +65,8 @@
       "fullHash": "95e2ffe25c6aae29643b4730893e4db266a950db",
       "author": "Abhijeet Raut",
       "date": "2026-12-19 11:05:22 +0530",
-      "relativeDate": "14 hours ago",
+      "relativeDate": "24 hours ago",
       "message": "style(invite-tracker): upgrade typography to Playfair Display, Noto Serif Devanagari, Plus Jakarta Sans, Hind & JetBrains Mono"
-    },
-    {
-      "hash": "564342c",
-      "fullHash": "564342cc8b9e26d4a29fdddf4859430a803309c1",
-      "author": "Abhijeet Raut",
-      "date": "2026-12-19 10:59:16 +0530",
-      "relativeDate": "14 hours ago",
-      "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity"
     }
   ],
   "systemsCount": 18,
