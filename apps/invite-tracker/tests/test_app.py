@@ -430,6 +430,7 @@ def test_login_auth_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("AUTH_USERNAME", "rautadmin")
     monkeypatch.setenv("AUTH_PASSCODE", "secret123")
     monkeypatch.setenv("AUTH_SECRET", "unit-test-signing-secret")
+    monkeypatch.setenv("PUBLIC_BASE_URL", "")
 
     import backend.main as main_mod
 
@@ -470,6 +471,7 @@ def test_google_oauth_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("GOOGLE_CLIENT_ID", "test-client-id.apps.googleusercontent.com")
     monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "GOCSPX-test-secret")
     monkeypatch.setenv("AUTH_ALLOWED_EMAILS", "allowed@gmail.com")
+    monkeypatch.setenv("PUBLIC_BASE_URL", "")
 
     import backend.main as main_mod
 
@@ -598,6 +600,9 @@ def test_public_rsvp_mr_and_en_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     body = info.json()
     assert body["lang"] == "mr"
     assert body["display_name"] == "Mr. & Mrs. Kulkarni"
+    assert body["dietary_options"] == ["Veg"]
+    assert body["dietary_pref"] == "Veg"
+    assert body["default_dietary_pref"] == "Veg"
     assert "9876501234" not in str(body)
     assert len(body["events"]) == 2
 
@@ -639,3 +644,42 @@ def test_public_rsvp_mr_and_en_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     assert refreshed["invitations"]["naming_ceremony"]["confirmed_adults"] == 0
     assert refreshed["invitations"]["naming_ceremony"]["confirmed_kids"] == 0
     assert refreshed["invitations"]["naming_ceremony"]["blessing_or_gift_note"] == "Sending blessings!"
+
+    # Admin configures custom meal options & default meal via /api/settings
+    updated_settings = admin.put(
+        "/api/settings",
+        json={
+            "default_country_code": "91",
+            "family_signature": "Raut Family",
+            "combined_invite_preference": "combined",
+            "rsvp_meal_options": "Veg, Jain, Vegan",
+            "rsvp_default_meal": "Jain",
+        },
+    )
+    assert updated_settings.status_code == 200
+    assert updated_settings.json()["rsvp_meal_options"] == "Veg, Jain, Vegan"
+    assert updated_settings.json()["rsvp_default_meal"] == "Jain"
+
+    g2 = admin.post(
+        "/api/guests",
+        json={
+            "salutation": "Ms",
+            "full_name": "Deshmukh",
+            "mobile_raw": "9876509999",
+            "invite_birthday": True,
+        },
+    ).json()
+    info2 = guest_client.get(f"/api/rsvp/{g2['rsvp_token']}?lang=en").json()
+    assert info2["dietary_options"] == ["Veg", "Jain", "Vegan"]
+    assert info2["default_dietary_pref"] == "Jain"
+    assert info2["dietary_pref"] == "Jain"
+
+    sub2 = guest_client.post(
+        f"/api/rsvp/{g2['rsvp_token']}",
+        json={
+            "dietary_pref": "Vegan",
+            "responses": [{"event_slug": "birthday", "rsvp_status": "Confirmed"}],
+        },
+    )
+    assert sub2.status_code == 200
+    assert admin.get(f"/api/guests/{g2['id']}").json()["dietary_pref"] == "Vegan"

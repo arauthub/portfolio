@@ -931,6 +931,79 @@ a:focus-visible, input[type="checkbox"]:focus-visible {
   letter-spacing: 0.04em;
 }
 
+.wa-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.wa-bubble-head .wa-bubble-label {
+  margin-bottom: 0;
+}
+
+.wa-mode-toggle {
+  display: inline-flex;
+  background: #d8ead3;
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.wa-mode-btn {
+  border: none;
+  background: transparent;
+  color: #265933;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.wa-mode-btn.active {
+  background: #fffdfb;
+  color: #1c4727;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.wa-preview-rendered {
+  background: #fffdfb;
+  border: 1px solid #d6e4d2;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: #2b1e1a;
+  padding: 13px 15px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 220px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.wa-link,
+.wa-card-hint a,
+.log-msg-cell a {
+  color: #027eb5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.wa-link:hover,
+.wa-card-hint a:hover,
+.log-msg-cell a:hover {
+  color: #025b85;
+}
+
 .wa-textarea {
   background: #fffdfb;
   border-color: #d6e4d2;

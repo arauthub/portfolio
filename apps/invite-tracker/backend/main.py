@@ -172,6 +172,8 @@ class SettingsUpdate(BaseModel):
     default_country_code: str = "91"
     family_signature: str = "Our Family"
     combined_invite_preference: str = "combined"
+    rsvp_meal_options: str = "Veg"
+    rsvp_default_meal: str = "Veg"
 
 
 class GuestPayload(BaseModel):
@@ -240,12 +242,25 @@ class BulkSendRequest(BaseModel):
 # ---------- Helpers ----------
 
 
+def _parse_meal_options(raw: str) -> List[str]:
+    seen = set()
+    options: List[str] = []
+    for part in (raw or "").split(","):
+        cleaned = part.strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            options.append(cleaned)
+    return options or ["Veg"]
+
+
 def _get_settings_dict(conn: sqlite3.Connection) -> Dict[str, str]:
     rows = conn.execute("SELECT key, value FROM settings").fetchall()
     result = {row["key"]: row["value"] for row in rows}
     result.setdefault("default_country_code", "91")
     result.setdefault("family_signature", "Our Family")
     result.setdefault("combined_invite_preference", "combined")
+    result.setdefault("rsvp_meal_options", "Veg")
+    result.setdefault("rsvp_default_meal", "Veg")
     return result
 
 
@@ -682,11 +697,17 @@ def get_settings() -> Dict[str, str]:
 def update_settings(payload: SettingsUpdate) -> Dict[str, str]:
     cc = "".join(ch for ch in payload.default_country_code if ch.isdigit()) or "91"
     pref = payload.combined_invite_preference if payload.combined_invite_preference in ("combined", "separate") else "combined"
+    meal_options = _parse_meal_options(payload.rsvp_meal_options)
+    default_meal = payload.rsvp_default_meal.strip()
+    if not default_meal or default_meal not in meal_options:
+        default_meal = meal_options[0]
     now = utc_now_iso()
     updates = {
         "default_country_code": cc,
         "family_signature": payload.family_signature.strip() or "Our Family",
         "combined_invite_preference": pref,
+        "rsvp_meal_options": ", ".join(meal_options),
+        "rsvp_default_meal": default_meal,
     }
     with get_conn() as conn:
         for k, v in updates.items():
@@ -2249,14 +2270,22 @@ def public_rsvp_get(token: str, lang: str = Query("mr")) -> Dict[str, Any]:
             }
         )
 
+    meal_options = _parse_meal_options(settings.get("rsvp_meal_options", "Veg"))
+    default_meal = (settings.get("rsvp_default_meal") or "").strip()
+    if not default_meal or default_meal not in meal_options:
+        default_meal = meal_options[0]
+    guest_dietary = (guest_row["dietary_pref"] or "").strip()
+    effective_dietary = guest_dietary if guest_dietary in meal_options else default_meal
+
     return {
         "lang": safe_lang,
         "display_name": display_name,
         "family_signature": settings["family_signature"],
         "default_adults": guest_row["default_adults"],
         "default_kids": guest_row["default_kids"],
-        "dietary_pref": guest_row["dietary_pref"] or "Unknown",
-        "dietary_options": list(DIETARY_PREFS),
+        "dietary_pref": effective_dietary,
+        "default_dietary_pref": default_meal,
+        "dietary_options": meal_options,
         "cards": {
             "mr": _card_info_dict("mr"),
             "en": _card_info_dict("en"),
@@ -2280,12 +2309,16 @@ def public_rsvp_submit(token: str, payload: RsvpSubmitRequest) -> Dict[str, Any]
         if not guest_row:
             raise HTTPException(status_code=404, detail="Invitation not found")
 
+        settings = _get_settings_dict(conn)
+        allowed_dietary = set(DIETARY_PREFS) | set(_parse_meal_options(settings.get("rsvp_meal_options", "Veg")))
+
         if payload.dietary_pref is not None:
-            if payload.dietary_pref not in DIETARY_PREFS:
+            dietary_val = payload.dietary_pref.strip()
+            if dietary_val not in allowed_dietary:
                 raise HTTPException(status_code=400, detail="Invalid dietary preference")
             conn.execute(
                 "UPDATE guests SET dietary_pref = ?, updated_at = ? WHERE id = ?",
-                (payload.dietary_pref, now, guest_id),
+                (dietary_val, now, guest_id),
             )
 
         updated_events = 0

@@ -299,7 +299,13 @@ function renderDietary() {
   const t = I18N[currentLang];
   const wrap = $("dietary-options");
   wrap.innerHTML = "";
-  const options = ["Veg", "Non-Veg", "Jain", "Mixed", "Unknown"];
+  const options =
+    Array.isArray(inviteData?.dietary_options) && inviteData.dietary_options.length
+      ? inviteData.dietary_options
+      : ["Veg"];
+  if (!options.includes(selectedDietary)) {
+    selectedDietary = inviteData?.default_dietary_pref || options[0];
+  }
   for (const opt of options) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -460,7 +466,7 @@ async function init() {
       return;
     }
     inviteData = await res.json();
-    selectedDietary = inviteData.dietary_pref || "Unknown";
+    selectedDietary = inviteData.dietary_pref || inviteData.default_dietary_pref || "Veg";
     for (const ev of inviteData.events || []) {
       eventState[ev.slug] = {
         rsvp_status: ev.rsvp_status || "Pending",

@@ -358,8 +358,16 @@
 
               <div class="wa-compose-grid">
                 <div class="wa-bubble-wrap">
-                  <div class="wa-bubble-label">WhatsApp Message Preview (editable before sending)</div>
-                  <textarea id="q-message-text" class="wa-textarea" rows="12"></textarea>
+                  <div class="wa-bubble-head">
+                    <div class="wa-bubble-label">WhatsApp Message Preview</div>
+                    <div class="wa-mode-toggle" role="group" aria-label="Message view mode">
+                      <button type="button" class="wa-mode-btn active" data-wa-mode="preview" data-target="q">Preview</button>
+                      <button type="button" class="wa-mode-btn" data-wa-mode="edit" data-target="q">Edit</button>
+                    </div>
+                  </div>
+                  <div id="q-message-preview" class="wa-preview-rendered"></div>
+                  <textarea id="q-message-text" class="wa-textarea" rows="12" style="display:none;"></textarea>
+                  <div class="wa-card-hint" id="q-rsvp-hint" style="display:none;"></div>
                   <div class="wa-card-hint" id="q-media-hint" style="display:none;"></div>
                 </div>
                 <div class="wa-card-panel" id="q-card-panel" style="display:none;">
@@ -501,6 +509,16 @@
                 <option value="combined">Send 1 Combined Invite (Recommended)</option>
                 <option value="separate">Send Separate Invites</option>
               </select>
+            </div>
+            <div class="field span-2">
+              <label for="set-meal-opts">RSVP Meal Options (comma-separated)</label>
+              <input class="input" id="set-meal-opts" name="rsvp_meal_options" placeholder="Veg" />
+              <span class="helper-text">Shown on the public RSVP page (e.g., Veg or Veg, Jain)</span>
+            </div>
+            <div class="field">
+              <label for="set-meal-default">Default Selected Meal</label>
+              <input class="input" id="set-meal-default" name="rsvp_default_meal" placeholder="Veg" />
+              <span class="helper-text">Auto-selected for guests on the RSVP page</span>
             </div>
           </div>
           <div class="form-footer">
@@ -707,7 +725,16 @@
         </div>
       </div>
       <div class="wa-bubble-wrap">
-        <textarea id="ms-message" class="wa-textarea" rows="10"></textarea>
+        <div class="wa-bubble-head">
+          <div class="wa-bubble-label">WhatsApp Message Preview</div>
+          <div class="wa-mode-toggle" role="group" aria-label="Modal message view mode">
+            <button type="button" class="wa-mode-btn active" data-wa-mode="preview" data-target="ms">Preview</button>
+            <button type="button" class="wa-mode-btn" data-wa-mode="edit" data-target="ms">Edit</button>
+          </div>
+        </div>
+        <div id="ms-message-preview" class="wa-preview-rendered"></div>
+        <textarea id="ms-message" class="wa-textarea" rows="10" style="display:none;"></textarea>
+        <div class="wa-card-hint" id="ms-rsvp-hint" style="display:none;"></div>
       </div>
       <div class="modal-foot modal-foot-wrap">
         <button class="btn btn-secondary" id="btn-ms-copy" type="button">Copy Text</button>

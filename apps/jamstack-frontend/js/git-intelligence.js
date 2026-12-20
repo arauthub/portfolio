@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-20T05:29:49.779099+00:00"
+    pushed_at: "2026-12-20T05:34:46.549750+00:00"
   },
   activeBranch: "main",
-  headCommit: "9dd94e6",
+  headCommit: "6cf02d2",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -33,6 +33,23 @@ export const STATIC_GIT_SNAPSHOT = {
     ]
   },
   commits: [
+    {
+        "hash": "6cf02d2",
+        "fullHash": "6cf02d2c66bc581ba8798dc61388a4cec99768c9",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-20 10:59:49 +0530",
+        "relativeDate": "5 minutes ago",
+        "message": "feat(invite-tracker): add public bilingual RSVP page and auto-linked message URLs",
+        "type": "feat",
+        "badge": "Feat",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
     {
         "hash": "9dd94e6",
         "fullHash": "9dd94e6b8931735d1104f6fb1dc02c59275028ed",
@@ -179,23 +196,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "message": "feat(invite-tracker): localize Marathi template labels and elevate message warmth & clarity",
         "type": "feat",
         "badge": "Feat",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "fea4d64",
-        "fullHash": "fea4d645f4c2fb38fcfcbe795cf8cfb8299ca182",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-19 10:54:23 +0530",
-        "relativeDate": "24 hours ago",
-        "message": "fix(invite-tracker): responsive stacked tables, a11y labels/focus/Escape, card aspect ratio & cache headers",
-        "type": "chore",
-        "badge": "Chore",
         "branch": "main",
         "stats": {
             "additions": 14,

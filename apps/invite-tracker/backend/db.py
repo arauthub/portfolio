@@ -386,6 +386,8 @@ DEFAULT_SETTINGS = {
     "default_country_code": os.getenv("DEFAULT_COUNTRY_CODE", "91").strip() or "91",
     "family_signature": "राऊत परिवार",
     "combined_invite_preference": "combined",
+    "rsvp_meal_options": "Veg",
+    "rsvp_default_meal": "Veg",
 }
 
 

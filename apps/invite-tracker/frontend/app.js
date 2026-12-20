@@ -13,6 +13,8 @@ const PLACEHOLDERS = [
   "{{maps_line}}",
   "{{dress_code_line}}",
   "{{e_invite_line}}",
+  "{{rsvp_line}}",
+  "{{rsvp_url}}",
   "{{events_block}}",
   "{{family_signature}}",
 ];
@@ -541,6 +543,19 @@ function bindEvents() {
   $("#btn-ms-open").addEventListener("click", () => triggerModalSend("wa_me", "Opened in WA", false, "me"));
   $("#btn-ms-mark-sent").addEventListener("click", () => triggerModalSend("wa_me", "Sent", true));
   $("#btn-ms-cloud").addEventListener("click", () => triggerModalSend("cloud_api", "Sent", true));
+
+  // WhatsApp Preview / Edit mode toggles (highlights URLs & RSVP links in blue)
+  document.querySelectorAll(".wa-mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setWaPreviewMode(btn.dataset.target, btn.dataset.waMode);
+    });
+  });
+  $("#q-message-text").addEventListener("input", () => {
+    $("#q-message-preview").innerHTML = renderWaRichPreview($("#q-message-text").value);
+  });
+  $("#ms-message").addEventListener("input", () => {
+    $("#ms-message-preview").innerHTML = renderWaRichPreview($("#ms-message").value);
+  });
 
   // Settings & events forms
   $("#form-event-naming").addEventListener("submit", (e) => saveEventForm(e, "naming_ceremony"));
@@ -1089,6 +1104,56 @@ function openSendModal(guest) {
   openModal("modal-send");
 }
 
+function linkifyUrls(text) {
+  return esc(text || "").replace(
+    /(https?:\/\/[^\s<]+)/g,
+    '<a class="wa-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+}
+
+function renderWaRichPreview(text) {
+  const escaped = esc(text || "");
+  return escaped
+    .replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>")
+    .replace(
+      /(https?:\/\/[^\s<]+)/g,
+      '<a class="wa-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+}
+
+function setWaPreviewMode(target, mode) {
+  const isPreview = mode === "preview";
+  const previewEl = $(target === "ms" ? "#ms-message-preview" : "#q-message-preview");
+  const textareaEl = $(target === "ms" ? "#ms-message" : "#q-message-text");
+  if (previewEl && textareaEl) {
+    if (isPreview) {
+      previewEl.innerHTML = renderWaRichPreview(textareaEl.value);
+    }
+    previewEl.style.display = isPreview ? "block" : "none";
+    textareaEl.style.display = isPreview ? "none" : "block";
+  }
+  document.querySelectorAll(`.wa-mode-btn[data-target="${target}"]`).forEach((b) => {
+    b.classList.toggle("active", b.dataset.waMode === mode);
+  });
+}
+
+function renderRsvpHint(el, res) {
+  if (!el) return;
+  if (res && (res.rsvp_url_mr || res.rsvp_url_en)) {
+    const parts = [];
+    if (res.rsvp_url_mr) {
+      parts.push(`<a class="wa-link" href="${esc(res.rsvp_url_mr)}" target="_blank" rel="noopener noreferrer">मराठी RSVP ↗</a>`);
+    }
+    if (res.rsvp_url_en) {
+      parts.push(`<a class="wa-link" href="${esc(res.rsvp_url_en)}" target="_blank" rel="noopener noreferrer">English RSVP ↗</a>`);
+    }
+    el.style.display = "block";
+    el.innerHTML = `✅ Guest RSVP links: ${parts.join(" · ")}`;
+  } else {
+    el.style.display = "none";
+  }
+}
+
 async function refreshSendModalPreview() {
   if (!state.sendModalGuest) return;
   const tplId = Number($("#ms-template").value) || null;
@@ -1102,6 +1167,9 @@ async function refreshSendModalPreview() {
       }),
     });
     $("#ms-message").value = res.rendered_message;
+    $("#ms-message-preview").innerHTML = renderWaRichPreview(res.rendered_message);
+    renderRsvpHint($("#ms-rsvp-hint"), res);
+    setWaPreviewMode("ms", "preview");
   } catch (err) {
     toast(err.message, "err");
   }
@@ -1383,10 +1451,13 @@ async function refreshQueuePreview() {
       }),
     });
     $("#q-message-text").value = res.rendered_message;
+    $("#q-message-preview").innerHTML = renderWaRichPreview(res.rendered_message);
+    renderRsvpHint($("#q-rsvp-hint"), res);
+    setWaPreviewMode("q", "preview");
     const hint = $("#q-media-hint");
     if (res.media_url) {
       hint.style.display = "block";
-      hint.innerHTML = `💌 E-invite card link included automatically: <a href="${esc(res.media_url)}" target="_blank" rel="noopener">${esc(res.media_url)}</a>`;
+      hint.innerHTML = `💌 E-invite card link included automatically: <a class="wa-link" href="${esc(res.media_url)}" target="_blank" rel="noopener noreferrer">${esc(res.media_url)}</a>`;
     } else {
       hint.style.display = "none";
     }
@@ -1473,6 +1544,8 @@ async function loadEventsAndSettings() {
   sf.elements.default_country_code.value = settings.default_country_code || "91";
   sf.elements.family_signature.value = settings.family_signature || "Our Family";
   sf.elements.combined_invite_preference.value = settings.combined_invite_preference || "combined";
+  if (sf.elements.rsvp_meal_options) sf.elements.rsvp_meal_options.value = settings.rsvp_meal_options || "Veg";
+  if (sf.elements.rsvp_default_meal) sf.elements.rsvp_default_meal.value = settings.rsvp_default_meal || "Veg";
 }
 
 function updateCountdownPill(isoDate) {
@@ -1627,7 +1700,7 @@ async function loadLogs() {
         <td data-label="Scope"><span class="badge badge-neutral">${esc(l.event_scope)}</span></td>
         <td data-label="Provider"><code>${esc(l.provider)}</code></td>
         <td data-label="Status"><span class="badge ${statusBadgeClass(l.status === "sent" ? "Sent" : l.status === "failed" ? "Failed" : "Opened in WA")}">${esc(l.status)}</span></td>
-        <td data-label="Message" class="log-msg-cell" title="${esc(l.rendered_message)}">${esc(l.rendered_message)}</td>
+        <td data-label="Message" class="log-msg-cell" title="${esc(l.rendered_message)}">${linkifyUrls(l.rendered_message)}</td>
       </tr>`
     )
     .join("");
