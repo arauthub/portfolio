@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-31T11:55:04.943183+00:00"
+    pushed_at: "2026-12-31T12:01:32.424959+00:00"
   },
   activeBranch: "main",
-  headCommit: "3b6a2bf",
+  headCommit: "d360be6",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -33,6 +33,23 @@ export const STATIC_GIT_SNAPSHOT = {
     ]
   },
   commits: [
+    {
+        "hash": "d360be6",
+        "fullHash": "d360be60626d2891ad1dee93e195555f4fa8f03b",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-31 17:25:04 +0530",
+        "relativeDate": "6 minutes ago",
+        "message": "chore(pagesmash): finalize PageSmash v1.0.0 branding, least-privilege MV3 manifest, and CWS docs for Jan 1 release",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
     {
         "hash": "3b6a2bf",
         "fullHash": "3b6a2bf64d3cad46e8e0089a2589f005956068bb",
@@ -177,23 +194,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "date": "2026-12-20 11:50:02 +0530",
         "relativeDate": "11 days ago",
         "message": "fix(invite-rsvp-public): polish bilingual event card, mobile header, portrait frame, and active meal pill",
-        "type": "chore",
-        "badge": "Chore",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "0366fc5",
-        "fullHash": "0366fc53c2f6951a3075c5fdae3efa067852f653",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-20 11:35:02 +0530",
-        "relativeDate": "11 days ago",
-        "message": "refactor(invite-rsvp-public): remove signing secret requirement via SHA-256 token hashing",
         "type": "chore",
         "badge": "Chore",
         "branch": "main",
