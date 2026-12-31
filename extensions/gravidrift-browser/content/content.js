@@ -855,7 +855,7 @@
       this.hud.innerHTML = `
         <div class="ag-hud-header">
           <div class="ag-hud-title">
-            <span>🌌</span> GRAVIDRIFT
+            <span>🌌</span> PAGESMASH
           </div>
           <div class="ag-hud-badge" id="ag-hud-state-badge">ACTIVE</div>
           <button class="ag-icon-btn" id="ag-hud-tutorial-btn" title="How to Play Tutorial" style="font-size: 13px;">❓</button>
@@ -1603,7 +1603,7 @@
         <div class="ag-tutorial-card">
           <div class="ag-tutorial-header">
             <div class="ag-tutorial-title">
-              <span>🚀</span> GraviDrift Flight Academy
+              <span>🚀</span> PageSmash Flight Academy
             </div>
             <button class="ag-icon-btn" id="ag-tut-close" style="color: #94a3b8; font-size: 16px; border: none; background: none; cursor: pointer;">✕</button>
           </div>
@@ -1613,7 +1613,7 @@
             <div class="ag-slide-icon">🕹️</div>
             <div class="ag-slide-heading">Flight & Navigation Controls</div>
             <div class="ag-slide-desc">
-              Steer your GraviDrift starfighter or roll the cosmic orb using responsive keyboard controls or mouse tracking.
+              Steer your PageSmash starfighter or roll the cosmic orb using responsive keyboard controls or mouse tracking.
             </div>
             <div class="ag-key-row">
               <span class="ag-key-pill">W</span>

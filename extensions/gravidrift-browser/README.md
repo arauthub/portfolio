@@ -1,14 +1,14 @@
-# 🌌 GraviDrift Web — Interactive Physics & Space Arcade Browser
+# 🌌 PageSmash: Zero-G Web Arcade
 
 > A Chrome Extension (Manifest V3) that transforms any active webpage into an interactive Zero-G physics playground with gamified arcade modes, non-destructive DOM extraction, and instant layout restoration.
 
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-38bdf8.svg?style=for-the-badge)](https://developer.chrome.com/docs/extensions/mv3/)
 [![Matter.js](https://img.shields.io/badge/Matter.js-2D_Physics-4B5563?style=for-the-badge)](https://brm.io/matter-js/)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome-Web%20Store%20Live-4285F4.svg?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/gravidrift-web-physics-space-arcade)
-[![Version: 1.0.0](https://img.shields.io/badge/Release-v1.0.0-10b981.svg?style=for-the-badge)](https://github.com/arauthub/portfolio/releases/tag/gravidrift-browser-v1.0.0)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome-Web%20Store%20Ready-4285F4.svg?style=for-the-badge&logo=googlechrome&logoColor=white)](CWS_STORE_LISTING.md)
+[![Version: 1.0.0](https://img.shields.io/badge/Release-v1.0.0-10b981.svg?style=for-the-badge)](https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](../../LICENSE)
 
-![GraviDrift Web](assets/icon128.png)
+![PageSmash](assets/icon128.png)
 
 📄 **Technical Documentation**: [Technical Design Document](DESIGN.md) • [Store Listing](CWS_STORE_LISTING.md) • [Privacy Policy](PRIVACY_POLICY.md) • [Terms](TERMS_OF_SERVICE.md)
 
@@ -81,7 +81,7 @@
 
 | Action | Control |
 | :--- | :--- |
-| **Toggle GraviDrift** | `Alt+Shift+G` (Mac: `Cmd+Shift+G`) or Extension Icon |
+| **Toggle PageSmash** | `Alt+Shift+G` (Mac: `Cmd+Shift+G`) or Extension Icon |
 | **Restore Page** | `Escape` or **Restore** button in HUD / Popup |
 | **Gravity Direction** | `Arrow Keys` (Up, Down, Left, Right) |
 | **Zero Gravity** | `0` or `Z` key |
@@ -106,7 +106,7 @@
    ```
    extensions/gravidrift-browser
    ```
-7. Open any webpage (e.g. Wikipedia, GitHub, news article, or the included `test-page/index.html`) and click the extension icon to launch GraviDrift!
+7. Open any webpage (e.g. Wikipedia, GitHub, news article, or the included `test-page/index.html`) and click the extension icon to launch PageSmash!
 
 ---
 

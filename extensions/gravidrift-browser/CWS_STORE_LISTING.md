@@ -1,6 +1,6 @@
-# 🚀 Chrome Web Store Listing Submission Handbook — GraviDrift
+# 🚀 Chrome Web Store Listing Submission Handbook — PageSmash
 
-Use this document as your exact copy-paste guide when publishing **GraviDrift** in the **Chrome Web Store Developer Dashboard**.
+Use this document as your exact copy-paste guide when publishing **PageSmash: Zero-G Web Arcade** in the **Chrome Web Store Developer Dashboard**.
 
 ---
 
@@ -8,8 +8,8 @@ Use this document as your exact copy-paste guide when publishing **GraviDrift** 
 
 | Field | Value | Constraints |
 | :--- | :--- | :--- |
-| **Extension Name** | `GraviDrift: Web Physics & Space Arcade` | Max 45 characters (39 chars used) |
-| **Short Name** | `GraviDrift` | Max 12 characters (10 chars used) |
+| **Extension Name** | `PageSmash: Zero-G Web Arcade` | Max 45 characters (30 chars used) |
+| **Short Name** | `PageSmash` | Max 12 characters (9 chars used) |
 | **Version** | `1.0.0` | Match `manifest.json` |
 | **Primary Category** | `Fun / Games` or `Productivity / Tools` | Select from CWS dropdown |
 | **Language** | `English (United States)` | Default locale |
@@ -17,10 +17,10 @@ Use this document as your exact copy-paste guide when publishing **GraviDrift** 
 ---
 
 ## 2. Summary (Short Description)
-*Character limit: Strictly 132 characters (124 characters used).*
+*Character limit: Strictly 132 characters (108 characters used).*
 
 ```
-Turn any webpage into a zero-g physics playground with twin laser starfighters, magnetic rolling orbs, and 5 cosmic stages.
+Smash any webpage in zero-G! Fire twin lasers, roll a cosmic orb & battle 5 arcade stages right on any site.
 ```
 
 ---
@@ -71,7 +71,7 @@ Built for ultra-smooth 60 FPS rigid-body physics without altering or breaking th
 🎮 CONTROLS & SHORTCUTS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-• Toggle GraviDrift: Alt+Shift+G (Mac: Cmd+Shift+G) or click toolbar icon
+• Toggle PageSmash: Alt+Shift+G (Mac: Cmd+Shift+G) or click toolbar icon
 • Instant Restore: Escape key or Restore button
 • Aim & Fire Lasers: Spacebar or Hold Left-Click
 • Steer Ship / Roll Orb: W, A, S, D or Arrow Keys
@@ -99,7 +99,7 @@ Ready to launch? Click "Add to Chrome" and elevate your browsing into orbit!
 *(Required in the Chrome Web Store Developer Console under the "Single Purpose" compliance section)*
 
 ```
-The single purpose of GraviDrift is to provide an interactive, client-side 2D physics simulation and gamified arcade overlay on the active browser tab to make webpage browsing playful, tactile, and engaging.
+The single purpose of PageSmash is to provide an interactive, client-side 2D physics simulation and gamified arcade overlay on the active browser tab to make webpage browsing playful, tactile, and engaging.
 ```
 
 ---
@@ -135,9 +135,9 @@ All required graphic assets are pre-rendered and located in the `cws-assets/` an
 
 ## 7. Submission Steps
 
-1. Run `node scripts/package_extension.js` to create the clean production zip: `dist/gravidrift-v1.0.0.zip`.
+1. Run `node scripts/package_extension.js` to create the clean production zip: `dist/pagesmash-v1.0.0.zip`.
 2. Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
-3. Click **Add new item** and upload `dist/gravidrift-v1.0.0.zip`.
+3. Click **Add new item** and upload `dist/pagesmash-v1.0.0.zip`.
 4. Fill in the **Store Listing** fields using Sections 1, 2, and 3 of this document.
 5. Upload the icons, promo tiles, and screenshots from Section 6.
 6. Under **Privacy**, paste the hosted URL of `privacy_policy.html` (or your GitHub raw markdown link).

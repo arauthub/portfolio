@@ -1,12 +1,12 @@
-# Terms of Service — GraviDrift Web
+# Terms of Service — PageSmash: Zero-G Web Arcade
 
-**Last Updated:** October 23, 2026
+**Last Updated:** December 31, 2026
 
 ## 1. Acceptance of Terms
-By downloading, installing, or using the **GraviDrift Web** browser extension ("the Extension"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not install or use the Extension.
+By downloading, installing, or using the **PageSmash: Zero-G Web Arcade** browser extension ("the Extension"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not install or use the Extension.
 
 ## 2. Description of Service
-GraviDrift Web is an open-source, client-side Chrome Extension designed to gamify web browsing by simulating 2D rigid body physics (zero-G drift, directional gravity inversion, starfighter blasting, and cosmic orb rolling) over webpage elements on active tabs.
+PageSmash is an open-source, client-side Chrome Extension designed to gamify web browsing by simulating 2D rigid body physics (zero-G drift, directional gravity inversion, starfighter blasting, and cosmic orb rolling) over webpage elements on active tabs.
 
 ## 3. License & Acceptable Use
 - The Extension is licensed for personal and commercial productivity/entertainment under the MIT License.
@@ -14,7 +14,7 @@ GraviDrift Web is an open-source, client-side Chrome Extension designed to gamif
 - The Extension operates non-destructively: original webpage elements remain intact and can be restored at any time by pressing `Escape`.
 
 ## 4. Intellectual Property
-All code, trademarks, and visual assets associated with GraviDrift Web are the property of the developer and contributors under open-source license. Original third-party webpage content displayed during physics simulation remains the intellectual property of their respective owners.
+All code, trademarks, and visual assets associated with PageSmash are the property of the developer and contributors under open-source license. Original third-party webpage content displayed during physics simulation remains the intellectual property of their respective owners.
 
 ## 5. Disclaimer of Warranties
 The Extension is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. While designed for robust stability and non-destructive execution, the developer does not guarantee that the Extension will be error-free or compatible with every webpage layout.
@@ -24,5 +24,5 @@ In no event shall the developer or contributors be liable for any direct, indire
 
 ## 7. Contact
 For inquiries regarding these Terms:
-- Repository: [https://github.com/arauthub/gravidrift-web](https://github.com/arauthub/gravidrift-web)
+- Repository: [https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser](https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser)
 - Developer: Abhijeet Raut

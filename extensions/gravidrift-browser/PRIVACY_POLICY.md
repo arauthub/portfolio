@@ -1,16 +1,16 @@
-# Privacy Policy for GraviDrift Web
+# Privacy Policy for PageSmash: Zero-G Web Arcade
 
-**Effective Date:** October 23, 2026  
-**Last Updated:** October 23, 2026  
+**Effective Date:** January 1, 2027  
+**Last Updated:** December 31, 2026  
 **Developer:** Abhijeet Raut  
-**Extension Name:** GraviDrift: Web Physics & Space Arcade  
-**Repository:** [https://github.com/arauthub/gravidrift-web](https://github.com/arauthub/gravidrift-web)
+**Extension Name:** PageSmash: Zero-G Web Arcade  
+**Repository:** [https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser](https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser)
 
 ---
 
 ## 1. Introduction
 
-**GraviDrift Web** ("we", "our", or "the Extension") is committed to protecting your privacy. This Privacy Policy explains our data collection, handling, and storage practices in accordance with the Google Chrome Web Store Developer Program Policies and the Google API Services User Data Policy.
+**PageSmash: Zero-G Web Arcade** ("we", "our", or "the Extension") is committed to protecting your privacy. This Privacy Policy explains our data collection, handling, and storage practices in accordance with the Google Chrome Web Store Developer Program Policies and the Google API Services User Data Policy.
 
 **Summary:**  
 - **We do NOT collect, transmit, store, sell, or monetize any of your personal data or browsing history.**
@@ -28,7 +28,7 @@ The Extension does **NOT** collect any personally identifiable information, incl
 - Financial, payment, or biometric information.
 
 ### B. Browsing Activity and Webpage Content
-- **In-Memory DOM Extraction:** When you activate GraviDrift mode on an active tab, the extension reads the computed styles and coordinates of visible semantic elements on that webpage (such as cards, headings, and buttons) to render floating physics bodies inside an isolated overlay.
+- **In-Memory DOM Extraction:** When you activate PageSmash mode on an active tab, the extension reads the computed styles and coordinates of visible semantic elements on that webpage (such as cards, headings, and buttons) to render floating physics bodies inside an isolated overlay.
 - **Strictly Local Processing:** This DOM processing occurs **exclusively in your browser's local RAM**. At no point is the content of any webpage, text, or image transmitted to external servers, cloud databases, or third parties.
 - **No Keystroke or Form Logging:** The extension does not record, log, or transmit form inputs, password fields, or private data.
 
@@ -52,7 +52,6 @@ In compliance with the Chrome Web Store **Principle of Least Privilege**, the Ex
 | **`activeTab`** | Allows the extension to run physics simulations on the specific tab you explicitly activate, without granting background access to all tabs. |
 | **`storage`** | Saves your local gameplay preferences (audio volume, tutorial status, active mode) on your local device. |
 | **`scripting`** | Injects the bundled Matter.js physics engine and content script into the active page when you click the extension action or press the keyboard shortcut. |
-| **`<all_urls>`** | Enables the playful GraviDrift simulation to function across general websites when explicitly launched by the user. |
 
 ---
 
@@ -90,4 +89,4 @@ If you have any questions or feedback regarding this Privacy Policy, please cont
 
 - **Developer:** Abhijeet Raut  
 - **GitHub:** [https://github.com/arauthub](https://github.com/arauthub)  
-- **Extension Repository:** [https://github.com/arauthub/gravidrift-web](https://github.com/arauthub/gravidrift-web)
+- **Extension Repository:** [https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser](https://github.com/arauthub/portfolio/tree/main/extensions/gravidrift-browser)

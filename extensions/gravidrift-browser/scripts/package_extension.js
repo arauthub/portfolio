@@ -10,14 +10,18 @@ if (!fs.existsSync(distDir)) {
 }
 
 const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'manifest.json'), 'utf8'));
-const zipName = `gravidrift-v${manifest.version}.zip`;
+const zipName = `pagesmash-v${manifest.version}.zip`;
 const zipPath = path.join(distDir, zipName);
+const latestZipPath = path.join(distDir, 'pagesmash.zip');
 
-if (fs.existsSync(zipPath)) {
-  fs.unlinkSync(zipPath);
+for (const oldFile of ['gravidrift.zip', `gravidrift-v${manifest.version}.zip`, zipName, 'pagesmash.zip']) {
+  const p = path.join(distDir, oldFile);
+  if (fs.existsSync(p)) {
+    fs.unlinkSync(p);
+  }
 }
 
-console.log(`Packaging GraviDrift v${manifest.version} for Chrome Web Store...`);
+console.log(`Packaging PageSmash v${manifest.version} for Chrome Web Store...`);
 
 // Files and folders to include in production CWS bundle
 const includes = [
@@ -26,6 +30,7 @@ const includes = [
   'content',
   'lib',
   'popup',
+  'test-page',
   'assets/icon16.png',
   'assets/icon32.png',
   'assets/icon48.png',
@@ -38,6 +43,7 @@ try {
   // Use zip command with exclusion filters
   const cmd = `cd "${rootDir}" && zip -r "${zipPath}" ${includes.join(' ')} -x "*.DS_Store" "*__MACOSX*"`;
   execSync(cmd, { stdio: 'inherit' });
+  fs.copyFileSync(zipPath, latestZipPath);
 
   const stats = fs.statSync(zipPath);
   const sizeKB = (stats.size / 1024).toFixed(1);

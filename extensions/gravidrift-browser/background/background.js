@@ -56,7 +56,7 @@ async function toggleGraviDriftOnTab(tabId) {
  */
 function updateBadge(tabId, isActive) {
   if (isActive) {
-    chrome.action.setBadgeText({ tabId, text: 'DRIFT' });
+    chrome.action.setBadgeText({ tabId, text: 'PLAY' });
     chrome.action.setBadgeBackgroundColor({ tabId, color: '#8b5cf6' });
   } else {
     chrome.action.setBadgeText({ tabId, text: '' });

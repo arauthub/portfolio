@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function showNotice(title, desc, actionText = 'Launch Test Playground 🚀', actionUrl = 'test-page/index.html') {
     if (!pageNotice) return;
     if (noticeTitle) noticeTitle.textContent = title;
-    if (noticeDesc) noticeDesc.innerHTML = desc;
+    if (noticeDesc) noticeDesc.textContent = desc;
     if (btnOpenDemo) {
       btnOpenDemo.textContent = actionText;
       btnOpenDemo.onclick = () => {
@@ -84,21 +84,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     masterToggle.title = 'Cannot activate on internal browser pages';
 
     let title = '⚠️ Page Cannot Be Scripted';
-    let desc = 'Chrome security prohibits extensions on internal system pages (<code>chrome://</code>, Web Store, settings). Open any standard website to activate GraviDrift!';
+    let desc = 'Chrome security prohibits extensions on internal system pages (chrome://, Web Store, settings). Open any standard website to activate PageSmash!';
     let actionText = 'Launch Test Playground 🚀';
     let actionUrl = 'test-page/index.html';
 
     const lower = (url || '').toLowerCase();
     if (lower.startsWith('file://') || specificError.includes('file://')) {
       title = '📁 Local File Restricted';
-      desc = 'Local file detected (<code>file://</code>). To run GraviDrift on local files, enable <b>"Allow access to file URLs"</b> in extension settings.';
+      desc = 'Local file detected (file://). To run PageSmash on local files, enable "Allow access to file URLs" in extension settings.';
       actionText = 'Open Extension Settings ⚙️';
       actionUrl = 'chrome://extensions/?id=' + (chrome.runtime?.id || '');
     } else if (lower.includes('popup.html')) {
       title = '🧪 Popup Preview Tab';
-      desc = 'Viewing popup directly in tab. Click the GraviDrift puzzle icon on any regular webpage to play!';
+      desc = 'Viewing popup directly in tab. Click the PageSmash puzzle icon on any regular webpage to play!';
     } else if (specificError) {
-      desc = `Chrome blocked injection on this tab: <i>${specificError}</i>. Try opening Wikipedia, GitHub, or our playground!`;
+      desc = `Chrome blocked injection on this tab: ${specificError}. Try opening Wikipedia, GitHub, or our playground!`;
     }
 
     showNotice(title, desc, actionText, actionUrl);
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     masterToggle.checked = false;
     statusBadge.textContent = 'INACTIVE';
     statusBadge.className = 'badge badge-inactive';
-    powerText.textContent = 'Activate GraviDrift';
+    powerText.textContent = 'Activate PageSmash';
     powerSubtext.textContent = 'Float and play with page elements';
     statElements.textContent = '0';
     statScore.textContent = '0';
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (state.isActive) {
       statusBadge.textContent = 'ACTIVE';
       statusBadge.className = 'badge badge-active';
-      powerText.textContent = 'GraviDrift Active';
+      powerText.textContent = 'PageSmash Active';
       powerSubtext.textContent = 'Zero-G physics running on page';
     } else {
       updateUIInactive();
