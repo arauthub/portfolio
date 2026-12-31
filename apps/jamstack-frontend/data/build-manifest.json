@@ -1,16 +1,33 @@
 {
-  "buildTime": "2026-12-31T12:01:32.424479+00:00",
+  "buildTime": "2026-12-31T12:04:51.553761+00:00",
   "targetBranch": "main",
-  "headCommit": "d360be6",
+  "headCommit": "adf3317",
   "gitCommitCount": 12,
   "recentCommits": [
+    {
+      "hash": "adf3317",
+      "fullHash": "adf33177c757eefe307d63a787adb6edc4df34ac",
+      "author": "Abhijeet Raut",
+      "authorTag": "@arauthub",
+      "date": "2026-12-31 17:31:32 +0530",
+      "relativeDate": "3 minutes ago",
+      "message": "perf(pagesmash): harden DOM clone XSS sanitization, remove GPU blur lag, and add real-browser E2E suite",
+      "type": "chore",
+      "badge": "Chore",
+      "branch": "main",
+      "stats": {
+        "additions": 14,
+        "deletions": 2,
+        "filesChanged": 1
+      }
+    },
     {
       "hash": "d360be6",
       "fullHash": "d360be60626d2891ad1dee93e195555f4fa8f03b",
       "author": "Abhijeet Raut",
       "authorTag": "@arauthub",
       "date": "2026-12-31 17:25:04 +0530",
-      "relativeDate": "6 minutes ago",
+      "relativeDate": "10 minutes ago",
       "message": "chore(pagesmash): finalize PageSmash v1.0.0 branding, least-privilege MV3 manifest, and CWS docs for Jan 1 release",
       "type": "chore",
       "badge": "Chore",
@@ -114,23 +131,6 @@
       "date": "2026-12-20 12:09:42 +0530",
       "relativeDate": "11 days ago",
       "message": "fix(invite-tracker): pixel-align topbar, filter rows, queue actions, and template cards across desktop and mobile",
-      "type": "chore",
-      "badge": "Chore",
-      "branch": "main",
-      "stats": {
-        "additions": 14,
-        "deletions": 2,
-        "filesChanged": 1
-      }
-    },
-    {
-      "hash": "d483635",
-      "fullHash": "d483635f73e47acddb461eb6625c6dcaf256516f",
-      "author": "Akshay Hegade",
-      "authorTag": "@arauthub",
-      "date": "2026-12-20 01:23:49 -0500",
-      "relativeDate": "11 days ago",
-      "message": "fix(invite-rsvp-public): require RSVP_SYNC_TOKEN for dashboard sync",
       "type": "chore",
       "badge": "Chore",
       "branch": "main",

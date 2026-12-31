@@ -17,10 +17,10 @@ export const STATIC_GIT_SNAPSHOT = {
     open_issues: 0,
     license: "MIT",
     language: "Python / TypeScript / Go",
-    pushed_at: "2026-12-31T12:01:32.424959+00:00"
+    pushed_at: "2026-12-31T12:04:51.554232+00:00"
   },
   activeBranch: "main",
-  headCommit: "d360be6",
+  headCommit: "adf3317",
   presubmitAudit: {
     status: "PASSED",
     score: "5 / 5 Checks Green",
@@ -34,12 +34,29 @@ export const STATIC_GIT_SNAPSHOT = {
   },
   commits: [
     {
+        "hash": "adf3317",
+        "fullHash": "adf33177c757eefe307d63a787adb6edc4df34ac",
+        "author": "Abhijeet Raut",
+        "authorTag": "@arauthub",
+        "date": "2026-12-31 17:31:32 +0530",
+        "relativeDate": "3 minutes ago",
+        "message": "perf(pagesmash): harden DOM clone XSS sanitization, remove GPU blur lag, and add real-browser E2E suite",
+        "type": "chore",
+        "badge": "Chore",
+        "branch": "main",
+        "stats": {
+            "additions": 14,
+            "deletions": 2,
+            "filesChanged": 1
+        }
+    },
+    {
         "hash": "d360be6",
         "fullHash": "d360be60626d2891ad1dee93e195555f4fa8f03b",
         "author": "Abhijeet Raut",
         "authorTag": "@arauthub",
         "date": "2026-12-31 17:25:04 +0530",
-        "relativeDate": "6 minutes ago",
+        "relativeDate": "10 minutes ago",
         "message": "chore(pagesmash): finalize PageSmash v1.0.0 branding, least-privilege MV3 manifest, and CWS docs for Jan 1 release",
         "type": "chore",
         "badge": "Chore",
@@ -177,23 +194,6 @@ export const STATIC_GIT_SNAPSHOT = {
         "date": "2026-12-20 11:58:31 +0530",
         "relativeDate": "11 days ago",
         "message": "fix(invite-tracker): fix mobile Send Logs layout, inline select wrapping, queue buttons, and responsive grid",
-        "type": "chore",
-        "badge": "Chore",
-        "branch": "main",
-        "stats": {
-            "additions": 14,
-            "deletions": 2,
-            "filesChanged": 1
-        }
-    },
-    {
-        "hash": "274e3b3",
-        "fullHash": "274e3b372c61fe89cad309c6677af743b351a992",
-        "author": "Abhijeet Raut",
-        "authorTag": "@arauthub",
-        "date": "2026-12-20 11:50:02 +0530",
-        "relativeDate": "11 days ago",
-        "message": "fix(invite-rsvp-public): polish bilingual event card, mobile header, portrait frame, and active meal pill",
         "type": "chore",
         "badge": "Chore",
         "branch": "main",

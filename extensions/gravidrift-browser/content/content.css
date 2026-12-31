@@ -162,6 +162,60 @@
   display: none !important;
 }
 
+/* 4-Position Smart HUD Docking */
+#gravidrift-hud.ag-dock-top-left,
+#antigravity-hud.ag-dock-top-left {
+  top: 20px !important;
+  left: 20px !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+
+#gravidrift-hud.ag-dock-bottom-left,
+#antigravity-hud.ag-dock-bottom-left {
+  top: auto !important;
+  right: auto !important;
+  bottom: 20px !important;
+  left: 20px !important;
+}
+
+#gravidrift-hud.ag-dock-bottom-center,
+#antigravity-hud.ag-dock-bottom-center {
+  top: auto !important;
+  right: auto !important;
+  bottom: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  min-width: auto !important;
+  max-width: 96vw !important;
+  padding: 10px 14px !important;
+}
+
+#gravidrift-hud.ag-dock-bottom-center .ag-hud-body,
+#antigravity-hud.ag-dock-bottom-center .ag-hud-body {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+
+#gravidrift-hud.ag-dock-bottom-center .ag-hud-stage-tracker,
+#antigravity-hud.ag-dock-bottom-center .ag-hud-stage-tracker {
+  min-width: 175px !important;
+}
+
+#gravidrift-hud.ag-dock-bottom-center .ag-dpad-container,
+#antigravity-hud.ag-dock-bottom-center .ag-dpad-container {
+  padding: 4px 8px !important;
+  gap: 8px !important;
+}
+
+#gravidrift-hud.ag-dock-bottom-center .ag-hotkey-hint,
+#antigravity-hud.ag-dock-bottom-center .ag-hotkey-hint {
+  display: none !important;
+}
+
 .ag-hud-header {
   display: flex !important;
   align-items: center !important;

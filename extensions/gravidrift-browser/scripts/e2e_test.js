@@ -151,7 +151,14 @@ async function run() {
           const clones = Array.from(document.querySelectorAll('#gravidrift-sandbox-root .ag-physics-body'));
           const unsafeAttrs = clones.filter(c => c.hasAttribute('onclick') || c.querySelector('[onclick], script, iframe, a[href^="javascript:"]')).length;
           const hasBlur = clones.some(c => c.style.backdropFilter && c.style.backdropFilter.includes('blur'));
-          return { ok: app.isActive, hudTitle, bodiesCount, unsafeAttrs, hasBlur };
+
+          // Verify 4-position HUD docking cycle
+          const docks = [];
+          for (let i = 0; i < 4; i++) {
+            app.cycleHUDDock();
+            docks.push(app.hudDock);
+          }
+          return { ok: app.isActive, hudTitle, bodiesCount, unsafeAttrs, hasBlur, docks };
         })()
       `,
       returnByValue: true,
@@ -163,7 +170,8 @@ async function run() {
     assert.ok(initVal.bodiesCount >= 5, `Expected >= 5 physics bodies, got ${initVal.bodiesCount}`);
     assert.strictEqual(initVal.unsafeAttrs, 0, 'Cloned DOM must strip all script, iframe, on*, and javascript: XSS vectors');
     assert.strictEqual(initVal.hasBlur, false, 'Physics clones must not use expensive per-element backdrop-filter blur');
-    console.log(`✅ [Security & DOM] Cloned ${initVal.bodiesCount} elements safely (0 XSS vectors, 0 GPU blur bottlenecks).`);
+    assert.deepStrictEqual(initVal.docks, ['top-left', 'bottom-center', 'bottom-left', 'top-right'], 'HUD must cycle all 4 dock positions');
+    console.log(`✅ [Security & UX] Cloned ${initVal.bodiesCount} elements safely (0 XSS vectors, 4-position HUD docking verified).`);
 
     // 6. Exercise Starfighter lasers, sparks, Black Hole, Cosmic Orb, Zero-G & measure FPS
     const perfRes = await client.send('Runtime.evaluate', {

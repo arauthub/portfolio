@@ -292,6 +292,7 @@
       this.quantumCountdown = 60;
       this.lastCountdownUpdate = 0;
       this.tutorialActive = false;
+      this.hudDock = 'top-right'; // 'top-right' | 'top-left' | 'bottom-center' | 'bottom-left'
 
       // Particle VFX (sparks, text fragments, shockwaves)
       this.particles = [];
@@ -393,6 +394,12 @@
         if (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'x') {
           e.preventDefault();
           this.spawnBlackHole(this.mousePos.x, this.mousePos.y);
+        }
+
+        // Toggle HUD minimize via 'H'
+        if (e.key.toLowerCase() === 'h' && this.hud && !this.tutorialActive) {
+          e.preventDefault();
+          this.hud.classList.toggle('ag-minimized');
         }
       });
 
@@ -654,6 +661,7 @@
 
         // CLICK-TO-SHATTER: In all modes, clicking an element shatters and destroys it immediately!
         clone.addEventListener('click', (e) => {
+          e.preventDefault();
           e.stopPropagation();
           const targetBody = this.physicsBodies.find((b) => b.agData?.cloneElement === clone);
           if (targetBody) {
@@ -828,6 +836,39 @@
       this.updateHUDIndicators();
     }
 
+    /**
+     * Cycles HUD dock position: Top-Right -> Top-Left -> Bottom-Center -> Bottom-Left
+     */
+    cycleHUDDock() {
+      const order = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      const nextIdx = (order.indexOf(this.hudDock) + 1) % order.length;
+      const nextDock = order[nextIdx];
+      this.applyHUDDock(nextDock);
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ ag_hud_dock: nextDock });
+      }
+    }
+
+    applyHUDDock(dock) {
+      const valid = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      this.hudDock = valid.includes(dock) ? dock : 'top-right';
+      if (!this.hud) return;
+      this.hud.classList.remove('ag-dock-top-left', 'ag-dock-bottom-center', 'ag-dock-bottom-left');
+      if (this.hudDock !== 'top-right') {
+        this.hud.classList.add(`ag-dock-${this.hudDock}`);
+      }
+      const dockBtn = this.hud.querySelector('#ag-hud-dock-btn');
+      if (dockBtn) {
+        const labels = {
+          'top-right': 'Docked: Top-Right (Click to move)',
+          'top-left': 'Docked: Top-Left (Click to move)',
+          'bottom-center': 'Docked: Bottom Bar (Click to move)',
+          'bottom-left': 'Docked: Bottom-Left (Click to move)'
+        };
+        dockBtn.title = labels[this.hudDock];
+      }
+    }
+
     setMode(newMode) {
       if (newMode === 'starfighter') newMode = 'asteroids';
       if (newMode === 'cosmicorb') newMode = 'katamari';
@@ -846,6 +887,39 @@
     }
 
     /**
+     * Cycles HUD dock position: Top-Right -> Top-Left -> Bottom-Center -> Bottom-Left
+     */
+    cycleHUDDock() {
+      const order = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      const nextIdx = (order.indexOf(this.hudDock) + 1) % order.length;
+      const nextDock = order[nextIdx];
+      this.applyHUDDock(nextDock);
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ ag_hud_dock: nextDock });
+      }
+    }
+
+    applyHUDDock(dock) {
+      const valid = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      this.hudDock = valid.includes(dock) ? dock : 'top-right';
+      if (!this.hud) return;
+      this.hud.classList.remove('ag-dock-top-left', 'ag-dock-bottom-center', 'ag-dock-bottom-left');
+      if (this.hudDock !== 'top-right') {
+        this.hud.classList.add(`ag-dock-${this.hudDock}`);
+      }
+      const dockBtn = this.hud.querySelector('#ag-hud-dock-btn');
+      if (dockBtn) {
+        const labels = {
+          'top-right': 'Docked: Top-Right (Click to move)',
+          'top-left': 'Docked: Top-Left (Click to move)',
+          'bottom-center': 'Docked: Bottom Bar (Click to move)',
+          'bottom-left': 'Docked: Bottom-Left (Click to move)'
+        };
+        dockBtn.title = labels[this.hudDock];
+      }
+    }
+
+    /**
      * Create interactive on-screen HUD badge
      */
     createHUD() {
@@ -859,8 +933,9 @@
             <span>🌌</span> PAGESMASH
           </div>
           <div class="ag-hud-badge" id="ag-hud-state-badge">ACTIVE</div>
+          <button class="ag-icon-btn" id="ag-hud-dock-btn" title="Dock Position (Top-Right / Top-Left / Bottom / Bottom-Left)" style="font-size: 13px;">📌</button>
           <button class="ag-icon-btn" id="ag-hud-tutorial-btn" title="How to Play Tutorial" style="font-size: 13px;">❓</button>
-          <button class="ag-icon-btn" id="ag-hud-minimize-btn" title="Minimize HUD">_</button>
+          <button class="ag-icon-btn" id="ag-hud-minimize-btn" title="Minimize HUD [H]">_</button>
         </div>
         <div class="ag-hud-body">
           <div class="ag-hud-mode-selector">
@@ -911,8 +986,22 @@
       `;
 
       this.rootOverlay.appendChild(this.hud);
+      this.applyHUDDock(this.hudDock);
+
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.get(['ag_hud_dock'], (res) => {
+          if (res?.ag_hud_dock) {
+            this.applyHUDDock(res.ag_hud_dock);
+          }
+        });
+      }
 
       // HUD Event Listeners
+      const dockBtn = this.hud.querySelector('#ag-hud-dock-btn');
+      if (dockBtn) {
+        dockBtn.addEventListener('click', () => this.cycleHUDDock());
+      }
+
       const minBtn = this.hud.querySelector('#ag-hud-minimize-btn');
       minBtn.addEventListener('click', () => {
         this.hud.classList.toggle('ag-minimized');
@@ -947,6 +1036,39 @@
       });
 
       this.updateHUDIndicators();
+    }
+
+    /**
+     * Cycles HUD dock position: Top-Right -> Top-Left -> Bottom-Center -> Bottom-Left
+     */
+    cycleHUDDock() {
+      const order = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      const nextIdx = (order.indexOf(this.hudDock) + 1) % order.length;
+      const nextDock = order[nextIdx];
+      this.applyHUDDock(nextDock);
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ ag_hud_dock: nextDock });
+      }
+    }
+
+    applyHUDDock(dock) {
+      const valid = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      this.hudDock = valid.includes(dock) ? dock : 'top-right';
+      if (!this.hud) return;
+      this.hud.classList.remove('ag-dock-top-left', 'ag-dock-bottom-center', 'ag-dock-bottom-left');
+      if (this.hudDock !== 'top-right') {
+        this.hud.classList.add(`ag-dock-${this.hudDock}`);
+      }
+      const dockBtn = this.hud.querySelector('#ag-hud-dock-btn');
+      if (dockBtn) {
+        const labels = {
+          'top-right': 'Docked: Top-Right (Click to move)',
+          'top-left': 'Docked: Top-Left (Click to move)',
+          'bottom-center': 'Docked: Bottom Bar (Click to move)',
+          'bottom-left': 'Docked: Bottom-Left (Click to move)'
+        };
+        dockBtn.title = labels[this.hudDock];
+      }
     }
 
     updateHUDIndicators() {
@@ -1061,19 +1183,23 @@
     }
 
     /**
-     * Main Animation & Physics Loop (60 FPS)
+     * Main Animation & Physics Loop (Adaptive 60Hz/120Hz Delta-Clamped)
      */
     startLoop() {
-      const update = () => {
+      let lastTime = performance.now();
+      const update = (now) => {
         if (!this.isActive || this.isRestoring) return;
+
+        const dt = Math.min(25, Math.max(4, now - lastTime));
+        lastTime = now;
 
         // Auto-fire while holding space or left click in Asteroids mode
         if (this.mode === 'asteroids' && (this.keys['Space'] || this.isMouseDown)) {
           this.fireLaser();
         }
 
-        // 1. Advance Matter.js physics engine
-        Matter.Engine.update(this.engine, 1000 / 60);
+        // 1. Advance Matter.js physics engine with clamped real-time delta
+        Matter.Engine.update(this.engine, dt);
 
         // 2. Synchronize Physics Bodies to Cloned DOM Elements
         this.syncDOMTransformations();
@@ -1801,6 +1927,39 @@
         `${this.stageNames[this.currentStage]} (${this.stageDiffs[this.currentStage].toUpperCase()})`
       );
       this.updateHUDIndicators();
+    }
+
+    /**
+     * Cycles HUD dock position: Top-Right -> Top-Left -> Bottom-Center -> Bottom-Left
+     */
+    cycleHUDDock() {
+      const order = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      const nextIdx = (order.indexOf(this.hudDock) + 1) % order.length;
+      const nextDock = order[nextIdx];
+      this.applyHUDDock(nextDock);
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ ag_hud_dock: nextDock });
+      }
+    }
+
+    applyHUDDock(dock) {
+      const valid = ['top-right', 'top-left', 'bottom-center', 'bottom-left'];
+      this.hudDock = valid.includes(dock) ? dock : 'top-right';
+      if (!this.hud) return;
+      this.hud.classList.remove('ag-dock-top-left', 'ag-dock-bottom-center', 'ag-dock-bottom-left');
+      if (this.hudDock !== 'top-right') {
+        this.hud.classList.add(`ag-dock-${this.hudDock}`);
+      }
+      const dockBtn = this.hud.querySelector('#ag-hud-dock-btn');
+      if (dockBtn) {
+        const labels = {
+          'top-right': 'Docked: Top-Right (Click to move)',
+          'top-left': 'Docked: Top-Left (Click to move)',
+          'bottom-center': 'Docked: Bottom Bar (Click to move)',
+          'bottom-left': 'Docked: Bottom-Left (Click to move)'
+        };
+        dockBtn.title = labels[this.hudDock];
+      }
     }
 
     /**
