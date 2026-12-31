@@ -599,6 +599,7 @@
 
         // 1. Create detached clone FIRST (while original is still visible and fully styled!)
         const clone = el.cloneNode(true);
+        this.sanitizeClonedElement(clone);
         clone.classList.add('ag-physics-body');
         clone.setAttribute('data-ag-id', index.toString());
 
@@ -630,9 +631,8 @@
         const hasGradient = style.backgroundImage && style.backgroundImage !== 'none';
 
         if (!hasBg && !hasGradient) {
-          // If original had no background, wrap in a sleek dark floating glass pane
-          clone.style.background = 'rgba(15, 23, 42, 0.82)';
-          clone.style.backdropFilter = 'blur(10px)';
+          // High-contrast dark glass pane without expensive per-body backdrop-filter blur (prevents 60 FPS GPU lag)
+          clone.style.background = 'rgba(15, 23, 42, 0.92)';
           clone.style.borderRadius = style.borderRadius !== '0px' ? style.borderRadius : '10px';
           clone.style.padding = style.padding !== '0px' ? style.padding : '8px 12px';
         } else {
@@ -641,6 +641,7 @@
           clone.style.borderRadius = style.borderRadius;
           clone.style.padding = style.padding;
         }
+        clone.style.willChange = 'transform';
 
         clone.style.color = style.color;
         clone.style.fontSize = style.fontSize;
@@ -1031,6 +1032,9 @@
       const vx = Math.cos(angle) * laserSpeed;
       const vy = Math.sin(angle) * laserSpeed;
 
+      if (this.ship.lasers.length > 60) {
+        this.ship.lasers.splice(0, this.ship.lasers.length - 60);
+      }
       this.ship.lasers.push(
         { x: lx, y: ly, vx, vy, life: 55 },
         { x: rx, y: ry, vx, vy, life: 55 }
@@ -1758,10 +1762,14 @@
 
       const banner = document.createElement('div');
       banner.className = 'ag-stage-banner';
-      banner.innerHTML = `
-        <div class="ag-stage-banner-title">${title}</div>
-        <div class="ag-stage-banner-desc">${desc}</div>
-      `;
+      const titleEl = document.createElement('div');
+      titleEl.className = 'ag-stage-banner-title';
+      titleEl.textContent = title;
+      const descEl = document.createElement('div');
+      descEl.className = 'ag-stage-banner-desc';
+      descEl.textContent = desc;
+      banner.appendChild(titleEl);
+      banner.appendChild(descEl);
       this.rootOverlay.appendChild(banner);
       setTimeout(() => banner.remove(), 2300);
     }
@@ -2338,11 +2346,40 @@
     }
 
     /**
+     * Strips dangerous tags, inline event handlers, and javascript: URLs from cloned DOM nodes
+     */
+    sanitizeClonedElement(rootEl) {
+      const dangerousTags = rootEl.querySelectorAll('script, iframe, object, embed, link, meta, base');
+      dangerousTags.forEach((node) => node.remove());
+
+      const allNodes = [rootEl, ...rootEl.querySelectorAll('*')];
+      for (const node of allNodes) {
+        if (!node.attributes) continue;
+        const attrsToRemove = [];
+        for (let i = 0; i < node.attributes.length; i++) {
+          const attr = node.attributes[i];
+          const name = attr.name.toLowerCase();
+          const val = (attr.value || '').trim().toLowerCase();
+          if (name.startsWith('on')) {
+            attrsToRemove.push(attr.name);
+          } else if ((name === 'href' || name === 'src' || name === 'xlink:href') && val.startsWith('javascript:')) {
+            attrsToRemove.push(attr.name);
+          }
+        }
+        for (const attrName of attrsToRemove) {
+          node.removeAttribute(attrName);
+        }
+      }
+    }
+
+    /**
      * Spawns multi-colored particle sparks
      */
     spawnSparks(x, y, colors, count = 24) {
       const colorList = Array.isArray(colors) ? colors : [colors];
-      for (let i = 0; i < count; i++) {
+      const maxParticles = 180;
+      const allowed = Math.max(0, Math.min(count, maxParticles - this.particles.length));
+      for (let i = 0; i < allowed; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 2.5 + Math.random() * 7.5;
         this.particles.push({
@@ -2359,6 +2396,8 @@
     }
 
     renderParticles(ctx) {
+      if (this.particles.length === 0) return;
+      ctx.save();
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
         p.x += p.vx;
@@ -2370,19 +2409,22 @@
           continue;
         }
 
-        ctx.save();
         ctx.fillStyle = p.color;
         ctx.globalAlpha = p.life;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
+      ctx.restore();
     }
 
     renderTextShards(ctx) {
+      if (this.textShards.length === 0) return;
+      if (this.textShards.length > 80) {
+        this.textShards.splice(0, this.textShards.length - 80);
+      }
+      ctx.save();
+      ctx.font = 'bold 13px -apple-system, sans-serif';
       for (let i = this.textShards.length - 1; i >= 0; i--) {
         const ts = this.textShards[i];
         ts.x += ts.vx;
@@ -2398,14 +2440,12 @@
         ctx.save();
         ctx.translate(ts.x, ts.y);
         ctx.rotate(ts.angle);
-        ctx.font = 'bold 13px -apple-system, sans-serif';
         ctx.fillStyle = ts.color;
         ctx.globalAlpha = ts.life;
-        ctx.shadowColor = ts.color;
-        ctx.shadowBlur = 8;
         ctx.fillText(ts.text, 0, 0);
         ctx.restore();
       }
+      ctx.restore();
     }
 
     renderShockwaves(ctx) {
